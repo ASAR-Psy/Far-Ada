@@ -159,9 +159,10 @@ describe.skipIf(!hay)('programas de Arduino', () => {
   it('los que tienen un error a propósito no compilan', () => {
     expect(rotos.size).toBeGreaterThan(0);
     for (const [id, c] of rotos) {
-      const r = spawnSync('c++', ['-std=c++17', '-fsyntax-only', escribir(`${id}.cpp`, PRELUDIO + entero(c))], { encoding: 'utf8' });
+      const r = spawnSync('c++', ['-std=c++17', '-fsyntax-only', escribir(`${id}.cpp`, PRELUDIO + entero(c))], { encoding: 'utf8', env: { ...process.env, LC_ALL: 'C' } });
       expect(r.status).not.toBe(0);
-      expect(r.stderr).toMatch(/expected ';'/);
+      // Según el sistema, el compilador usa comillas rectas o curvas.
+      expect(r.stderr).toMatch(/expected ['‘];['’]/);
     }
   });
 });
