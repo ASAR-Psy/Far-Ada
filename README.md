@@ -3,7 +3,7 @@
 Aprende electrónica, Arduino y software un poco cada día, desde cero y en español.
 El nombre honra a Michael Faraday y Ada Lovelace.
 
-**En construcción:** están listas las etapas 1 y 2 de 6.
+**En construcción:** están listas las etapas 1 a 3 de 6.
 
 Funciona sin conexión, sin cuentas y sin servidores: el progreso vive en cada equipo.
 
@@ -44,7 +44,16 @@ En los ejercicios numéricos se guardan los datos y la fórmula, nunca el result
 
 Para que un circuito se repare a la vista al hallar la falla, agrega `diagramaBien` junto a `diagrama`.
 
-Hay cuatro tipos de diagrama: `circuito` (un camino), `ramas` (paralelo y mixto), `divisor` (con salida, LDR o potenciómetro) y `agua`. En los ejercicios de calcular, `pasos` guarda valores intermedios para mostrarlos en la explicación.
+Hay seis tipos de diagrama: `circuito` (un camino), `ramas` (paralelo y mixto), `divisor` (con salida, LDR o potenciómetro), `placa` (el Arduino y lo que se conecta a cada pin), `computador` y `agua`. En los ejercicios de calcular, `pasos` guarda valores intermedios para mostrarlos en la explicación.
+
+### Programas de Arduino
+
+- `npm run revisar` compila los programas de lecciones y retos y ejecuta muchos de ellos con un Arduino simulado. Necesita un
+  compilador de C++ (`c++`); si no lo encuentra, omite esa parte. En GitHub siempre se ejecuta. No reemplaza probarlos en una placa.
+- El interactivo `traza` avanza línea por línea. Las pruebas comparan cada paso con la ejecución real del programa.
+- En los ejercicios `completar`, el hueco se escribe `____` y la opción correcta debe compilar.
+- Si un programa tiene un error de escritura a propósito, agrega `"noCompila": true`.
+- Procura que las líneas no pasen de 34 caracteres, para que quepan en el teléfono.
 
 ## Cómo funcionan las reglas
 

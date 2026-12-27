@@ -42,7 +42,7 @@ export function escribir(n: number): string {
 
 /** Lee lo que escribe la persona. Acepta coma o punto, espacios y la unidad al final. */
 export function leer(texto: string): number[] {
-  const t = texto.trim().replace(/[\s\u00a0]/g, '').replace(/(?:[mkM]?[AVΩ]|[mk]?ohmios?|voltios?)$/i, '');
+  const t = texto.trim().replace(/[\s\u00a0]/g, '').replace(/(?:[mkM]?[AVΩ]|[mk]?ohmios?|voltios?|ms|%)$/i, '');
   if (!/^[-+]?(\d+([.,]\d+)*|[.,]\d+)$/.test(t)) return [];
   const lecturas = new Set<number>();
   if (/^[-+]?\d*([.,]\d+)?$/.test(t)) lecturas.add(Number(t.replace(',', '.')));

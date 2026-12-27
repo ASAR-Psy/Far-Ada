@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { Datos, DatosDiagrama, DiagramaCircuito, Ranura } from '../lib/tipos.ts';
   import { rellenar } from '../lib/texto.ts';
+  import Computador from './Computador.svelte';
+  import Placa from './Placa.svelte';
   import Divisor from './Divisor.svelte';
   import Ramas from './Ramas.svelte';
   import { circula } from '../lib/circuito.ts';
@@ -48,6 +50,10 @@
   </svg>
 {:else if d.tipo === 'ramas'}
   <Ramas {d} {alt} {t} {vivo} {vueltas} />
+{:else if d.tipo === 'placa'}
+  <Placa {d} {alt} {t} {vivo} {vueltas} {ritmo} />
+{:else if d.tipo === 'computador'}
+  <Computador {alt} {vivo} {vueltas} />
 {:else if d.tipo === 'divisor'}
   <Divisor {d} {alt} {t} vivo={vivo && d.arriba?.pieza !== 'corte' && d.abajo?.pieza !== 'corte'} {vueltas} {ritmo} />
 {:else}

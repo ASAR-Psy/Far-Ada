@@ -1,0 +1,290 @@
+{
+  "id": "e3-l7",
+  "etapa": 3,
+  "orden": 7,
+  "titulo": "Brillo y escalas: PWM y map()",
+  "portada": "Brillo y escalas: PWM y map()",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 9
+  },
+  "logro": "controlar el brillo de un LED con un sensor",
+  "fuentes": [
+    {
+      "titulo": "Arduino: analogWrite()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: salida analógica",
+      "url": "https://docs.arduino.cc/learn/microcontrollers/analog-output/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: map()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/math/map/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: constrain()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/math/constrain/",
+      "idioma": "en inglés"
+    }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Brillo medio con todo o nada",
+      "texto": [
+        "Un pin digital solo da 5 V o 0 V. Para un brillo medio, los alterna cientos de veces por segundo. Tu ojo no ve el parpadeo: ve menos luz. Se llama **PWM**.",
+        "`analogWrite(pin, valor)` controla cuánto tiempo pasa encendido: 0 es nada, 255 es siempre.",
+        "En tu Uno funciona en los pines marcados con `~`: 3, 5, 6, 9, 10 y 11. La resistencia del LED sigue siendo necesaria, porque en cada pulso recibe los 5 V completos."
+      ],
+      "diagrama": {
+        "tipo": "placa",
+        "filas": [
+          {
+            "pin": "~9",
+            "viva": true,
+            "piezas": [
+              {
+                "pieza": "resistencia",
+                "etiqueta": "220 Ω"
+              },
+              {
+                "pieza": "led",
+                "brillo": 0.5
+              }
+            ]
+          }
+        ],
+        "alt": "Arduino con un LED en el pin 9 y una resistencia de 220 ohmios hacia GND."
+      }
+    },
+    {
+      "titulo": "Muévelo tú",
+      "texto": [
+        "Cambia el valor y observa cuánto dura cada pulso."
+      ],
+      "interactivo": {
+        "tipo": "pwm"
+      }
+    },
+    {
+      "titulo": "De una escala a otra",
+      "texto": [
+        "`analogRead()` da de 0 a 1023, y `analogWrite()` acepta de 0 a 255. `map()` traduce: dices el rango de entrada y el de salida.",
+        "`map()` trabaja con enteros, así que descarta los decimales. Y no pone límites: si la entrada se sale de su rango, la salida también. `constrain(x, 0, 255)` la mantiene dentro."
+      ],
+      "codigo": "int lectura = analogRead(A0);\n\nint brillo = map(lectura,\n                 0, 1023,\n                 0, 255);\n\nanalogWrite(9, brillo);"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e3-l7-a",
+      "tipo": "predecir",
+      "concepto": "qué significa el valor de analogWrite",
+      "enunciado": "¿Qué parte del tiempo está encendido el LED?",
+      "codigo": "analogWrite(9, 64);",
+      "opciones": [
+        {
+          "texto": "El 64 %",
+          "titulo": "Casi: la escala no llega a 100",
+          "porque": "El máximo es 255, no 100.",
+          "pista": "¿qué parte de 255 es 64?"
+        },
+        {
+          "texto": "Cerca del 25 %",
+          "correcta": true
+        },
+        {
+          "texto": "Siempre, con menos voltaje",
+          "titulo": "Casi: el voltaje no baja",
+          "porque": "El pin da 5 V o 0 V. Lo que cambia es el tiempo.",
+          "pista": "divide 64 entre 255."
+        }
+      ],
+      "bien": "64 ÷ 255 es cerca de 0,25. Tu ojo no responde de forma pareja, así que quizá lo veas más brillante que la cuarta parte."
+    },
+    {
+      "id": "e3-l7-b",
+      "tipo": "calcular",
+      "concepto": "pasar un porcentaje a la escala de 255",
+      "enunciado": "Quieres el LED encendido el {P} % del tiempo. ¿Qué número pones en `analogWrite()`?",
+      "numero": {
+        "datos": {
+          "P": 20
+        },
+        "variantes": [
+          {
+            "P": 40
+          },
+          {
+            "P": 60
+          },
+          {
+            "P": 80
+          }
+        ],
+        "formula": "P / 100 * 255",
+        "unidad": "",
+        "errores": [
+          {
+            "formula": "P",
+            "titulo": "Casi: ese es el porcentaje",
+            "porque": "`analogWrite()` usa una escala de 0 a 255.",
+            "pista": "¿cuánto es el {P} % de 255?"
+          },
+          {
+            "formula": "P / 100 * 1023",
+            "titulo": "Casi: esa es la escala de leer",
+            "porque": "1023 es el máximo de `analogRead()`. Para escribir, el máximo es 255.",
+            "pista": "cambia 1023 por 255."
+          },
+          {
+            "formula": "(100 - P) / 100 * 255",
+            "titulo": "Casi: ese es el tiempo apagado",
+            "porque": "Calculaste la parte que falta.",
+            "pista": "usa {P} ÷ 100."
+          },
+          {
+            "formula": "255 / P",
+            "titulo": "Casi: la división no es esa",
+            "porque": "Más porcentaje debe dar un número mayor.",
+            "pista": "{P} ÷ 100 × 255."
+          }
+        ],
+        "otro": {
+          "titulo": "Casi: busca la parte de 255",
+          "porque": "El 100 % corresponde a 255.",
+          "pista": "{P} ÷ 100 × 255."
+        }
+      },
+      "bien": "{P} ÷ 100 × 255 = {resultado}."
+    },
+    {
+      "id": "e3-l7-c",
+      "tipo": "predecir",
+      "concepto": "traducir una lectura con map",
+      "enunciado": "La lectura es 512, la mitad de la escala. ¿Cuánto vale `brillo`?",
+      "codigo": "int brillo = map(512,\n                 0, 1023,\n                 0, 255);",
+      "opciones": [
+        {
+          "texto": "512",
+          "titulo": "Casi: esa es la entrada",
+          "porque": "`map()` la traduce a la escala de salida, que llega a 255.",
+          "pista": "¿cuál es la mitad de 255?"
+        },
+        {
+          "texto": "127",
+          "correcta": true
+        },
+        {
+          "texto": "255",
+          "titulo": "Casi: ese es el máximo",
+          "porque": "Lo obtendrías con una lectura de 1023.",
+          "pista": "512 es cerca de la mitad de 1023."
+        }
+      ],
+      "bien": "512 × 255 ÷ 1023 = 127,6. `map()` descarta los decimales y queda 127."
+    },
+    {
+      "id": "e3-l7-d",
+      "tipo": "completar",
+      "concepto": "qué pines tienen PWM",
+      "enunciado": "Quieres regular el brillo en tu Arduino Uno. ¿Qué pin eliges?",
+      "codigo": "analogWrite(____, 100);",
+      "opciones": [
+        {
+          "texto": "8",
+          "titulo": "Casi: no tiene PWM",
+          "porque": "En tu Uno, el 8 solo puede estar encendido o apagado.",
+          "pista": "busca un pin marcado con ~."
+        },
+        {
+          "texto": "13",
+          "titulo": "Casi: no tiene PWM",
+          "porque": "El LED de la placa está ahí, pero en el Uno ese pin no regula el brillo.",
+          "pista": "los pines con ~ son 3, 5, 6, 9, 10 y 11."
+        },
+        {
+          "texto": "9",
+          "correcta": true
+        }
+      ],
+      "bien": "El 9 lleva la marca `~`. En un pin sin PWM, `analogWrite()` solo lo enciende o lo apaga."
+    },
+    {
+      "id": "e3-l7-e",
+      "tipo": "falla",
+      "concepto": "por qué hay que cambiar de escala",
+      "enunciado": "Giras el potenciómetro una vez y el LED sube de brillo, se apaga y vuelve a subir, **cuatro veces**. ¿Por qué?",
+      "codigo": "int lectura = analogRead(A0);\nanalogWrite(6, lectura);",
+      "opciones": [
+        {
+          "texto": "La lectura pasa de 255",
+          "correcta": true
+        },
+        {
+          "texto": "El potenciómetro está dañado",
+          "titulo": "Casi: el patrón es muy regular",
+          "porque": "Cuatro subidas iguales apuntan a una cuenta, no a un mal contacto.",
+          "pista": "¿cuántas veces cabe 256 en 1024?"
+        },
+        {
+          "texto": "El pin 6 no tiene PWM",
+          "titulo": "Casi: sí tiene",
+          "porque": "El 6 lleva la marca `~`, y el brillo sí sube poco a poco.",
+          "pista": "compara el máximo de leer con el máximo de escribir."
+        }
+      ],
+      "bien": "El pin 6 solo guarda valores de 0 a 255. Al llegar a 256 vuelve a empezar desde 0. Se corrige con `map()`."
+    },
+    {
+      "id": "e3-l7-f",
+      "tipo": "ordenar",
+      "concepto": "del sensor al brillo, sin salirse de la escala",
+      "enunciado": "Tu sensor da entre 200 y 800. Ordena el código para convertirlo en brillo, y que cada vuelta termine con la pausa.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "}",
+      "bloques": [
+        "  int x = analogRead(A0);",
+        "  int b = map(x, 200, 800, 0, 255);",
+        "  b = constrain(b, 0, 255);",
+        "  analogWrite(9, b);",
+        "  delay(20);"
+      ],
+      "reglas": [
+        {
+          "antes": 0,
+          "despues": 1,
+          "titulo": "Casi: traduces sin haber leído",
+          "porque": "`map()` usa `x`, que aún no existe.",
+          "pista": "¿qué línea lee el sensor?"
+        },
+        {
+          "antes": 1,
+          "despues": 2,
+          "titulo": "Casi: limitas algo que no existe",
+          "porque": "`b` nace en la línea de `map()`.",
+          "pista": "primero traducir, después limitar."
+        },
+        {
+          "antes": 2,
+          "despues": 3,
+          "titulo": "Casi: escribes sin limitar",
+          "porque": "Si `x` baja de 200, `b` sería negativo.",
+          "pista": "¿qué línea protege la salida?"
+        },
+        {
+          "antes": 3,
+          "despues": 4,
+          "titulo": "Casi: la pausa va al final",
+          "porque": "La vuelta debe terminar esperando.",
+          "pista": "¿qué línea termina la vuelta?"
+        }
+      ],
+      "bien": "Leer, traducir, limitar y escribir. Este camino sirve para casi cualquier sensor."
+    }
+  ]
+}

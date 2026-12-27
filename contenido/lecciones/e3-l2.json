@@ -1,0 +1,311 @@
+{
+  "id": "e3-l2",
+  "etapa": 3,
+  "orden": 2,
+  "titulo": "Variables: datos con nombre",
+  "portada": "Variables: datos con nombre",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 9
+  },
+  "logro": "guardar datos, cambiarlos y elegir el tipo adecuado",
+  "fuentes": [
+    {
+      "titulo": "Arduino: int",
+      "url": "https://docs.arduino.cc/language-reference/en/variables/data-types/int/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: float",
+      "url": "https://docs.arduino.cc/language-reference/en/variables/data-types/float/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: const",
+      "url": "https://docs.arduino.cc/language-reference/en/variables/variable-scope-qualifiers/const/",
+      "idioma": "en inglés"
+    }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Un nombre y un tipo",
+      "texto": [
+        "Una variable es un espacio de la RAM con nombre. El **tipo** dice qué puede guardar.",
+        "`int`: números enteros\n`float`: números con decimales\n`bool`: verdadero o falso",
+        "`const` impide que un valor cambie por accidente. Es ideal para los pines. Y en el código, los decimales llevan **punto**, no coma."
+      ],
+      "codigo": "const int LED = 9;\nint lectura = 512;\nfloat voltaje = 2.5;\nbool encendido = false;"
+    },
+    {
+      "titulo": "Primero calcula, después guarda",
+      "texto": [
+        "`total = total + 5` parece imposible en matemáticas. En un programa significa: calcula lo de la derecha y guárdalo a la izquierda."
+      ],
+      "interactivo": {
+        "tipo": "traza",
+        "codigo": [
+          "int total = 10;",
+          "",
+          "void setup() {",
+          "  total = total + 5;",
+          "  total = total * 2;",
+          "  total -= 4;",
+          "  total++;",
+          "}",
+          "",
+          "void loop() {}"
+        ],
+        "pasos": [
+          {
+            "linea": 1,
+            "vars": {
+              "total": "10"
+            },
+            "nota": "Crea `total` y guarda 10."
+          },
+          {
+            "linea": 4,
+            "vars": {
+              "total": "15"
+            },
+            "nota": "10 + 5 = 15. El 10 desaparece y queda 15."
+          },
+          {
+            "linea": 5,
+            "vars": {
+              "total": "30"
+            },
+            "nota": "Usa el valor nuevo: 15 × 2 = 30."
+          },
+          {
+            "linea": 6,
+            "vars": {
+              "total": "26"
+            },
+            "nota": "`-=` es una forma corta de restar: 30 − 4 = 26."
+          },
+          {
+            "linea": 7,
+            "vars": {
+              "total": "27"
+            },
+            "nota": "`++` suma 1. Lo verás mucho en los contadores."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Dos sorpresas de los enteros",
+      "texto": [
+        "**División:** entre dos enteros se pierden los decimales. `7 / 2` da 3. Con `7.0 / 2` obtienes 3,5.",
+        "**Límite:** en tu Uno, un `int` llega hasta 32 767. Para números mayores usa `long`.",
+        "Por eso, al convertir una lectura en voltios se escribe `5.0`:"
+      ],
+      "codigo": "int lectura = 512;\n\nfloat mal = lectura / 1023 * 5;\n// vale 0: 512 / 1023 da 0\n\nfloat bien = lectura * 5.0 / 1023;\n// vale unos 2.50"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e3-l2-a",
+      "tipo": "predecir",
+      "concepto": "cómo cambia una variable paso a paso",
+      "enunciado": "¿Cuánto vale `x` al final?",
+      "codigo": "int x = 4;\nx = x + 3;\nx = x * 2;",
+      "opciones": [
+        {
+          "texto": "10",
+          "titulo": "Casi: cada línea usa el valor nuevo",
+          "porque": "Multiplicaste solo el 3. Pero cuando llega la última línea, la suma ya está guardada.",
+          "pista": "¿cuánto vale `x` después de la segunda línea?"
+        },
+        {
+          "texto": "14",
+          "correcta": true,
+          "comprobacion": "(4 + 3) * 2 = 14"
+        },
+        {
+          "texto": "8",
+          "titulo": "Casi: falta la segunda línea",
+          "porque": "Ese es el doble del valor inicial. Antes de duplicar se sumaron 3.",
+          "pista": "sigue el programa de arriba abajo."
+        }
+      ],
+      "bien": "4 + 3 = 7, y después 7 × 2 = 14. Cada línea parte de lo que dejó la anterior."
+    },
+    {
+      "id": "e3-l2-b",
+      "tipo": "calcular",
+      "concepto": "la división entre enteros",
+      "enunciado": "¿Qué número guarda `int r = {A} / {B};`?",
+      "numero": {
+        "datos": {
+          "A": 17,
+          "B": 5,
+          "R": 2
+        },
+        "variantes": [
+          {
+            "A": 19,
+            "B": 5,
+            "R": 4
+          },
+          {
+            "A": 23,
+            "B": 4,
+            "R": 3
+          },
+          {
+            "A": 29,
+            "B": 10,
+            "R": 9
+          }
+        ],
+        "formula": "(A - R) / B",
+        "unidad": "",
+        "errores": [
+          {
+            "formula": "A / B",
+            "titulo": "Casi: un int no guarda decimales",
+            "porque": "Esa es la división exacta, pero `r` es un entero y los dos números también.",
+            "pista": "¿qué queda si quitas los decimales?"
+          },
+          {
+            "formula": "(A - R) / B + 1",
+            "titulo": "Casi: no se redondea",
+            "porque": "Los decimales se descartan, aunque estén muy cerca del siguiente número.",
+            "pista": "quédate solo con la parte entera."
+          },
+          {
+            "formula": "A * B",
+            "titulo": "Casi: es una división",
+            "porque": "Multiplicaste los dos números.",
+            "pista": "la barra `/` significa dividir."
+          }
+        ],
+        "otro": {
+          "titulo": "Casi: busca la parte entera",
+          "porque": "Cuenta cuántas veces completas cabe {B} en {A}.",
+          "pista": "{A} ÷ {B}, sin decimales."
+        }
+      },
+      "bien": "{B} cabe {resultado} veces completas en {A}. Los decimales se pierden, sin redondear."
+    },
+    {
+      "id": "e3-l2-c",
+      "tipo": "predecir",
+      "concepto": "el límite de un int",
+      "enunciado": "En tu Arduino Uno, `cuenta` vale 32 767 y le sumas 1. ¿Qué queda guardado?",
+      "codigo": "int cuenta = 32767;\ncuenta = cuenta + 1;",
+      "opciones": [
+        {
+          "texto": "32 768",
+          "titulo": "Casi: ese número no cabe",
+          "porque": "Un `int` del Uno ocupa 2 bytes y su máximo es 32 767.",
+          "pista": "piensa en un cuentakilómetros que llega al final."
+        },
+        {
+          "texto": "−32 768",
+          "correcta": true
+        },
+        {
+          "texto": "El programa se detiene",
+          "titulo": "Casi: no avisa",
+          "porque": "El Arduino sigue trabajando con un número equivocado. Por eso es una falla difícil de ver.",
+          "pista": "al pasar del máximo, ¿a qué extremo salta?"
+        }
+      ],
+      "bien": "El contador da la vuelta y salta al extremo negativo. Se llama **desbordamiento**. Con `long` puedes pasar de 2000 millones."
+    },
+    {
+      "id": "e3-l2-d",
+      "tipo": "completar",
+      "concepto": "proteger un valor con const",
+      "enunciado": "El pin del LED no debe cambiar nunca. ¿Qué palabra falta?",
+      "codigo": "____ int LED = 9;",
+      "opciones": [
+        {
+          "texto": "`const`",
+          "correcta": true
+        },
+        {
+          "texto": "`float`",
+          "titulo": "Casi: ya tiene un tipo",
+          "porque": "`int` ya dice que es un entero. `float` es otro tipo, no una protección.",
+          "pista": "busca la palabra que significa «constante»."
+        },
+        {
+          "texto": "`void`",
+          "titulo": "Casi: significa «nada»",
+          "porque": "`void` se usa en funciones que no devuelven un valor.",
+          "pista": "¿qué palabra impide que un valor cambie?"
+        }
+      ],
+      "bien": "Con `const`, si una línea intenta cambiar `LED`, el compilador te avisa antes de subir el programa."
+    },
+    {
+      "id": "e3-l2-e",
+      "tipo": "falla",
+      "concepto": "por qué una conversión da cero",
+      "enunciado": "`voltaje` siempre da 0, excepto con la lectura máxima. ¿Por qué?",
+      "codigo": "int lectura = analogRead(A0);\nfloat voltaje = lectura / 1023 * 5;",
+      "opciones": [
+        {
+          "texto": "float no guarda decimales",
+          "titulo": "Casi: sí los guarda",
+          "porque": "`float` está hecho para eso. El problema ocurre antes de guardar.",
+          "pista": "¿cuánto es 512 / 1023 entre enteros?"
+        },
+        {
+          "texto": "Divide enteros y pierde los decimales",
+          "correcta": true
+        },
+        {
+          "texto": "1023 debería ser 5",
+          "titulo": "Casi: la escala es correcta",
+          "porque": "`analogRead()` llega hasta 1023 y eso equivale a 5 V.",
+          "pista": "¿de qué tipo son `lectura` y `1023`?"
+        }
+      ],
+      "bien": "Una lectura menor que 1023, dividida entre 1023, da 0 con enteros. Se corrige con `lectura * 5.0 / 1023`: el punto obliga a usar decimales."
+    },
+    {
+      "id": "e3-l2-f",
+      "tipo": "ordenar",
+      "concepto": "convertir una lectura y decidir con ella",
+      "enunciado": "Ordena el código: lee el sensor, conviértelo en voltios y enciende el LED si pasa de 2,5 V.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "}",
+      "bloques": [
+        "  int lectura = analogRead(A0);",
+        "  float v = lectura * 5.0 / 1023;",
+        "  bool alto = v > 2.5;",
+        "  digitalWrite(13, alto);"
+      ],
+      "reglas": [
+        {
+          "antes": 0,
+          "despues": 1,
+          "titulo": "Casi: conviertes sin haber leído",
+          "porque": "La cuenta usa `lectura`, y esa variable todavía no existe.",
+          "pista": "¿qué línea obtiene el dato?"
+        },
+        {
+          "antes": 1,
+          "despues": 2,
+          "titulo": "Casi: comparas antes de convertir",
+          "porque": "La pregunta usa `v`, que aún no se ha calculado.",
+          "pista": "¿dónde nace `v`?"
+        },
+        {
+          "antes": 2,
+          "despues": 3,
+          "titulo": "Casi: actúas antes de decidir",
+          "porque": "El LED usa `alto`, y esa respuesta aún no existe.",
+          "pista": "primero la pregunta, después la acción."
+        }
+      ],
+      "bien": "Cada línea usa lo que preparó la anterior. `digitalWrite()` acepta un `bool`: verdadero enciende y falso apaga."
+    }
+  ]
+}

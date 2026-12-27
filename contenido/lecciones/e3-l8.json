@@ -1,0 +1,402 @@
+{
+  "id": "e3-l8",
+  "etapa": 3,
+  "orden": 8,
+  "titulo": "Tiempo y memoria",
+  "portada": "Tiempo y memoria",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 9
+  },
+  "logro": "lograr que tu Arduino atienda varias cosas a la vez",
+  "fuentes": [
+    {
+      "titulo": "Arduino: millis()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/time/millis/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: parpadear sin delay()",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: unsigned long",
+      "url": "https://docs.arduino.cc/language-reference/en/variables/data-types/unsignedLong/",
+      "idioma": "en inglés"
+    }
+  ],
+  "explicacion": [
+    {
+      "titulo": "El problema de esperar",
+      "texto": [
+        "Durante `delay(1000)` el programa se detiene: no lee botones ni sensores.",
+        "`millis()` dice cuántos milisegundos lleva encendida la placa. En lugar de dormir, miras el reloj en cada vuelta: ¿ya pasó un segundo?",
+        "El tiempo crece rápido, así que se guarda en `unsigned long`: un entero grande y sin signo."
+      ],
+      "codigo": "unsigned long anterior = 0;\nbool encendido = false;\n\nvoid loop() {\n  unsigned long ahora = millis();\n  if (ahora - anterior >= 1000) {\n    anterior = ahora;\n    encendido = !encendido;\n    digitalWrite(13, encendido);\n  }\n  // aquí puedes leer un botón\n}"
+    },
+    {
+      "titulo": "Mirar el reloj",
+      "texto": [
+        "Una vuelta real tarda mucho menos. Aquí ves solo tres, a los 400, 1000 y 1500 ms."
+      ],
+      "interactivo": {
+        "tipo": "traza",
+        "vueltas": 3,
+        "tiempos": [
+          400,
+          1000,
+          1500
+        ],
+        "codigo": [
+          "unsigned long anterior = 0;",
+          "bool encendido = false;",
+          "",
+          "void loop() {",
+          "  unsigned long ahora = millis();",
+          "  if (ahora - anterior >= 1000) {",
+          "    anterior = ahora;",
+          "    encendido = !encendido;",
+          "    digitalWrite(13, encendido);",
+          "  }",
+          "}"
+        ],
+        "pasos": [
+          {
+            "linea": 1,
+            "vars": {
+              "anterior": "0"
+            },
+            "nota": "Aún no ha ocurrido ningún cambio, así que empieza en 0."
+          },
+          {
+            "linea": 2,
+            "vars": {
+              "anterior": "0",
+              "encendido": "false"
+            },
+            "nota": "El LED empieza apagado."
+          },
+          {
+            "linea": 5,
+            "vars": {
+              "anterior": "0",
+              "encendido": "false",
+              "ahora": "400"
+            },
+            "nota": "Mira el reloj: 400 ms."
+          },
+          {
+            "linea": 6,
+            "vars": {
+              "anterior": "0",
+              "encendido": "false",
+              "ahora": "400"
+            },
+            "nota": "400 − 0 = 400. ¿Llega a 1000? No. Sigue de largo, sin esperar."
+          },
+          {
+            "linea": 5,
+            "vars": {
+              "anterior": "0",
+              "encendido": "false",
+              "ahora": "1000"
+            },
+            "nota": "Otra vuelta: ya van 1000 ms."
+          },
+          {
+            "linea": 6,
+            "vars": {
+              "anterior": "0",
+              "encendido": "false",
+              "ahora": "1000"
+            },
+            "nota": "1000 − 0 = 1000. Sí llega: entra."
+          },
+          {
+            "linea": 7,
+            "vars": {
+              "anterior": "1000",
+              "encendido": "false",
+              "ahora": "1000"
+            },
+            "nota": "Anota la hora de este cambio."
+          },
+          {
+            "linea": 8,
+            "vars": {
+              "anterior": "1000",
+              "encendido": "true",
+              "ahora": "1000"
+            },
+            "nota": "`!` invierte: de apagado a encendido."
+          },
+          {
+            "linea": 9,
+            "vars": {
+              "anterior": "1000",
+              "encendido": "true",
+              "ahora": "1000"
+            },
+            "nota": "Lleva el cambio al LED."
+          },
+          {
+            "linea": 5,
+            "vars": {
+              "anterior": "1000",
+              "encendido": "true",
+              "ahora": "1500"
+            },
+            "nota": "Otra vuelta: 1500 ms."
+          },
+          {
+            "linea": 6,
+            "vars": {
+              "anterior": "1000",
+              "encendido": "true",
+              "ahora": "1500"
+            },
+            "nota": "1500 − 1000 = 500. Todavía no. El próximo cambio llega en 2000."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Dos límites para no dudar",
+      "texto": [
+        "Una lámpara con un solo umbral parpadea al atardecer, porque la lectura sube y baja alrededor de ese número.",
+        "La solución son **dos** umbrales: enciende al bajar de 400 y apaga al subir de 600. En medio, recuerda cómo estaba. Se llama **histéresis**, y la usan los termostatos."
+      ],
+      "codigo": "if (lectura < 400) {\n  encendida = true;\n}\nif (lectura > 600) {\n  encendida = false;\n}\ndigitalWrite(9, encendida);"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e3-l8-a",
+      "tipo": "predecir",
+      "concepto": "qué se pierde durante un delay",
+      "enunciado": "Presionas y sueltas el botón **durante** la pausa. ¿Qué ocurre?",
+      "codigo": "void loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(9, HIGH);\n  }\n  delay(5000);\n}",
+      "opciones": [
+        {
+          "texto": "El LED enciende al terminar la pausa",
+          "titulo": "Casi: nadie guardó la pulsación",
+          "porque": "Cuando el programa vuelve a leer, el botón ya está suelto.",
+          "pista": "¿qué línea lee el botón y cuándo se ejecuta?"
+        },
+        {
+          "texto": "Nada: no se entera",
+          "correcta": true
+        },
+        {
+          "texto": "La pausa se interrumpe",
+          "titulo": "Casi: delay() no escucha",
+          "porque": "El programa espera los 5 segundos completos.",
+          "pista": "durante `delay()`, ¿se ejecuta alguna otra línea?"
+        }
+      ],
+      "bien": "Solo mira el botón un instante cada 5 segundos. Con `millis()` lo revisaría en todas las vueltas."
+    },
+    {
+      "id": "e3-l8-b",
+      "tipo": "calcular",
+      "concepto": "cuándo toca el próximo cambio",
+      "enunciado": "`anterior` vale {A} y el intervalo es de {I} ms. ¿Desde qué valor de `millis()` ocurre el próximo cambio?",
+      "numero": {
+        "datos": {
+          "A": 3000,
+          "I": 500
+        },
+        "variantes": [
+          {
+            "A": 12000,
+            "I": 250
+          },
+          {
+            "A": 8000,
+            "I": 1500
+          },
+          {
+            "A": 45000,
+            "I": 2000
+          }
+        ],
+        "formula": "A + I",
+        "unidad": "ms",
+        "errores": [
+          {
+            "formula": "A - I",
+            "titulo": "Casi: eso ya pasó",
+            "porque": "Restaste, y el reloj solo avanza.",
+            "pista": "el cambio llega {I} ms después de {A}."
+          },
+          {
+            "formula": "I",
+            "titulo": "Casi: eso cuenta desde cero",
+            "porque": "{I} es cuánto falta desde el último cambio.",
+            "pista": "súmalo a {A}."
+          },
+          {
+            "formula": "A",
+            "titulo": "Casi: ese fue el último cambio",
+            "porque": "Aún no ha pasado ningún tiempo desde entonces.",
+            "pista": "¿cuánto hay que esperar?"
+          },
+          {
+            "formula": "A * I",
+            "titulo": "Casi: no se multiplica",
+            "porque": "Se trata de esperar {I} ms más.",
+            "pista": "suma los dos valores."
+          }
+        ],
+        "otro": {
+          "titulo": "Casi: último cambio más intervalo",
+          "porque": "La condición es `ahora - anterior >= {I}`.",
+          "pista": "{A} + {I}."
+        }
+      },
+      "bien": "{A} + {I} = {resultado} ms. En ese momento, la resta llega a {I} y la condición se cumple."
+    },
+    {
+      "id": "e3-l8-c",
+      "tipo": "predecir",
+      "concepto": "cómo funcionan dos umbrales",
+      "enunciado": "La lámpara está **encendida**. La lectura sube de 350 a 500. ¿Qué hace?",
+      "codigo": "if (lectura < 400) {\n  encendida = true;\n}\nif (lectura > 600) {\n  encendida = false;\n}",
+      "opciones": [
+        {
+          "texto": "Se apaga",
+          "titulo": "Casi: 500 no pasa de 600",
+          "porque": "Para apagarse necesita una lectura mayor que 600.",
+          "pista": "con 500, ¿se cumple alguna de las dos condiciones?"
+        },
+        {
+          "texto": "Parpadea",
+          "titulo": "Casi: eso pasaba con un solo umbral",
+          "porque": "Entre 400 y 600 nadie cambia la variable.",
+          "pista": "¿qué valor tenía `encendida`?"
+        },
+        {
+          "texto": "Sigue encendida",
+          "correcta": true
+        }
+      ],
+      "bien": "Con 500 no se cumple ninguna condición, así que `encendida` conserva su valor. Esa memoria evita el parpadeo."
+    },
+    {
+      "id": "e3-l8-d",
+      "tipo": "falla",
+      "concepto": "recordar la hora del último cambio",
+      "enunciado": "El LED espera un segundo y después cambia tan rápido que parece a medio brillo. ¿Qué falta?",
+      "codigo": "void loop() {\n  unsigned long ahora = millis();\n  if (ahora - anterior >= 1000) {\n    encendido = !encendido;\n    digitalWrite(13, encendido);\n  }\n}",
+      "opciones": [
+        {
+          "texto": "Un delay(1000)",
+          "titulo": "Casi: volvería el problema",
+          "porque": "Funcionaría, pero el programa quedaría detenido otra vez.",
+          "pista": "después del primer segundo, ¿cuánto da `ahora - anterior`?"
+        },
+        {
+          "texto": "Guardar la hora: anterior = ahora",
+          "correcta": true
+        },
+        {
+          "texto": "Cambiar >= por ==",
+          "titulo": "Casi: sería peor",
+          "porque": "Si una vuelta se salta ese milisegundo exacto, no cambiaría nunca.",
+          "pista": "¿qué variable debería actualizarse en cada cambio?"
+        }
+      ],
+      "bien": "`anterior` se queda en 0, así que la condición se cumple en todas las vueltas. Con `anterior = ahora` empieza a contar de nuevo."
+    },
+    {
+      "id": "e3-l8-e",
+      "tipo": "completar",
+      "concepto": "el tipo adecuado para el tiempo",
+      "enunciado": "¿Qué tipo usas para guardar lo que da `millis()`?",
+      "codigo": "____ anterior = 0;",
+      "opciones": [
+        {
+          "texto": "`int`",
+          "titulo": "Casi: se llena en medio minuto",
+          "porque": "En tu Uno, un `int` llega a 32 767. En milisegundos son unos 33 segundos.",
+          "pista": "necesitas un entero mucho más grande."
+        },
+        {
+          "texto": "`unsigned long`",
+          "correcta": true
+        },
+        {
+          "texto": "`bool`",
+          "titulo": "Casi: solo guarda dos valores",
+          "porque": "El tiempo necesita un número.",
+          "pista": "busca un entero grande y sin negativos."
+        }
+      ],
+      "bien": "Llega hasta 4 294 967 295 ms, unos 50 días. Después vuelve a 0 y, si restas como en esta lección, el programa sigue funcionando."
+    },
+    {
+      "id": "e3-l8-f",
+      "tipo": "ordenar",
+      "concepto": "parpadear sin detener el programa",
+      "enunciado": "Ordena el código: cambia el estado cada 500 ms y, al final de **cada vuelta**, llévalo al LED.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "}",
+      "bloques": [
+        "  unsigned long ahora = millis();",
+        "  if (ahora - anterior >= 500) {",
+        "    anterior = ahora;",
+        "    encendido = !encendido;",
+        "  }",
+        "  digitalWrite(13, encendido);"
+      ],
+      "reglas": [
+        {
+          "antes": 0,
+          "despues": 1,
+          "titulo": "Casi: preguntas sin mirar el reloj",
+          "porque": "La condición usa `ahora`, que aún no existe.",
+          "pista": "¿qué línea mira la hora?"
+        },
+        {
+          "antes": 1,
+          "despues": 2,
+          "titulo": "Casi: anotas la hora sin preguntar",
+          "porque": "Si `anterior` se actualiza siempre, nunca pasan 500 ms.",
+          "pista": "esa línea va dentro del `if`."
+        },
+        {
+          "antes": 1,
+          "despues": 3,
+          "titulo": "Casi: cambias sin preguntar",
+          "porque": "El estado cambiaría en todas las vueltas.",
+          "pista": "¿qué debe cumplirse para cambiar?"
+        },
+        {
+          "antes": 2,
+          "despues": 4,
+          "titulo": "Casi: la hora quedó fuera del if",
+          "porque": "Se anota solo cuando hay un cambio.",
+          "pista": "va antes de la llave `}`."
+        },
+        {
+          "antes": 3,
+          "despues": 4,
+          "titulo": "Casi: el cambio quedó fuera del if",
+          "porque": "Cambiaría en todas las vueltas.",
+          "pista": "va antes de la llave `}`."
+        },
+        {
+          "antes": 4,
+          "despues": 5,
+          "titulo": "Casi: esta línea es de cada vuelta",
+          "porque": "El enunciado pide actualizar el LED al final de cada vuelta, no solo al cambiar.",
+          "pista": "va después de la llave `}`."
+        }
+      ],
+      "bien": "Mirar el reloj, preguntar, anotar, cambiar y mostrar. Ninguna línea espera, así que puedes agregar botones y sensores en la misma vuelta."
+    }
+  ]
+}

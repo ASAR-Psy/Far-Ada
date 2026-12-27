@@ -11,9 +11,9 @@ describe('contenido', () => {
   it('no repite identificadores', () => {
     for (const ids of [lecciones.map((l) => l.id), todos.map(([id]) => id), retos.map((r) => r.id), piezasBase.map((p) => p.id)]) expect(new Set(ids).size).toBe(ids.length);
   });
-  it('las lecciones cubren los cuatro tipos de ejercicio', () => {
+  it('las lecciones cubren todos los tipos de ejercicio', () => {
     expect(lecciones.length).toBeGreaterThanOrEqual(3);
-    expect(new Set(todos.map(([, e]) => e.tipo))).toEqual(new Set(['predecir', 'calcular', 'ordenar', 'falla']));
+    expect(new Set(todos.map(([, e]) => e.tipo))).toEqual(new Set(['predecir', 'calcular', 'ordenar', 'falla', 'completar']));
   });
   it('cada lección tiene fuentes seguras y etapa válida', () => {
     for (const l of [...lecciones, ...retos]) {
@@ -38,6 +38,8 @@ describe('contenido', () => {
         if (n.length) expect(n[0]).toBeCloseTo(Number(valor), 9);
       }
     }
+    // El hueco de «completar» se muestra como ____ en el código.
+    if (e.tipo === 'completar') expect(e.codigo?.split('____')).toHaveLength(2);
     if (e.bloques) {
       const bien = e.bloques.map((_, i) => i);
       expect(corregir(e, {}, { orden: bien }).bien).toBe(true);
@@ -69,6 +71,7 @@ describe('cálculos citados en los textos', () => {
     ['serie: 5 V con 1 y 1,5 kΩ dan 2 mA', '5 / (1 + 1.5)', 2], ['serie: 5 V con 1 y 1 kΩ dan 2,5 mA', '5 / (1 + 1)', 2.5], ['serie: 5 V con 1 y 4 kΩ dan 1 mA', '5 / (1 + 4)', 1],
     ['paralelo: 300 y 600 Ω dan 200 Ω', '300 * 600 / (300 + 600)', 200], ['paralelo: 5 V en 1 y 2 kΩ dan 7,5 mA', '5 / 1 + 5 / 2', 7.5], ['5 V y 10 kΩ dan 0,5 mA', '5 / 10', 0.5],
     ['divisor de 1 y 2 kΩ: 3,33 V', '5 * 2 / (1 + 2)', 3.33], ['divisor al revés: 1,67 V', '5 * 1 / (2 + 1)', 1.67], ['lectura 512: 2,5 V', '512 / 1023 * 5', 2.5], ['un paso de analogRead: 0,005 V', '5 / 1023', 0.00489],
+    ['un int en milisegundos: 32,8 s', '32767 / 1000', 32.8], ['unsigned long en días: 49,7', '4294967295 / 1000 / 3600 / 24', 49.7], ['8 GB son 4 millones de veces 2 kB', '8000000 / 2 / 1000000', 4], ['64 de 255 es cerca de 0,25', '64 / 255', 0.25], ['INPUT_PULLUP: 5 V y 20 kΩ dan 0,25 mA', '5 / 20', 0.25],
     ['mixto: 1 kΩ y dos ramas de 2 kΩ dan 2,5 mA', '5 / (1 + 2 * 2 / (2 + 2))', 2.5]
   ])('%s', (_, cuenta, valor) => expect(parecido(calcular(cuenta), valor, 0.015)).toBe(true));
 });

@@ -12,7 +12,7 @@
   let { e, datos, repaso, leccion, seguidos, alPrimero, alSeguir }: {
     e: Ejercicio; datos: Datos; repaso: boolean; leccion: string; seguidos: number; alPrimero: (bien: boolean) => void; alSeguir: () => void;
   } = $props();
-  const TIPOS = { predecir: 'Predecir', calcular: 'Calcular', ordenar: 'Ordenar', falla: 'Hallar la falla' };
+  const TIPOS = { predecir: 'Predecir', calcular: 'Calcular', ordenar: 'Ordenar', falla: 'Hallar la falla', completar: 'Completar' };
 
   let opcion = $state<number | null>(null), texto = $state('');
   // svelte-ignore state_referenced_locally

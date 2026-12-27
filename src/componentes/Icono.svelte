@@ -25,6 +25,7 @@
     menos: '<path d="M5 12h14"/>',
     borrar: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>',
     adelante: '<path d="m9 18 6-6-6-6"/>',
+    copiar: '<rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
     caja: '<path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
     exportar: '<path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/>',
     importar: '<path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/>',

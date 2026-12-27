@@ -1,0 +1,158 @@
+{
+  "id": "e3-r1",
+  "etapa": 3,
+  "titulo": "Un botón que recuerda",
+  "minutos": 45,
+  "leccionPrevia": "e3-l4",
+  "placa": "Con tu Arduino Uno",
+  "objetivo": "Subir tu primer programa: cada pulsación enciende o apaga un LED, y el monitor serie las cuenta.",
+  "riesgo": {
+    "nivel": "Riesgo bajo",
+    "motivo": "Trabajas con 5 V por USB.",
+    "acciones": [
+      "Desconecta el cable USB antes de mover cualquier pieza.",
+      "Sube el programa antes de armar. Así el pin del botón queda como entrada, y no hay un cortocircuito al presionar.",
+      "Nunca conectes el LED sin su resistencia.",
+      "Usa solo el cable USB: no conectes otra fuente a la placa."
+    ]
+  },
+  "materiales": [
+    {
+      "kit": "arduino-uno",
+      "cantidad": 1
+    },
+    {
+      "kit": "cable-usb",
+      "cantidad": 1
+    },
+    {
+      "kit": "protoboard",
+      "cantidad": 1
+    },
+    {
+      "kit": "jumpers",
+      "cantidad": 4
+    },
+    {
+      "kit": "pulsador",
+      "cantidad": 1
+    },
+    {
+      "kit": "led",
+      "cantidad": 1,
+      "nota": "rojo, si puedes"
+    },
+    {
+      "kit": "resistencia-220",
+      "cantidad": 1
+    }
+  ],
+  "alternativa": "¿No tienes una de 220 Ω? Usa otra entre 220 Ω y 1 kΩ. El LED brillará un poco menos.",
+  "pasos": [
+    {
+      "titulo": "Instala Arduino IDE",
+      "texto": "Es gratuito. Descárgalo en tu Mac o en Windows desde la página oficial, enlazada al final. En el teléfono no funciona."
+    },
+    {
+      "titulo": "Conecta solo la placa",
+      "texto": "Sin ninguna pieza conectada, une el Arduino al computador con el USB. En el IDE, elige **Arduino Uno** y su puerto en la lista de arriba."
+    },
+    {
+      "titulo": "Sube el programa",
+      "texto": "Pega este programa en una ventana nueva del IDE, reemplazando lo que haya, y pulsa **Subir**. Para copiarlo, abre este reto en la app de tu computador. Espera el mensaje de que terminó.",
+      "codigo": "const int BOTON = 2;\nconst int LED = 9;\n\nint antes = HIGH;\nbool encendido = false;\nint cuenta = 0;\n\nvoid setup() {\n  pinMode(BOTON, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int ahora = digitalRead(BOTON);\n\n  if (antes == HIGH && ahora == LOW) {\n    encendido = !encendido;\n    cuenta++;\n    digitalWrite(LED, encendido);\n    Serial.println(cuenta);\n  }\n\n  antes = ahora;\n  delay(50);\n}"
+    },
+    {
+      "titulo": "Desconecta el USB",
+      "texto": "El programa ya quedó guardado en la Flash. La placa debe estar sin energía mientras armas."
+    },
+    {
+      "titulo": "Arma el circuito",
+      "texto": "**LED:** pin 9, resistencia de 220 Ω, pata larga del LED; la pata corta va a **GND**.\n**Botón:** colócalo sobre el canal central de la protoboard. Une el pin 2 a una pata y GND a la que está en **diagonal**. Así funciona sin importar cómo lo gires.",
+      "diagrama": {
+        "tipo": "placa",
+        "filas": [
+          {
+            "pin": "2",
+            "piezas": [
+              {
+                "pieza": "boton",
+                "etiqueta": "botón",
+                "cerrado": false
+              }
+            ]
+          },
+          {
+            "pin": "~9",
+            "piezas": [
+              {
+                "pieza": "resistencia",
+                "etiqueta": "220 Ω"
+              },
+              {
+                "pieza": "led",
+                "brillo": 0
+              }
+            ]
+          }
+        ],
+        "alt": "Esquema: del pin 2 a un botón y de ahí a GND. Del pin 9 a una resistencia de 220 ohmios, después al LED y de ahí a GND."
+      }
+    },
+    {
+      "titulo": "Revisa antes de conectar",
+      "texto": "Sigue cada camino con el dedo. Comprueba que ningún cable una 5V y GND: en este montaje el pin 5V no se usa."
+    },
+    {
+      "titulo": "Conecta y prueba",
+      "texto": "Conecta el USB y presiona el botón. El LED debe encender con una pulsación y apagarse con la siguiente."
+    },
+    {
+      "titulo": "Mira la cuenta",
+      "texto": "Abre el **Monitor serie** en el IDE y elige 9600. Cada pulsación debe sumar 1. Después prueba a cambiar `delay(50)` por `delay(1)`: si la cuenta salta, estás viendo el rebote."
+    },
+    {
+      "titulo": "Guarda tus piezas",
+      "texto": "Desconecta el USB antes de desarmar."
+    }
+  ],
+  "ayuda": [
+    {
+      "sintoma": "El IDE no encuentra la placa",
+      "causa": "Prueba otro puerto USB y otro cable: algunos solo cargan. Si tu placa es compatible y no la original, puede necesitar un controlador, casi siempre el CH340."
+    },
+    {
+      "sintoma": "El LED no enciende nunca",
+      "causa": "Desconecta y gira el LED. Si sigue igual, comprueba que la resistencia y la pata larga compartan fila."
+    },
+    {
+      "sintoma": "Cambia solo, sin presionar",
+      "causa": "Revisa que el programa diga INPUT_PULLUP y que el botón esté en el pin 2."
+    },
+    {
+      "sintoma": "Parece siempre presionado",
+      "causa": "Usaste dos patas que ya están unidas por dentro. Desconecta y usa dos en diagonal."
+    },
+    {
+      "sintoma": "El monitor muestra símbolos raros",
+      "causa": "Elige 9600 en la lista de velocidades del monitor."
+    }
+  ],
+  "fuentes": [
+    {
+      "titulo": "Arduino: instalar el IDE 2",
+      "url": "https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: subir un programa",
+      "url": "https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-uploading-a-sketch/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "SparkFun: cómo usar una protoboard",
+      "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard",
+      "idioma": "en inglés"
+    }
+  ]
+}

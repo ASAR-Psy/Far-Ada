@@ -129,6 +129,8 @@ Ampliado el 2026-12-26: tras probar la primera lección, el usuario pidió más 
 - Zonas táctiles de 44 px o más, con 8 px de separación.
 - Respetar las zonas seguras del iPhone (`env(safe-area-inset-*)`).
 - Ordenar código: siempre con botones Subir y Bajar, además de arrastrar.
+- Programa paso a paso: avanza solo cuando la persona toca **Siguiente**. La línea activa se marca con fondo y borde, no solo con color, y el monitor reserva su espacio para que los botones no se muevan.
+- Botón de copiar: confirma en el mismo botón («Programa copiado»).
 - Probar en 375, 768, 1024 y 1440 px.
 
 ## Evitar

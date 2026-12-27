@@ -4,6 +4,7 @@
   La Pico [no tolera 5 V en sus pines](https://files.waveshare.com/wiki/common/Raspberry-pi-pico-faq.pdf).
 - **LM35DZ con el Arduino Uno.** Necesita [de 4 a 30 V](https://www.ti.com/product/LM35), así que no sirve alimentado a 3,3 V.
 - **LED siempre con resistencia.** Diseñar para 20 mA o menos por pin del Uno, según su [diagrama oficial](https://docs.arduino.cc/resources/pinouts/A000073-full-pinout.pdf).
+- **Subir el programa antes de armar.** Un programa anterior puede dejar un pin como salida; si ese pin va a un botón con GND, al presionarlo hay un cortocircuito.
 - **Relé:** solo con cargas de batería o USB. Nunca con la red eléctrica.
 - **Multímetro:** solo en circuitos de batería o USB. Para medir corriente se conecta en serie, nunca directo entre los polos de una fuente.
 - **Batería de 9 V:** solo al conector DC del Uno. Nunca directa a la Pico ni a una ESP32.

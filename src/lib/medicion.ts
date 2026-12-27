@@ -41,6 +41,16 @@ export function leerLuz(m: Luz, tFija: string, tVoltios: string): Lectura {
   return { ohmios, voltios, medido: enOhmios(ohmios), nota: `El Arduino leería cerca de ${Math.round((voltios / m.fuente) * 1023)}.` };
 }
 
+/** Dos umbrales entre la lectura a oscuras y la lectura con luz, separados para que la lámpara no parpadee. */
+export function umbrales(tTapado: string, tLuz: string): { bajo?: number; alto?: number; nota: string } {
+  const a = leer(tTapado)[0], b = leer(tLuz)[0];
+  if (!tTapado.trim() || !tLuz.trim()) return { nota: '' };
+  if (![a, b].every((x) => Number.isInteger(x) && x >= 0 && x <= 1023)) return { nota: 'Las lecturas son números enteros entre 0 y 1023.' };
+  if (b <= a) return { nota: 'Con luz, la lectura debería ser mayor. Si es al revés, la LDR y la resistencia de 10 kΩ están intercambiadas: desconecta el USB y cámbialas.' };
+  if (b - a < 50) return { nota: 'Las dos lecturas están muy cerca. Tapa mejor el sensor o acércale más luz, y mide otra vez.' };
+  return { bajo: Math.round(a + (b - a) * 0.4), alto: Math.round(a + (b - a) * 0.6), nota: 'Copia estos dos números en tu programa.' };
+}
+
 /** Conclusión cuando ya están todas las condiciones, de menos a más luz. */
 export function conclusionLuz(l: Lectura[]): string {
   const v = l.map((x) => x.voltios);

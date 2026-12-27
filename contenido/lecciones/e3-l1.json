@@ -1,0 +1,318 @@
+{
+  "id": "e3-l1",
+  "etapa": 3,
+  "orden": 1,
+  "titulo": "Cómo funciona un computador",
+  "portada": "Cómo funciona un computador",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 9
+  },
+  "logro": "explicar qué hace tu Arduino desde que lo enciendes",
+  "fuentes": [
+    {
+      "titulo": "Arduino: guía de memoria",
+      "url": "https://docs.arduino.cc/learn/programming/memory-guide/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: subir un programa con el IDE 2",
+      "url": "https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-uploading-a-sketch/",
+      "idioma": "en inglés"
+    }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Cuatro partes que cooperan",
+      "texto": [
+        "Tu Arduino es un computador muy pequeño. Las **entradas** traen datos, el **procesador** sigue instrucciones y las **salidas** actúan.",
+        "La **Flash** guarda el programa y no se borra al desconectar. La **RAM** guarda las variables, pero solo mientras hay energía.",
+        "Tu Uno tiene 32 kB de Flash y 2 kB de RAM. Un celular con 8 GB tiene unos 4 millones de veces más RAM, y la idea es la misma."
+      ],
+      "diagrama": {
+        "tipo": "computador",
+        "alt": "Esquema de un computador: la entrada, como un botón, llega al procesador, que controla la salida, como un LED. El procesador usa la Flash, donde está el programa, y la RAM, donde están las variables."
+      }
+    },
+    {
+      "titulo": "Una instrucción a la vez",
+      "texto": [
+        "El procesador ejecuta una línea, termina y pasa a la siguiente. Avanza paso a paso y mira la variable."
+      ],
+      "interactivo": {
+        "tipo": "traza",
+        "vueltas": 2,
+        "codigo": [
+          "int vueltas = 0;",
+          "",
+          "void setup() {",
+          "  pinMode(13, OUTPUT);",
+          "}",
+          "",
+          "void loop() {",
+          "  vueltas = vueltas + 1;",
+          "  digitalWrite(13, HIGH);",
+          "}"
+        ],
+        "pasos": [
+          {
+            "linea": 1,
+            "vars": {
+              "vueltas": "0"
+            },
+            "nota": "Reserva un espacio en la RAM, lo llama `vueltas` y guarda 0."
+          },
+          {
+            "linea": 4,
+            "vars": {
+              "vueltas": "0"
+            },
+            "nota": "`setup()` se ejecuta una sola vez. Aquí prepara el pin 13 como salida."
+          },
+          {
+            "linea": 8,
+            "vars": {
+              "vueltas": "1"
+            },
+            "nota": "Empieza `loop()`. Suma 1 a lo que había."
+          },
+          {
+            "linea": 9,
+            "vars": {
+              "vueltas": "1"
+            },
+            "nota": "Enciende el LED de la placa. Aquí termina la primera vuelta."
+          },
+          {
+            "linea": 8,
+            "vars": {
+              "vueltas": "2"
+            },
+            "nota": "`loop()` vuelve a empezar. No pasa otra vez por `setup()`."
+          },
+          {
+            "linea": 9,
+            "vars": {
+              "vueltas": "2"
+            },
+            "nota": "El LED ya estaba encendido y sigue igual. Así continúa sin parar."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Del texto a la placa",
+      "texto": [
+        "Tú escribes texto. Un **compilador** lo traduce a las instrucciones que entiende el procesador.",
+        "En el programa Arduino IDE, **Verificar** compila y busca errores. **Subir** compila y además envía el resultado por USB.",
+        "Cada instrucción termina con `;`. Si falta uno, el compilador se confunde al llegar a lo siguiente. Por eso, a veces el error está en la línea **anterior** a la que señala."
+      ]
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e3-l1-a",
+      "tipo": "predecir",
+      "concepto": "qué recuerda la memoria Flash",
+      "enunciado": "Desconectas tu Arduino y lo conectas de nuevo. ¿Qué pasa con el programa?",
+      "opciones": [
+        {
+          "texto": "Sigue ahí y empieza de nuevo",
+          "correcta": true
+        },
+        {
+          "texto": "Se borró",
+          "titulo": "Casi: el programa no está en la RAM",
+          "porque": "La RAM se borra sin energía, pero el programa se guarda en la Flash.",
+          "pista": "¿qué memoria conserva sus datos sin energía?"
+        },
+        {
+          "texto": "Continúa donde iba",
+          "titulo": "Casi: no recuerda por dónde iba",
+          "porque": "Al volver la energía, el procesador empieza desde el principio.",
+          "pista": "¿qué función se ejecuta al encender?"
+        }
+      ],
+      "bien": "La Flash conserva el programa. Al encender se ejecuta `setup()` una vez y después `loop()` sin parar."
+    },
+    {
+      "id": "e3-l1-b",
+      "tipo": "predecir",
+      "concepto": "qué se pierde al cortar la energía",
+      "enunciado": "La variable `vueltas` llegó a 50. Desconectas y vuelves a conectar. ¿Cuánto vale al empezar?",
+      "codigo": "int vueltas = 0;\n\nvoid setup() {}\n\nvoid loop() {\n  vueltas = vueltas + 1;\n  delay(1000);\n}",
+      "opciones": [
+        {
+          "texto": "50",
+          "titulo": "Casi: la RAM no lo conserva",
+          "porque": "Las variables viven en la RAM, que se borra al cortar la energía.",
+          "pista": "¿qué valor le da la primera línea?"
+        },
+        {
+          "texto": "0",
+          "correcta": true
+        },
+        {
+          "texto": "51",
+          "titulo": "Casi: para seguir contando tendría que recordar",
+          "porque": "El 50 se perdió junto con el resto de la RAM.",
+          "pista": "mira la línea que crea la variable."
+        }
+      ],
+      "bien": "Sin energía, la RAM se borra. Al encender, la primera línea crea la variable otra vez con 0."
+    },
+    {
+      "id": "e3-l1-c",
+      "tipo": "calcular",
+      "concepto": "cuánto espacio ocupa un programa",
+      "enunciado": "Tu programa ocupa {P} kB de los 32 kB de Flash. ¿Qué porcentaje usa?",
+      "numero": {
+        "datos": {
+          "P": 8
+        },
+        "variantes": [
+          {
+            "P": 4
+          },
+          {
+            "P": 12
+          },
+          {
+            "P": 24
+          }
+        ],
+        "formula": "P / 32 * 100",
+        "unidad": "%",
+        "errores": [
+          {
+            "formula": "(32 - P) / 32 * 100",
+            "titulo": "Casi: ese es el espacio libre",
+            "porque": "Restaste primero, así que calculaste lo que queda.",
+            "pista": "¿qué parte de 32 son {P}?"
+          },
+          {
+            "formula": "32 / P",
+            "titulo": "Casi: la división va al revés",
+            "porque": "Eso dice cuántas veces cabe el programa.",
+            "pista": "divide la parte entre el total."
+          },
+          {
+            "formula": "P / 32",
+            "titulo": "Casi: falta pasar a porcentaje",
+            "porque": "Esa es la fracción de la memoria.",
+            "pista": "multiplícala por 100."
+          },
+          {
+            "formula": "P * 32 / 100",
+            "titulo": "Casi: 32 es el total",
+            "porque": "Calculaste el {P} % de 32. Aquí buscas qué porcentaje es {P}.",
+            "pista": "divide {P} entre 32."
+          }
+        ],
+        "otro": {
+          "titulo": "Casi: parte entre total",
+          "porque": "Un porcentaje compara una parte con el total.",
+          "pista": "{P} ÷ 32 × 100."
+        }
+      },
+      "bien": "{P} ÷ 32 × 100 = {resultado} %. El Arduino IDE te muestra este dato cada vez que compilas."
+    },
+    {
+      "id": "e3-l1-d",
+      "tipo": "ordenar",
+      "concepto": "el camino de un programa hasta la placa",
+      "enunciado": "Pulsas **Subir**. Ordena lo que ocurre después.",
+      "bloques": [
+        "El compilador traduce tu texto",
+        "El resultado viaja por el cable USB",
+        "La placa lo guarda en la Flash",
+        "setup() se ejecuta una vez",
+        "loop() se repite sin parar"
+      ],
+      "reglas": [
+        {
+          "antes": 0,
+          "despues": 1,
+          "titulo": "Casi: envías algo sin traducir",
+          "porque": "La placa no entiende el texto que escribes.",
+          "pista": "¿quién lo convierte en instrucciones?"
+        },
+        {
+          "antes": 1,
+          "despues": 2,
+          "titulo": "Casi: guardas antes de recibir",
+          "porque": "La placa no puede guardar lo que aún no ha llegado.",
+          "pista": "¿por dónde llega el programa?"
+        },
+        {
+          "antes": 2,
+          "despues": 3,
+          "titulo": "Casi: ejecutas algo que no está",
+          "porque": "El programa debe estar en la Flash antes de empezar.",
+          "pista": "primero guardar, después ejecutar."
+        },
+        {
+          "antes": 3,
+          "despues": 4,
+          "titulo": "Casi: setup() va primero",
+          "porque": "`setup()` prepara la placa antes de que empiece la repetición.",
+          "pista": "¿cuál de las dos ocurre una sola vez?"
+        }
+      ],
+      "bien": "Traducir, enviar, guardar y ejecutar. Si el compilador encuentra un error, se detiene en el primer paso y tu placa conserva el programa anterior."
+    },
+    {
+      "id": "e3-l1-e",
+      "tipo": "falla",
+      "noCompila": true,
+      "concepto": "leer un error del compilador",
+      "enunciado": "El compilador dice: `expected ';' before 'digitalWrite'`. ¿Qué corriges?",
+      "codigo": "void setup() {\n  pinMode(13, OUTPUT)\n  digitalWrite(13, HIGH);\n}",
+      "opciones": [
+        {
+          "texto": "Agregar ; después de pinMode(13, OUTPUT)",
+          "correcta": true
+        },
+        {
+          "texto": "Escribir digitalWrite de otra forma",
+          "titulo": "Casi: está bien escrito",
+          "porque": "El mensaje lo nombra porque ahí se dio cuenta, no porque ahí esté la falla.",
+          "pista": "«before» significa «antes de». ¿Qué hay antes?"
+        },
+        {
+          "texto": "Cambiar el pin 13",
+          "titulo": "Casi: el pin existe",
+          "porque": "El 13 es válido y el mensaje no habla de números.",
+          "pista": "el mensaje dice qué signo esperaba encontrar."
+        }
+      ],
+      "bien": "El mensaje significa «esperaba ; antes de digitalWrite». Faltaba al final de la línea anterior. Leer el error con calma ahorra mucho tiempo."
+    },
+    {
+      "id": "e3-l1-f",
+      "tipo": "predecir",
+      "concepto": "la diferencia entre setup y loop",
+      "enunciado": "¿Cuántas veces ocurre la pausa de 5 segundos?",
+      "codigo": "void setup() {\n  pinMode(13, OUTPUT);\n  delay(5000);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n}",
+      "opciones": [
+        {
+          "texto": "En cada vuelta",
+          "titulo": "Casi: no está dentro de loop()",
+          "porque": "Solo se repite lo que está entre las llaves de `loop()`.",
+          "pista": "¿dentro de qué función está `delay(5000)`?"
+        },
+        {
+          "texto": "Una vez, al encender",
+          "correcta": true
+        },
+        {
+          "texto": "Nunca",
+          "titulo": "Casi: setup() sí se ejecuta",
+          "porque": "Se ejecuta completa, línea por línea, antes de `loop()`.",
+          "pista": "¿qué hace la placa justo al encender?"
+        }
+      ],
+      "bien": "`setup()` se ejecuta una vez. Por eso el LED enciende unos 5 segundos después de conectar la placa."
+    }
+  ]
+}

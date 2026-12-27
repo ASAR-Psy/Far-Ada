@@ -1,0 +1,328 @@
+{
+  "id": "e3-l6",
+  "etapa": 3,
+  "orden": 6,
+  "titulo": "Funciones: ponle nombre a una tarea",
+  "portada": "Funciones: ponle nombre a una tarea",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 9
+  },
+  "logro": "crear funciones que reciben y devuelven datos",
+  "fuentes": [
+    {
+      "titulo": "Arduino: funciones",
+      "url": "https://docs.arduino.cc/learn/programming/functions/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: return",
+      "url": "https://docs.arduino.cc/language-reference/en/structure/control-structure/return/",
+      "idioma": "en inglés"
+    }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Tus propias instrucciones",
+      "texto": [
+        "Una función agrupa instrucciones bajo un nombre. La escribes una vez y la **llamas** cuando la necesitas.",
+        "Entre paréntesis recibe datos. Aquí, `veces` toma el valor 3. `void` significa que no devuelve nada."
+      ],
+      "codigo": "void parpadear(int veces) {\n  for (int i = 0; i < veces; i++) {\n    digitalWrite(13, HIGH);\n    delay(200);\n    digitalWrite(13, LOW);\n    delay(200);\n  }\n}\n\nvoid loop() {\n  parpadear(3);\n  delay(1000);\n}"
+    },
+    {
+      "titulo": "Ir y volver con un resultado",
+      "texto": [
+        "Si la función empieza con `int`, devuelve un entero con `return`. Mira cómo el programa salta y regresa."
+      ],
+      "interactivo": {
+        "tipo": "traza",
+        "codigo": [
+          "int doble(int x) {",
+          "  int r = x * 2;",
+          "  return r;",
+          "}",
+          "",
+          "void setup() {",
+          "  int a = doble(4);",
+          "  int b = doble(a);",
+          "}",
+          "",
+          "void loop() {}"
+        ],
+        "pasos": [
+          {
+            "linea": 1,
+            "vars": {
+              "x": "4"
+            },
+            "nota": "`setup()` llama a `doble(4)`. El programa salta aquí y `x` recibe 4."
+          },
+          {
+            "linea": 2,
+            "vars": {
+              "x": "4",
+              "r": "8"
+            },
+            "nota": "Calcula 4 × 2 y lo guarda en `r`."
+          },
+          {
+            "linea": 3,
+            "vars": {
+              "x": "4",
+              "r": "8"
+            },
+            "nota": "Devuelve 8. Al salir, `x` y `r` desaparecen."
+          },
+          {
+            "linea": 7,
+            "vars": {
+              "a": "8"
+            },
+            "nota": "De vuelta en `setup()`: `a` guarda lo que devolvió la función."
+          },
+          {
+            "linea": 1,
+            "vars": {
+              "x": "8"
+            },
+            "nota": "Segunda llamada. Ahora `x` recibe el valor de `a`. Desde aquí adentro, `a` no se ve."
+          },
+          {
+            "linea": 2,
+            "vars": {
+              "x": "8",
+              "r": "16"
+            },
+            "nota": "8 × 2 = 16."
+          },
+          {
+            "linea": 3,
+            "vars": {
+              "x": "8",
+              "r": "16"
+            },
+            "nota": "Devuelve 16."
+          },
+          {
+            "linea": 8,
+            "vars": {
+              "a": "8",
+              "b": "16"
+            },
+            "nota": "`b` guarda 16, y `a` sigue valiendo 8."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Lo de adentro se queda adentro",
+      "texto": [
+        "Una variable creada dentro de una función solo existe ahí, y se crea de nuevo en cada llamada. Si necesitas que dure, créala **fuera**, al principio del programa.",
+        "Una buena función hace una sola cosa y su nombre la explica. Esta la usarás a menudo:"
+      ],
+      "codigo": "float aVoltios(int lectura) {\n  return lectura * 5.0 / 1023;\n}\n\nvoid loop() {\n  float v = aVoltios(analogRead(A0));\n  Serial.println(v);\n  delay(500);\n}"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e3-l6-a",
+      "tipo": "predecir",
+      "concepto": "usar el resultado de una función en otra",
+      "enunciado": "¿Cuánto vale `r`?",
+      "codigo": "int sumar(int a, int b) {\n  return a + b;\n}\n\nvoid setup() {\n  int r = sumar(2, sumar(3, 4));\n}",
+      "opciones": [
+        {
+          "texto": "7",
+          "titulo": "Casi: esa es la parte de adentro",
+          "porque": "`sumar(3, 4)` da 7, pero todavía falta usarlo.",
+          "pista": "reemplaza lo de adentro por 7: queda `sumar(2, 7)`."
+        },
+        {
+          "texto": "9",
+          "correcta": true,
+          "comprobacion": "2 + (3 + 4) = 9"
+        },
+        {
+          "texto": "Da un error",
+          "titulo": "Casi: sí se puede",
+          "porque": "Donde cabe un número, cabe una función que devuelve un número.",
+          "pista": "resuelve primero los paréntesis de adentro."
+        }
+      ],
+      "bien": "Primero `sumar(3, 4)` devuelve 7. Después `sumar(2, 7)` devuelve 9."
+    },
+    {
+      "id": "e3-l6-b",
+      "tipo": "calcular",
+      "concepto": "cuánto tarda una función",
+      "enunciado": "Con las pausas de la explicación, 200 ms encendido y 200 ms apagado, ¿cuántos ms tarda `parpadear({N})`?",
+      "numero": {
+        "datos": {
+          "N": 3
+        },
+        "variantes": [
+          {
+            "N": 5
+          },
+          {
+            "N": 8
+          },
+          {
+            "N": 10
+          }
+        ],
+        "formula": "N * 400",
+        "unidad": "ms",
+        "errores": [
+          {
+            "formula": "N * 200",
+            "titulo": "Casi: falta la mitad",
+            "porque": "Cada parpadeo tiene dos pausas: encendido y apagado.",
+            "pista": "¿cuánto dura un parpadeo completo?"
+          },
+          {
+            "formula": "400",
+            "titulo": "Casi: ese es un solo parpadeo",
+            "porque": "La función lo repite {N} veces.",
+            "pista": "multiplica por {N}."
+          },
+          {
+            "formula": "N * 400 / 1000",
+            "titulo": "Casi: esos son segundos",
+            "porque": "La cuenta está bien, pero la pregunta pide milisegundos.",
+            "pista": "no hace falta convertir."
+          },
+          {
+            "formula": "N + 400",
+            "titulo": "Casi: se repite, no se suma",
+            "porque": "{N} es la cantidad de veces.",
+            "pista": "multiplica en lugar de sumar."
+          }
+        ],
+        "otro": {
+          "titulo": "Casi: un parpadeo a la vez",
+          "porque": "Cada parpadeo dura 200 + 200 = 400 ms.",
+          "pista": "{N} × 400."
+        }
+      },
+      "bien": "{N} × 400 ms = {resultado} ms. Durante ese tiempo el Arduino no hace nada más. En la lección 8 resolverás eso."
+    },
+    {
+      "id": "e3-l6-c",
+      "tipo": "completar",
+      "concepto": "el tipo que devuelve una función",
+      "enunciado": "La función devuelve una lectura entre 0 y 1023. ¿Qué falta?",
+      "codigo": "____ leerLuz() {\n  return analogRead(A0);\n}",
+      "opciones": [
+        {
+          "texto": "`void`",
+          "titulo": "Casi: void no devuelve nada",
+          "porque": "Esta función usa `return` con un valor.",
+          "pista": "¿qué clase de número es la lectura?"
+        },
+        {
+          "texto": "`bool`",
+          "titulo": "Casi: perderías el dato",
+          "porque": "Un `bool` solo guarda verdadero o falso. Una lectura de 512 quedaría en verdadero.",
+          "pista": "necesitas un número entero."
+        },
+        {
+          "texto": "`int`",
+          "correcta": true
+        }
+      ],
+      "bien": "El tipo va delante del nombre y dice qué recibe quien llama a la función."
+    },
+    {
+      "id": "e3-l6-d",
+      "tipo": "falla",
+      "concepto": "cómo se llama a una función",
+      "enunciado": "El programa sube bien, pero el LED nunca enciende. ¿Qué falta?",
+      "codigo": "void encender() {\n  digitalWrite(13, HIGH);\n}\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  encender;\n}",
+      "opciones": [
+        {
+          "texto": "Los paréntesis: encender()",
+          "correcta": true
+        },
+        {
+          "texto": "Un return",
+          "titulo": "Casi: no devuelve nada",
+          "porque": "Una función `void` termina sola al llegar a su llave.",
+          "pista": "compara cómo se escriben `delay` y `encender` al usarlas."
+        },
+        {
+          "texto": "Pasarle el número 13",
+          "titulo": "Casi: ya lo tiene adentro",
+          "porque": "La función usa el pin 13 directamente.",
+          "pista": "¿qué signos lleva siempre una llamada?"
+        }
+      ],
+      "bien": "Sin paréntesis solo nombras la función, no la ejecutas. El compilador puede avisarte, pero no lo trata como un error."
+    },
+    {
+      "id": "e3-l6-e",
+      "tipo": "falla",
+      "concepto": "dónde crear una variable que debe durar",
+      "enunciado": "El monitor siempre muestra 1. ¿Por qué no cuenta?",
+      "codigo": "void loop() {\n  int cuenta = 0;\n  cuenta++;\n  Serial.println(cuenta);\n  delay(500);\n}",
+      "opciones": [
+        {
+          "texto": "cuenta++ no guarda",
+          "titulo": "Casi: sí guarda",
+          "porque": "`cuenta++` equivale a `cuenta = cuenta + 1`.",
+          "pista": "¿qué valor tiene `cuenta` al empezar cada vuelta?"
+        },
+        {
+          "texto": "cuenta se crea de nuevo en cada vuelta",
+          "correcta": true
+        },
+        {
+          "texto": "Falta un for",
+          "titulo": "Casi: loop() ya repite",
+          "porque": "El programa sí da muchas vueltas. Lo que falta es memoria entre ellas.",
+          "pista": "¿dónde está escrita `int cuenta = 0`?"
+        }
+      ],
+      "bien": "Vive dentro de `loop()`, así que vuelve a 0 en cada vuelta. Pon `int cuenta = 0;` fuera, al principio del programa."
+    },
+    {
+      "id": "e3-l6-f",
+      "tipo": "ordenar",
+      "concepto": "las partes de una función",
+      "enunciado": "Ordena la función que calcula el promedio de dos números.",
+      "lenguaje": "codigo",
+      "sufijo": "\nvoid setup() {\n  int p = promedio(10, 20);\n}",
+      "bloques": [
+        "int promedio(int a, int b) {",
+        "  int suma = a + b;",
+        "  return suma / 2;",
+        "}"
+      ],
+      "reglas": [
+        {
+          "antes": 0,
+          "despues": 1,
+          "titulo": "Casi: falta empezar la función",
+          "porque": "`a` y `b` se reciben en la primera línea.",
+          "pista": "¿qué línea tiene el nombre de la función?"
+        },
+        {
+          "antes": 1,
+          "despues": 2,
+          "titulo": "Casi: devuelves algo que no existe",
+          "porque": "`return` usa `suma`, y aún no se ha calculado.",
+          "pista": "¿dónde nace `suma`?"
+        },
+        {
+          "antes": 2,
+          "despues": 3,
+          "titulo": "Casi: cerraste antes de devolver",
+          "porque": "La llave `}` termina la función.",
+          "pista": "`return` va dentro de las llaves."
+        }
+      ],
+      "bien": "Recibe, calcula y devuelve. Nada se ejecuta después de `return`, por eso va al final."
+    }
+  ]
+}

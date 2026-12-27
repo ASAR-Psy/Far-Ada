@@ -30,7 +30,14 @@ export interface DiagramaDivisor {
   abajo?: { pieza: 'resistencia' | 'ldr' | 'corte'; etiqueta?: string };
   alt: string;
 }
-export type DatosDiagrama = DiagramaCircuito | DiagramaAgua | DiagramaRamas | DiagramaDivisor;
+export interface PiezaPlaca { pieza: 'resistencia' | 'led' | 'ldr' | 'boton'; etiqueta?: string; /** LED: de 0 a 1. */ brillo?: number; /** Botón presionado. */ cerrado?: boolean }
+/** El Arduino y lo que se conecta a cada pin. "toma" es el pin que lee el punto medio de dos piezas. */
+export interface DiagramaPlaca { tipo: 'placa'; filas: { pin: string; piezas: PiezaPlaca[]; toma?: string; viva?: boolean }[]; alt: string }
+export interface DiagramaComputador { tipo: 'computador'; alt: string }
+export type DatosDiagrama = DiagramaCircuito | DiagramaAgua | DiagramaRamas | DiagramaDivisor | DiagramaPlaca | DiagramaComputador;
+
+/** Lo que se ve justo después de ejecutar una línea. Las pruebas lo comparan con el programa real. */
+export interface PasoTraza { linea: number; vars?: Record<string, string>; salida?: string; nota: string }
 
 export interface Fuente { titulo: string; url: string; idioma: string }
 
@@ -42,7 +49,10 @@ export type Interactivo =
   | { tipo: 'divisor'; voltaje: number; fija: number; opciones: number[] }
   | { tipo: 'potenciometro'; voltaje: number }
   | { tipo: 'luz'; voltaje: number; fija: number; niveles: { nombre: string; ohmios: number }[] }
-  | { tipo: 'logica' };
+  | { tipo: 'logica' }
+  | { tipo: 'boton' }
+  | { tipo: 'pwm' }
+  | { tipo: 'traza'; codigo: string[]; pasos: PasoTraza[]; /** Vueltas de loop() que recorre la traza. */ vueltas?: number; /** Lecturas simuladas de analogRead(). */ lecturas?: number[]; /** Milisegundos en cada vuelta. */ tiempos?: number[] };
 
 export interface Pagina {
   titulo: string;
@@ -77,7 +87,7 @@ export interface Numero {
 
 export interface Regla extends Ayuda { antes: number; despues: number }
 
-export type TipoEjercicio = 'predecir' | 'calcular' | 'ordenar' | 'falla';
+export type TipoEjercicio = 'predecir' | 'calcular' | 'ordenar' | 'falla' | 'completar';
 
 export interface Ejercicio {
   id: string;
@@ -89,6 +99,8 @@ export interface Ejercicio {
   /** Cómo queda el circuito al resolverlo. */
   diagramaBien?: DatosDiagrama;
   codigo?: string;
+  /** El código tiene un error de escritura a propósito. */
+  noCompila?: boolean;
   opciones?: Opcion[];
   numero?: Numero;
   bloques?: string[];
@@ -123,10 +135,11 @@ export interface Reto {
   riesgo: { nivel: string; motivo: string; acciones: string[] };
   materiales: { kit: string; cantidad: number; nota?: string }[];
   alternativa?: string;
-  pasos: { titulo: string; texto: string; diagrama?: DatosDiagrama }[];
+  pasos: { titulo: string; texto: string; diagrama?: DatosDiagrama; codigo?: string }[];
   medicion?:
     | { tipo: 'led'; instruccion: string; fuente: number; led: number; resistencias: number[] }
-    | { tipo: 'luz'; instruccion: string; fuente: number; fija: number; condiciones: string[] };
+    | { tipo: 'luz'; instruccion: string; fuente: number; fija: number; condiciones: string[] }
+    | { tipo: 'umbral'; instruccion: string };
   ayuda: { sintoma: string; causa: string }[];
   fuentes: Fuente[];
 }

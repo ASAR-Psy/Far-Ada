@@ -1,17 +1,19 @@
 <script lang="ts">
   import type { DatosDiagrama, Interactivo } from '../lib/tipos.ts';
   import { escribir } from '../lib/numeros.ts';
+  import { formato } from '../lib/texto.ts';
   import Diagrama from './Diagrama.svelte';
   import Icono from './Icono.svelte';
+  import Traza from './Traza.svelte';
   let { i }: { i: Interactivo } = $props();
-  let cual = $state(0), giro = $state(50), tocado = $state(false), oscuro = $state(true), alguien = $state(false);
+  let cual = $state(0), giro = $state(50), brillo = $state(128), tocado = $state(false), oscuro = $state(true), alguien = $state(false);
   const poner = (n: number) => { cual = n; tocado = true; };
 
   const N = '\u00a0', kilo = (r: number) => `${escribir(r / 1000)}${N}kΩ`;
   const tres = (n: number) => escribir(Number(n.toPrecision(3)));
   const ritmoDe = (mA: number) => Math.min(9, Math.max(1, mA * 0.9));
 
-  interface Vista { d: DatosDiagrama; ritmo?: number; botones?: string[]; grupo?: string; nota: string }
+  interface Vista { d: DatosDiagrama; ritmo?: number; botones?: string[]; grupo?: string; desliza?: { nombre: string; max: number; paso: number; lee: string }; onda?: number; nota: string }
   const vista = $derived.by((): Vista | null => {
     if (i.tipo === 'interruptor') return {
       d: { tipo: 'circuito', fuente: '5 V', arriba: { pieza: cual ? 'interruptor-cerrado' : 'interruptor-abierto' }, derecha: { pieza: 'led' }, abajo: { pieza: 'resistencia', etiqueta: '220 Ω' }, encendido: !!cual,
@@ -61,7 +63,22 @@
       const v = (i.voltaje * giro) / 100;
       return {
         d: { tipo: 'divisor', fuente: `${i.voltaje} V`, salida: `${tres(v)} V`, cursor: giro / 100, arriba: { pieza: 'resistencia', etiqueta: '10 kΩ' }, alt: `Potenciómetro de 10 kiloohmios conectado a ${i.voltaje} voltios, girado al ${giro} por ciento. La salida es de ${tres(v)} voltios.` },
+        desliza: { nombre: 'Gira el potenciómetro', max: 100, paso: 5, lee: `${giro} por ciento` },
         ritmo: 3.2, nota: `Entre el cursor y GND hay ${escribir(giro / 10)}${N}kΩ de los 10${N}kΩ, así que salen ${tres(v)}${N}V.`
+      };
+    }
+    if (i.tipo === 'boton') return {
+      d: { tipo: 'placa', filas: [{ pin: '2', piezas: [{ pieza: 'boton', etiqueta: 'botón', cerrado: !!cual }] }, { pin: '9', viva: !!cual, piezas: [{ pieza: 'resistencia', etiqueta: '220 Ω' }, { pieza: 'led', brillo: cual ? 1 : 0 }] }],
+        alt: `Arduino con un botón entre el pin 2 y GND, ${cual ? 'presionado' : 'suelto'}, y un LED ${cual ? 'encendido' : 'apagado'} en el pin 9 con una resistencia de 220 ohmios` },
+      botones: ['Suelto', 'Presionado'], grupo: 'Botón',
+      nota: cual ? '`digitalRead(2)` da `LOW`: el botón une el pin con GND. El programa lo detecta y enciende el LED.' : '`digitalRead(2)` da `HIGH`: la resistencia interna mantiene el pin en 5 V.'
+    };
+    if (i.tipo === 'pwm') {
+      const parte = brillo / 255;
+      return {
+        d: { tipo: 'placa', filas: [{ pin: '~9', viva: brillo > 0, piezas: [{ pieza: 'resistencia', etiqueta: '220 Ω' }, { pieza: 'led', brillo: parte }] }], alt: `Arduino con un LED en el pin 9 y una resistencia de 220 ohmios. Brillo: ${brillo} de 255.` },
+        ritmo: Math.max(1, parte * 6), onda: parte, desliza: { nombre: 'Cambia el brillo', max: 255, paso: 1, lee: `${brillo} de 255` },
+        nota: `\`analogWrite(9, ${brillo})\`: encendido el ${escribir(Math.round(parte * 100))}${N}% del tiempo. En promedio, ${tres(parte * 5)}${N}V.`
       };
     }
     return null;
@@ -75,11 +92,17 @@
       <div class={['fa-seg', { tres: vista.botones.length === 3 }]} role="group" aria-label={vista.grupo}>
         {#each vista.botones as nombre, n (nombre)}<button type="button" aria-pressed={cual === n} onclick={() => poner(n)}>{nombre}</button>{/each}
       </div>
-    {:else}
-      <label for="giro" style="font-weight: 800">Gira el potenciómetro</label>
-      <input id="giro" type="range" min="0" max="100" step="5" bind:value={giro} oninput={() => (tocado = true)} aria-valuetext={`${giro} por ciento`} />
     {/if}
-    <p aria-live="polite" class="nota-viva fa-num">{vista.nota}</p>
+    {#if vista.onda !== undefined}
+      <svg class="onda" viewBox="0 0 318 58" width="100%" aria-hidden="true"><path d={vista.onda <= 0 ? 'M6 50H312' : vista.onda >= 1 ? 'M6 10H312' : 'M6 50' + [0, 1, 2, 3].map((k) => `H${6 + k * 76.5}V10h${76.5 * vista.onda!}V50H${6 + (k + 1) * 76.5}`).join('')} fill="none" stroke="var(--enlace)" stroke-width="3.5" stroke-linejoin="round" /></svg>
+    {/if}
+    {#if vista.desliza}
+      {const z = $derived(vista.desliza)}
+      <label for="giro" style="font-weight: 800">{z.nombre}</label>
+      <input id="giro" type="range" min="0" max={z.max} step={z.paso} value={i.tipo === 'pwm' ? brillo : giro} oninput={(ev) => { const v = Number(ev.currentTarget.value); if (i.tipo === 'pwm') brillo = v; else giro = v; tocado = true; }} aria-valuetext={z.lee} />
+    {/if}
+    <p aria-live="polite" class="nota-viva fa-num">{@html formato(vista.nota)}</p>
+  {:else if i.tipo === 'traza'}<Traza {i} />
   {:else if i.tipo === 'logica'}
     <div class="col" style="gap: 10px">
       {#each [['oscuro', oscuro], ['hayAlguien', alguien]] as const as [nombre, valor], n (nombre)}
@@ -95,6 +118,7 @@
 </section>
 
 <style>
+  .onda { display: block; max-width: 440px; margin: 0 auto; }
   .nota-viva { min-height: 4.5em; }
   .tres { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4em), 1fr)); }
   input[type='range'] { width: 100%; height: 44px; margin: 0; accent-color: var(--enlace); cursor: pointer; }

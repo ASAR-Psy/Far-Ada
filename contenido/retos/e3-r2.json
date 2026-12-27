@@ -1,0 +1,167 @@
+{
+  "id": "e3-r2",
+  "etapa": 3,
+  "titulo": "Una lámpara que decide sola",
+  "minutos": 50,
+  "leccionPrevia": "e3-l8",
+  "placa": "Con tu Arduino Uno",
+  "objetivo": "Medir la luz de tu habitación y elegir dos umbrales para que la lámpara encienda al oscurecer, sin parpadear.",
+  "riesgo": {
+    "nivel": "Riesgo bajo",
+    "motivo": "Trabajas con 5 V por USB.",
+    "acciones": [
+      "Desconecta el cable USB antes de mover cualquier pieza.",
+      "Nunca conectes el LED sin su resistencia.",
+      "No unas directamente 5V con GND: es un cortocircuito.",
+      "Usa solo el LED. No conectes una lámpara de pared: la red eléctrica es peligrosa.",
+      "No lijes ni rompas la fotorresistencia: muchas contienen cadmio, que es tóxico."
+    ]
+  },
+  "materiales": [
+    {
+      "kit": "arduino-uno",
+      "cantidad": 1
+    },
+    {
+      "kit": "cable-usb",
+      "cantidad": 1
+    },
+    {
+      "kit": "protoboard",
+      "cantidad": 1
+    },
+    {
+      "kit": "jumpers",
+      "cantidad": 5
+    },
+    {
+      "kit": "ldr",
+      "cantidad": 1
+    },
+    {
+      "kit": "resistencia-10k",
+      "cantidad": 1
+    },
+    {
+      "kit": "led",
+      "cantidad": 1
+    },
+    {
+      "kit": "resistencia-220",
+      "cantidad": 1
+    }
+  ],
+  "alternativa": "¿No tienes una de 10 kΩ? Usa otra entre 1 kΩ y 47 kΩ: cambiarán las lecturas, y por eso las mides primero. Para el LED sirve cualquiera entre 220 Ω y 1 kΩ.",
+  "pasos": [
+    {
+      "titulo": "Sube el programa de medir",
+      "texto": "Sin piezas conectadas, une la placa al computador, pega este programa y pulsa **Subir**.",
+      "codigo": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(analogRead(A0));\n  delay(300);\n}"
+    },
+    {
+      "titulo": "Desconecta el USB",
+      "texto": "La placa debe estar sin energía mientras armas."
+    },
+    {
+      "titulo": "Arma el circuito",
+      "texto": "**Sensor:** 5V, LDR, punto medio, 10 kΩ, GND. Del punto medio sale un cable al pin **A0**.\n**LED:** pin 9, 220 Ω, pata larga; la corta va a GND.\nPon el LED lejos del sensor, para que no se ilumine a sí mismo.",
+      "diagrama": {
+        "tipo": "placa",
+        "filas": [
+          {
+            "pin": "5V",
+            "toma": "A0",
+            "piezas": [
+              {
+                "pieza": "ldr",
+                "etiqueta": "LDR"
+              },
+              {
+                "pieza": "resistencia",
+                "etiqueta": "10 kΩ"
+              }
+            ]
+          },
+          {
+            "pin": "~9",
+            "piezas": [
+              {
+                "pieza": "resistencia",
+                "etiqueta": "220 Ω"
+              },
+              {
+                "pieza": "led",
+                "brillo": 0
+              }
+            ]
+          }
+        ],
+        "alt": "Esquema: del pin 5V a la fotorresistencia, después a la resistencia de 10 kiloohmios y a GND. El punto donde se unen va al pin A0. Del pin 9 a una resistencia de 220 ohmios, después al LED y a GND."
+      }
+    },
+    {
+      "titulo": "Revisa antes de conectar",
+      "texto": "Sigue cada camino con el dedo. Comprueba que ningún cable una 5V y GND directamente."
+    },
+    {
+      "titulo": "Mide tu habitación",
+      "texto": "Conecta el USB y abre el Monitor serie a 9600. Anota la lectura con el sensor tapado y después con la luz normal. Escríbelas aquí abajo: la app te propone dos umbrales."
+    },
+    {
+      "titulo": "Sube la lámpara",
+      "texto": "No hace falta desarmar. Pega este programa, cambia 400 y 600 por **tus** dos números y pulsa **Subir**.",
+      "codigo": "const int LED = 9;\nconst int ENCENDER = 400;\nconst int APAGAR = 600;\n\nbool encendida = false;\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int lectura = analogRead(A0);\n\n  if (lectura < ENCENDER) {\n    encendida = true;\n  }\n  if (lectura > APAGAR) {\n    encendida = false;\n  }\n\n  digitalWrite(LED, encendida);\n  Serial.println(lectura);\n  delay(100);\n}"
+    },
+    {
+      "titulo": "Pruébala",
+      "texto": "Tapa el sensor poco a poco: el LED enciende. Destápalo: se apaga. Deja la mano a media altura y comprueba que no parpadea."
+    },
+    {
+      "titulo": "Guarda tus piezas",
+      "texto": "Desconecta el USB antes de desarmar."
+    }
+  ],
+  "medicion": {
+    "tipo": "umbral",
+    "instruccion": "Escribe las dos lecturas del monitor serie. La app calcula dos umbrales separados entre ellas."
+  },
+  "ayuda": [
+    {
+      "sintoma": "La lectura siempre es 0 o casi 0",
+      "causa": "La LDR no llega a 5V o al punto medio. Desconecta y revisa que comparta fila con la resistencia."
+    },
+    {
+      "sintoma": "La lectura siempre es cercana a 1023",
+      "causa": "La resistencia de 10 kΩ no llega a GND. Desconecta y revisa ese cable."
+    },
+    {
+      "sintoma": "Los números cambian sin sentido",
+      "causa": "El cable de A0 está suelto y el pin flota. Debe ir al punto donde se unen la LDR y la resistencia."
+    },
+    {
+      "sintoma": "Enciende de día y apaga de noche",
+      "causa": "La LDR y la resistencia están intercambiadas. Desconecta y cámbialas de lugar."
+    },
+    {
+      "sintoma": "Parpadea al oscurecer",
+      "causa": "El LED ilumina el sensor. Aléjalos o pon un papel entre los dos, y mide otra vez."
+    }
+  ],
+  "fuentes": [
+    {
+      "titulo": "SparkFun: fotorresistencia",
+      "url": "https://learn.sparkfun.com/tutorials/photocell-hookup-guide",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: analogRead()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: subir un programa",
+      "url": "https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-uploading-a-sketch/",
+      "idioma": "en inglés"
+    }
+  ]
+}

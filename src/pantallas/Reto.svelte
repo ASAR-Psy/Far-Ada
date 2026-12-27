@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { copiarTexto } from '../lib/archivos.ts';
   import { estado } from '../lib/estado.svelte.ts';
   import { leccionPorId } from '../lib/contenido.ts';
   import { materialesDe } from '../lib/kit.ts';
-  import { conclusionLuz, leerLed, leerLuz } from '../lib/medicion.ts';
+  import { conclusionLuz, leerLed, leerLuz, umbrales } from '../lib/medicion.ts';
   import { escribir } from '../lib/numeros.ts';
   import { formato } from '../lib/texto.ts';
   import type { Reto } from '../lib/tipos.ts';
@@ -21,10 +22,17 @@
   // svelte-ignore state_referenced_locally
   const m = reto.medicion;
   // svelte-ignore state_referenced_locally
-  let filas = $state(m?.tipo === 'led' ? m.resistencias.map((r) => ({ ohmios: escribir(r), voltios: '' })) : (m?.condiciones ?? []).map(() => ({ ohmios: '', voltios: '' })));
+  let filas = $state(m?.tipo === 'led' ? m.resistencias.map((r) => ({ ohmios: escribir(r), voltios: '' })) : (m?.tipo === 'luz' ? m.condiciones : []).map(() => ({ ohmios: '', voltios: '' })));
   // svelte-ignore state_referenced_locally
   let fija = $state(m?.tipo === 'luz' ? escribir(m.fija) : '');
-  const lecturas = $derived(filas.map((f) => (m?.tipo === 'luz' ? leerLuz(m, fija, f.voltios) : m ? leerLed(m, f.ohmios, f.voltios) : {})));
+  const lecturas = $derived(filas.map((f) => (m?.tipo === 'luz' ? leerLuz(m, fija, f.voltios) : m?.tipo === 'led' ? leerLed(m, f.ohmios, f.voltios) : {})));
+
+  let tapado = $state(''), conLuz = $state('');
+  const u = $derived(umbrales(tapado, conLuz));
+  let copiado = $state(-1);
+  async function copiar(texto: string, i: number) {
+    if (await copiarTexto(texto)) copiado = i; else estado.avisar('No pude copiarlo. Mantén presionado el código para seleccionarlo.');
+  }
 
   let celebra = $state(0);
   function terminar() {
@@ -70,7 +78,8 @@
   <ol class="pasos">
     {#each reto.pasos as p, i (i)}
       <li><span class="numero fa-num" aria-hidden="true">{i + 1}</span><div class="col" style="gap: 6px"><h3>{p.titulo}</h3><p class="lectura">{@html formato(p.texto)}</p>
-        {#if p.diagrama}<div class="fa-panel" style="padding: 12px"><Diagrama d={p.diagrama} vivo /></div>{/if}</div></li>
+        {#if p.diagrama}<div class="fa-panel" style="padding: 12px"><Diagrama d={p.diagrama} vivo /></div>{/if}
+        {#if p.codigo}<pre class="codigo">{p.codigo}</pre><button type="button" class="fa-btn2" onclick={() => copiar(p.codigo!, i)}><Icono n={copiado === i ? 'bien' : 'copiar'} chico />{copiado === i ? 'Programa copiado' : 'Copiar programa'}</button>{/if}</div></li>
     {/each}
   </ol>
 </section>
@@ -79,6 +88,13 @@
   <section class="fa-card col">
     <h2>Tus mediciones</h2>
     <p class="lectura">{@html formato(reto.medicion.instruccion)}</p>
+    {#if m?.tipo === 'umbral'}
+      <div class="par">
+        <label>Lectura tapado<input class="fa-campo fa-num corto" type="text" inputmode="numeric" autocomplete="off" bind:value={tapado} /></label>
+        <label>Lectura con luz<input class="fa-campo fa-num corto" type="text" inputmode="numeric" autocomplete="off" bind:value={conLuz} /></label>
+      </div>
+      <p role="status">{#if u.bajo !== undefined}<code>ENCENDER = {u.bajo}</code> y <code>APAGAR = {u.alto}</code>. {/if}{u.nota}</p>
+    {/if}
     {#if m?.tipo === 'luz'}<label class="fija">Resistencia fija, en ohmios (Ω)<input class="fa-campo fa-num corto" type="text" inputmode="decimal" autocomplete="off" bind:value={fija} /></label>{/if}
     {#each filas as f, i (i)}
       {const l = $derived(lecturas[i])}
@@ -116,6 +132,8 @@
   .fa-btn2.corto { min-height: 44px; min-width: 52px; padding: 8px 12px; }
   .pasos { display: flex; flex-direction: column; gap: 18px; }
   .pasos li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+  .pasos .codigo { font-size: .8rem; }
+  @media (max-width: 600px) { .pasos li > .col > :is(.codigo, .fa-btn2) { margin-left: -44px; } }
   .numero { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--suave); color: var(--enlace); font-weight: 800; }
   fieldset { margin: 0; padding: 14px 0 0; border: 0; border-top: 1.5px solid var(--linea); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   legend { float: left; width: 100%; font-weight: 800; }

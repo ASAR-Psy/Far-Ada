@@ -1,0 +1,334 @@
+{
+  "id": "e3-l4",
+  "etapa": 3,
+  "orden": 4,
+  "titulo": "Monitor serie: ver lo que pasa dentro",
+  "portada": "Monitor serie: ver lo que pasa dentro",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 9
+  },
+  "logro": "usar mensajes para encontrar fallas",
+  "fuentes": [
+    {
+      "titulo": "Arduino: monitor serie",
+      "url": "https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-monitor/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: plotter serie",
+      "url": "https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: Serial",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/serial/",
+      "idioma": "en inglés"
+    }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Tu programa puede escribirte",
+      "texto": [
+        "Por el mismo cable USB, el Arduino puede enviarte mensajes. Los ves en el **Monitor serie** del Arduino IDE.",
+        "`Serial.begin(9600)` abre la comunicación. El monitor debe estar a la misma velocidad: 9600.",
+        "`print` escribe y sigue en la misma línea. `println` escribe y pasa a la siguiente."
+      ],
+      "codigo": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int lectura = analogRead(A0);\n  Serial.print(\"Luz: \");\n  Serial.println(lectura);\n  delay(500);\n}"
+    },
+    {
+      "titulo": "Mira cómo decide",
+      "texto": [
+        "El sensor lee 650 y después 300. Avanza y observa la variable y el monitor."
+      ],
+      "interactivo": {
+        "tipo": "traza",
+        "vueltas": 2,
+        "lecturas": [
+          650,
+          300
+        ],
+        "codigo": [
+          "void setup() {",
+          "  Serial.begin(9600);",
+          "}",
+          "",
+          "void loop() {",
+          "  int lectura = analogRead(A0);",
+          "  Serial.println(lectura);",
+          "  if (lectura < 400) {",
+          "    Serial.println(\"Oscuro\");",
+          "  }",
+          "}"
+        ],
+        "pasos": [
+          {
+            "linea": 2,
+            "nota": "Abre la comunicación, una sola vez."
+          },
+          {
+            "linea": 6,
+            "vars": {
+              "lectura": "650"
+            },
+            "nota": "Lee el sensor y guarda 650."
+          },
+          {
+            "linea": 7,
+            "vars": {
+              "lectura": "650"
+            },
+            "salida": "650",
+            "nota": "Envía el valor. Aparece en el monitor."
+          },
+          {
+            "linea": 8,
+            "vars": {
+              "lectura": "650"
+            },
+            "nota": "¿650 es menor que 400? No. Se salta lo que hay entre llaves."
+          },
+          {
+            "linea": 6,
+            "vars": {
+              "lectura": "300"
+            },
+            "nota": "Segunda vuelta: ahora lee 300."
+          },
+          {
+            "linea": 7,
+            "vars": {
+              "lectura": "300"
+            },
+            "salida": "300",
+            "nota": "Envía el valor nuevo."
+          },
+          {
+            "linea": 8,
+            "vars": {
+              "lectura": "300"
+            },
+            "nota": "¿300 es menor que 400? Sí. Entra al bloque."
+          },
+          {
+            "linea": 9,
+            "vars": {
+              "lectura": "300"
+            },
+            "salida": "Oscuro",
+            "nota": "Escribe la palabra. Las comillas indican texto."
+          }
+        ]
+      }
+    },
+    {
+      "titulo": "Buscar fallas con pistas",
+      "texto": [
+        "Cuando algo falla, no adivines:\n1. Di qué esperabas.\n2. Muestra el dato justo **antes** de la decisión.\n3. Compara los dos.",
+        "Si el dato es correcto, la falla está en la decisión. Si es raro, está en el sensor o en los cables.",
+        "El **Plotter serie** dibuja los números como una gráfica. Así verás tu señal cardiaca más adelante. Y deja libres los pines 0 y 1: el Uno los usa para comunicarse."
+      ]
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e3-l4-a",
+      "tipo": "predecir",
+      "concepto": "la diferencia entre print y println",
+      "enunciado": "¿Qué aparece en el monitor?",
+      "codigo": "Serial.print(1);\nSerial.print(2);\nSerial.println(3);\nSerial.println(4);",
+      "opciones": [
+        {
+          "texto": "1234",
+          "titulo": "Casi: hay un salto de línea",
+          "porque": "`println` pasa a la línea siguiente después de escribir.",
+          "pista": "¿qué ocurre después del 3?"
+        },
+        {
+          "texto": "123 y, debajo, 4",
+          "correcta": true
+        },
+        {
+          "texto": "Cada número en su línea",
+          "titulo": "Casi: print no salta",
+          "porque": "`print` se queda en la misma línea.",
+          "pista": "«ln» viene de «line», línea. ¿Quién lo tiene?"
+        }
+      ],
+      "bien": "1, 2 y 3 quedan juntos. `println(3)` termina la línea, y el 4 aparece debajo."
+    },
+    {
+      "id": "e3-l4-b",
+      "tipo": "falla",
+      "concepto": "la velocidad del monitor serie",
+      "enunciado": "El monitor está a 115200 y muestra símbolos extraños. ¿Qué pasa?",
+      "codigo": "void setup() {\n  Serial.begin(9600);\n}",
+      "opciones": [
+        {
+          "texto": "Las velocidades no coinciden",
+          "correcta": true
+        },
+        {
+          "texto": "El cable USB está dañado",
+          "titulo": "Casi: los datos sí llegan",
+          "porque": "Aparecen símbolos, así que hay comunicación. Lo que falla es cómo se interpretan.",
+          "pista": "compara los dos números."
+        },
+        {
+          "texto": "Falta un analogRead()",
+          "titulo": "Casi: no hace falta para escribir",
+          "porque": "Puedes enviar texto sin leer ningún sensor.",
+          "pista": "¿a qué velocidad habla el programa?"
+        }
+      ],
+      "bien": "El programa habla a 9600 y el monitor escucha a 115200. Elige 9600 en el monitor, o cambia el programa."
+    },
+    {
+      "id": "e3-l4-c",
+      "tipo": "calcular",
+      "concepto": "cuántos datos envías por minuto",
+      "enunciado": "El programa escribe una línea y espera con `delay({D})`. ¿Cuántas líneas envía por minuto, aproximadamente?",
+      "numero": {
+        "datos": {
+          "D": 500
+        },
+        "variantes": [
+          {
+            "D": 250
+          },
+          {
+            "D": 1000
+          },
+          {
+            "D": 2000
+          }
+        ],
+        "formula": "60000 / D",
+        "unidad": "",
+        "errores": [
+          {
+            "formula": "1000 / D",
+            "titulo": "Casi: eso es por segundo",
+            "porque": "Un segundo son 1000 ms, pero la pregunta es por minuto.",
+            "pista": "un minuto tiene 60 segundos."
+          },
+          {
+            "formula": "60 / D",
+            "titulo": "Casi: mezclaste segundos y milisegundos",
+            "porque": "60 son segundos y {D} son milisegundos.",
+            "pista": "¿cuántos milisegundos tiene un minuto?"
+          },
+          {
+            "formula": "D * 60",
+            "titulo": "Casi: no se multiplica",
+            "porque": "Más pausa debe dar menos líneas.",
+            "pista": "divide el minuto entre la pausa."
+          },
+          {
+            "formula": "D / 1000",
+            "titulo": "Casi: esa es la pausa en segundos",
+            "porque": "Falta ver cuántas pausas caben en un minuto.",
+            "pista": "divide 60 segundos entre ese valor."
+          }
+        ],
+        "otro": {
+          "titulo": "Casi: pasa el minuto a milisegundos",
+          "porque": "Un minuto son 60 × 1000 = 60 000 ms.",
+          "pista": "60 000 ÷ {D}."
+        }
+      },
+      "bien": "60 000 ms ÷ {D} ms = {resultado} líneas por minuto. En realidad son un poco menos, porque leer y escribir también toma tiempo."
+    },
+    {
+      "id": "e3-l4-d",
+      "tipo": "completar",
+      "concepto": "mostrar el valor de una variable",
+      "enunciado": "Quieres ver el **valor** del sensor. ¿Qué falta?",
+      "codigo": "int lectura = analogRead(A0);\nSerial.println(____);",
+      "opciones": [
+        {
+          "texto": "`\"lectura\"`",
+          "titulo": "Casi: las comillas indican texto",
+          "porque": "Verías la palabra lectura, siempre igual.",
+          "pista": "¿cómo se nombra una variable, con o sin comillas?"
+        },
+        {
+          "texto": "`lectura`",
+          "correcta": true
+        },
+        {
+          "texto": "`A0`",
+          "titulo": "Casi: ese es el nombre del pin",
+          "porque": "En tu Uno, `A0` es otra forma de escribir el número 14. Siempre verías 14.",
+          "pista": "¿dónde guardaste el dato?"
+        }
+      ],
+      "bien": "Sin comillas, el programa busca la variable y envía lo que guarda."
+    },
+    {
+      "id": "e3-l4-e",
+      "tipo": "falla",
+      "concepto": "iniciar la comunicación serie",
+      "enunciado": "El monitor no muestra nada, y la velocidad está en 9600. ¿Qué falta?",
+      "codigo": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  Serial.println(\"Hola\");\n  delay(1000);\n}",
+      "opciones": [
+        {
+          "texto": "Un sensor en A0",
+          "titulo": "Casi: no se usa ningún sensor",
+          "porque": "Este programa solo envía una palabra fija.",
+          "pista": "¿qué debe ocurrir antes de poder enviar?"
+        },
+        {
+          "texto": "Cambiar println por print",
+          "titulo": "Casi: los dos escriben",
+          "porque": "La diferencia es solo el salto de línea.",
+          "pista": "revisa `setup()`."
+        },
+        {
+          "texto": "Serial.begin() en setup()",
+          "correcta": true
+        }
+      ],
+      "bien": "Sin `Serial.begin()` la comunicación nunca se abre. Se escribe una vez, en `setup()`."
+    },
+    {
+      "id": "e3-l4-f",
+      "tipo": "ordenar",
+      "concepto": "leer, mostrar y esperar",
+      "enunciado": "Ordena el código para mostrar líneas como `Lectura: 512`, y que cada vuelta termine con la pausa.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "}",
+      "bloques": [
+        "  int lectura = analogRead(A0);",
+        "  Serial.print(\"Lectura: \");",
+        "  Serial.println(lectura);",
+        "  delay(500);"
+      ],
+      "reglas": [
+        {
+          "antes": 0,
+          "despues": 2,
+          "titulo": "Casi: envías un dato que no tienes",
+          "porque": "`lectura` todavía no existe.",
+          "pista": "¿qué línea lee el sensor?"
+        },
+        {
+          "antes": 1,
+          "despues": 2,
+          "titulo": "Casi: el número salió antes que su nombre",
+          "porque": "Verías 512 y, en la línea siguiente, Lectura:.",
+          "pista": "`println` cierra la línea, así que va al final."
+        },
+        {
+          "antes": 2,
+          "despues": 3,
+          "titulo": "Casi: la pausa va al final",
+          "porque": "La vuelta debe leer, mostrar y después esperar.",
+          "pista": "¿qué línea termina la vuelta?"
+        }
+      ],
+      "bien": "`print` deja la línea abierta y `println` la cierra con el valor. Poner nombre a cada dato ayuda mucho cuando muestras varios."
+    }
+  ]
+}

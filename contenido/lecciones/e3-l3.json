@@ -1,0 +1,317 @@
+{
+  "id": "e3-l3",
+  "etapa": 3,
+  "orden": 3,
+  "titulo": "Leer un botón",
+  "portada": "Leer un botón",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 9
+  },
+  "logro": "leer un botón sin lecturas al azar",
+  "fuentes": [
+    {
+      "titulo": "Arduino: pines digitales",
+      "url": "https://docs.arduino.cc/learn/microcontrollers/digital-pins/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: botón con INPUT_PULLUP",
+      "url": "https://docs.arduino.cc/tutorials/generic/digital-input-pullup/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: detectar un cambio",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/StateChangeDetection/",
+      "idioma": "en inglés"
+    },
+    {
+      "titulo": "Arduino: rebote de un botón",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/Debounce/",
+      "idioma": "en inglés"
+    }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Un pin suelto adivina",
+      "texto": [
+        "`digitalRead()` lee un pin: `HIGH` si hay cerca de 5 V y `LOW` si hay cerca de 0 V. Pero un pin sin conexión **flota**: capta ruido y cambia al azar.",
+        "`INPUT_PULLUP` activa una resistencia dentro del Arduino, de unos 20 kΩ o más, que lleva el pin a 5 V. Así, con el botón suelto siempre lee `HIGH`.",
+        "El botón une el pin con GND. Al presionar lee `LOW`. Parece al revés, así que recuerda: **presionado es LOW**."
+      ],
+      "diagrama": {
+        "tipo": "placa",
+        "filas": [
+          {
+            "pin": "2",
+            "piezas": [
+              {
+                "pieza": "boton",
+                "etiqueta": "botón",
+                "cerrado": false
+              }
+            ]
+          }
+        ],
+        "alt": "Arduino con un botón entre el pin 2 y GND. El botón está suelto."
+      }
+    },
+    {
+      "titulo": "Presiónalo",
+      "texto": [
+        "Este Arduino ya tiene el programa de la página siguiente. Cambia el botón y mira qué lee el pin."
+      ],
+      "interactivo": {
+        "tipo": "boton"
+      }
+    },
+    {
+      "titulo": "El programa completo",
+      "texto": [
+        "Lee el botón, pregunta si está presionado y actúa. `loop()` lo repite miles de veces por segundo, así que parece instantáneo.",
+        "**Un detalle real:** al presionar, los contactos **rebotan** unos milisegundos. Si cuentas pulsaciones, una puede parecer varias. Una pausa corta, como `delay(50)`, suele bastar para empezar."
+      ],
+      "codigo": "const int BOTON = 2;\nconst int LED = 9;\n\nvoid setup() {\n  pinMode(BOTON, INPUT_PULLUP);\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BOTON) == LOW) {\n    digitalWrite(LED, HIGH);\n  } else {\n    digitalWrite(LED, LOW);\n  }\n}"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e3-l3-a",
+      "tipo": "predecir",
+      "concepto": "qué lee un botón suelto con INPUT_PULLUP",
+      "enunciado": "El pin 2 usa `INPUT_PULLUP` y el botón está suelto. ¿Qué lee?",
+      "diagrama": {
+        "tipo": "placa",
+        "filas": [
+          {
+            "pin": "2",
+            "piezas": [
+              {
+                "pieza": "boton",
+                "etiqueta": "botón",
+                "cerrado": false
+              }
+            ]
+          }
+        ],
+        "alt": "Arduino con un botón entre el pin 2 y GND. El botón está suelto."
+      },
+      "opciones": [
+        {
+          "texto": "`HIGH`",
+          "correcta": true
+        },
+        {
+          "texto": "`LOW`",
+          "titulo": "Casi: eso ocurre al presionar",
+          "porque": "`LOW` aparece cuando el botón une el pin con GND.",
+          "pista": "sin presionar, ¿hacia dónde lleva el pin la resistencia interna?"
+        },
+        {
+          "texto": "Un valor al azar",
+          "titulo": "Casi: para eso está la resistencia",
+          "porque": "El pin flotaría con `INPUT`. Con `INPUT_PULLUP` tiene un valor definido.",
+          "pista": "«pull up» significa «tirar hacia arriba»."
+        }
+      ],
+      "bien": "La resistencia interna lo mantiene cerca de 5 V, y eso se lee como `HIGH`."
+    },
+    {
+      "id": "e3-l3-b",
+      "tipo": "calcular",
+      "concepto": "la corriente de un botón con INPUT_PULLUP",
+      "enunciado": "La resistencia interna es de {R} kΩ y el pin está a 5 V. ¿Cuántos mA pasan al presionar?",
+      "diagrama": {
+        "tipo": "placa",
+        "filas": [
+          {
+            "pin": "2",
+            "piezas": [
+              {
+                "pieza": "boton",
+                "etiqueta": "botón",
+                "cerrado": true
+              }
+            ]
+          }
+        ],
+        "alt": "Arduino con un botón entre el pin 2 y GND. El botón está presionado."
+      },
+      "numero": {
+        "datos": {
+          "R": 20
+        },
+        "variantes": [
+          {
+            "R": 25
+          },
+          {
+            "R": 40
+          },
+          {
+            "R": 50
+          }
+        ],
+        "formula": "5 / R",
+        "unidad": "mA",
+        "errores": [
+          {
+            "formula": "5 / (R * 1000)",
+            "titulo": "Casi: esos son amperios",
+            "porque": "La cuenta está bien, pero la pregunta pide miliamperios.",
+            "pista": "multiplica por 1000."
+          },
+          {
+            "formula": "5 / R * 1000",
+            "titulo": "Casi: te sobra un 1000",
+            "porque": "Con voltios y kΩ, el resultado ya sale en mA.",
+            "pista": "divide 5 entre {R}, sin convertir."
+          },
+          {
+            "formula": "R / 5",
+            "titulo": "Casi: la división va al revés",
+            "porque": "I = V ÷ R: el voltaje va arriba.",
+            "pista": "5 ÷ {R}."
+          },
+          {
+            "formula": "5 * R",
+            "titulo": "Casi: la ley de Ohm divide",
+            "porque": "Más resistencia debe dar menos corriente.",
+            "pista": "I = V ÷ R."
+          }
+        ],
+        "otro": {
+          "titulo": "Casi: usa la ley de Ohm",
+          "porque": "Al presionar, los 5 V quedan sobre la resistencia interna.",
+          "pista": "5 V ÷ {R} kΩ da mA."
+        }
+      },
+      "bien": "5 V ÷ {R} kΩ = {resultado} mA. Es muy poco: por eso este botón no necesita una resistencia externa."
+    },
+    {
+      "id": "e3-l3-c",
+      "tipo": "completar",
+      "concepto": "detectar que un botón está presionado",
+      "enunciado": "El LED debe encender **al presionar**. ¿Qué falta?",
+      "codigo": "pinMode(2, INPUT_PULLUP);\n\nif (digitalRead(2) == ____) {\n  digitalWrite(9, HIGH);\n}",
+      "opciones": [
+        {
+          "texto": "`HIGH`",
+          "titulo": "Casi: es al revés",
+          "porque": "Con `INPUT_PULLUP`, `HIGH` significa que el botón está suelto.",
+          "pista": "al presionar, ¿el pin queda unido a 5 V o a GND?"
+        },
+        {
+          "texto": "`LOW`",
+          "correcta": true
+        },
+        {
+          "texto": "`INPUT`",
+          "titulo": "Casi: es un modo, no una lectura",
+          "porque": "`INPUT` configura el pin. `digitalRead()` responde `HIGH` o `LOW`.",
+          "pista": "¿qué voltaje hay en GND?"
+        }
+      ],
+      "bien": "Al presionar, el pin queda unido a GND y lee `LOW`."
+    },
+    {
+      "id": "e3-l3-d",
+      "tipo": "falla",
+      "concepto": "por qué un pin flota",
+      "enunciado": "El botón une el pin 2 con GND. El LED parpadea solo, aunque nadie toca nada. ¿Cuál es la falla?",
+      "codigo": "void setup() {\n  pinMode(2, INPUT);\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    digitalWrite(9, HIGH);\n  } else {\n    digitalWrite(9, LOW);\n  }\n}",
+      "opciones": [
+        {
+          "texto": "El LED está al revés",
+          "titulo": "Casi: entonces no encendería",
+          "porque": "El LED sí responde al programa. Lo que falla es la información que recibe.",
+          "pista": "con el botón suelto, ¿a qué está unido el pin 2?"
+        },
+        {
+          "texto": "El pin 2 está flotando",
+          "correcta": true
+        },
+        {
+          "texto": "Falta un delay()",
+          "titulo": "Casi: una pausa no lo arregla",
+          "porque": "Leería valores al azar, solo que más despacio.",
+          "pista": "mira la primera línea de `setup()`."
+        }
+      ],
+      "bien": "Con `INPUT` y el botón suelto, el pin 2 no está unido a nada. `INPUT_PULLUP` le da un valor definido."
+    },
+    {
+      "id": "e3-l3-e",
+      "tipo": "falla",
+      "concepto": "la diferencia entre presionado y recién presionado",
+      "enunciado": "Presionas el botón **una vez** y `cuenta` aumenta muchísimo. ¿Por qué?",
+      "codigo": "void loop() {\n  if (digitalRead(2) == LOW) {\n    cuenta = cuenta + 1;\n  }\n}",
+      "opciones": [
+        {
+          "texto": "Suma en cada vuelta mientras presionas",
+          "correcta": true
+        },
+        {
+          "texto": "El botón está dañado",
+          "titulo": "Casi: el botón responde bien",
+          "porque": "Es el programa el que pregunta demasiadas veces.",
+          "pista": "¿cuántas vueltas da `loop()` mientras tu dedo está abajo?"
+        },
+        {
+          "texto": "La suma está mal escrita",
+          "titulo": "Casi: suma de uno en uno",
+          "porque": "`cuenta + 1` es correcto. Lo raro es cuántas veces ocurre.",
+          "pista": "¿el programa pregunta «está presionado» o «acaba de presionarse»?"
+        }
+      ],
+      "bien": "`loop()` da miles de vueltas por segundo. Hay que contar solo el **cambio**, de suelto a presionado. Lo armas en el siguiente ejercicio."
+    },
+    {
+      "id": "e3-l3-f",
+      "tipo": "ordenar",
+      "concepto": "contar solo el momento de presionar",
+      "enunciado": "`antes` guarda la lectura de la vuelta anterior. Ordena el código para contar **una vez** por pulsación.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "  delay(50);\n}",
+      "bloques": [
+        "  int ahora = digitalRead(2);",
+        "  if (antes == HIGH && ahora == LOW) {",
+        "    cuenta++;",
+        "  }",
+        "  antes = ahora;"
+      ],
+      "reglas": [
+        {
+          "antes": 0,
+          "despues": 1,
+          "titulo": "Casi: comparas sin haber leído",
+          "porque": "La pregunta usa `ahora`, que aún no existe.",
+          "pista": "¿qué línea lee el botón?"
+        },
+        {
+          "antes": 1,
+          "despues": 2,
+          "titulo": "Casi: cuentas sin preguntar",
+          "porque": "`cuenta++` debe estar dentro del `if`.",
+          "pista": "¿qué debe cumplirse para sumar?"
+        },
+        {
+          "antes": 2,
+          "despues": 3,
+          "titulo": "Casi: cerraste antes de tiempo",
+          "porque": "La llave `}` termina el `if`. Si cierra antes, la suma ocurre siempre.",
+          "pista": "¿qué línea va entre las llaves?"
+        },
+        {
+          "antes": 3,
+          "despues": 4,
+          "titulo": "Casi: solo recordarías a veces",
+          "porque": "Dentro del `if`, `antes` no se actualizaría al soltar el botón.",
+          "pista": "la memoria se actualiza en todas las vueltas."
+        }
+      ],
+      "bien": "Leer, comparar con la vuelta anterior, contar y recordar. La pausa de 50 ms deja pasar el rebote. Lo usarás en el próximo reto."
+    }
+  ]
+}
