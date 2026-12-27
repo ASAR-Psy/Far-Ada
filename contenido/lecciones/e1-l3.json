@@ -1,0 +1,148 @@
+{
+  "id": "e1-l3",
+  "etapa": 1,
+  "orden": 3,
+  "titulo": "La resistencia correcta para un LED",
+  "portada": "La resistencia correcta para un LED",
+  "minutos": { "leccion": 7, "ejercicios": 9 },
+  "logro": "elegir la resistencia que protege un LED",
+  "fuentes": [
+    { "titulo": "SparkFun: diodos LED", "url": "https://learn.sparkfun.com/tutorials/light-emitting-diodes-leds", "idioma": "en inglés" },
+    { "titulo": "Arduino: ejemplo Blink", "url": "https://docs.arduino.cc/built-in-examples/basics/Blink/", "idioma": "en inglés" },
+    { "titulo": "Arduino: pines del UNO R3", "url": "https://docs.arduino.cc/resources/pinouts/A000073-full-pinout.pdf", "idioma": "PDF en inglés" }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Un LED tiene sentido",
+      "texto": [
+        "La corriente pasa por un LED en una sola dirección. La pata **larga** va hacia el positivo; la **corta**, hacia el negativo.",
+        "Encendido, un LED rojo se queda con unos 2 V. Los azules y blancos suelen necesitar unos 3 V.",
+        "Un LED no se frena solo: con un poco más de voltaje, su corriente sube muchísimo. Por eso siempre lleva una resistencia en su camino."
+      ],
+      "diagrama": { "tipo": "circuito", "fuente": "5 V", "arriba": { "pieza": "resistencia", "etiqueta": "R" }, "derecha": { "pieza": "led", "etiqueta": "2 V" }, "flecha": { "en": "abajo", "grosor": 5 }, "encendido": true, "alt": "Circuito con una fuente de 5 voltios, una resistencia y un LED rojo encendido que se queda con 2 voltios" }
+    },
+    {
+      "titulo": "Repartir el voltaje",
+      "texto": [
+        "La fuente da 5 V y el LED se queda con 2 V. Los 3 V restantes quedan en la resistencia. Con ellos calculas:",
+        "**Ejemplo:** quieres 15 mA.\n1. Voltaje en la resistencia: 5 − 2 = 3 V.\n2. Corriente en amperios: 15 mA = 0,015 A.\n3. Resistencia: 3 ÷ 0,015 = 200 Ω.",
+        "Si no tienes 200 Ω, usa el siguiente valor **mayor**: 220 Ω. Pasarán unos 13,6 mA, un poco menos y con más margen."
+      ],
+      "formula": { "principal": "R = (V − V LED) ÷ I", "nota": "En los pines de tu Arduino Uno, diseña para 20 mA o menos" }
+    },
+    {
+      "titulo": "Ahora, con un programa",
+      "texto": [
+        "Un pin del Arduino puede hacer de interruptor. En `HIGH` entrega unos 5 V; en `LOW`, 0 V.",
+        "`setup()` se ejecuta una vez, al encender. `loop()` se repite sin parar. `delay(1000)` espera 1000 milisegundos, es decir, 1 segundo."
+      ],
+      "codigo": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(1000);\n  digitalWrite(13, LOW);\n  delay(1000);\n}"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e1-l3-a",
+      "tipo": "calcular",
+      "concepto": "cómo se reparte el voltaje",
+      "enunciado": "La fuente es de {V} V y el LED se queda con {L} V. ¿Cuántos voltios quedan en la resistencia?",
+      "diagrama": { "tipo": "circuito", "fuente": "{V} V", "arriba": { "pieza": "resistencia", "etiqueta": "? V" }, "derecha": { "pieza": "led", "etiqueta": "{L} V" }, "encendido": true, "alt": "Circuito con una fuente de {V} voltios, una resistencia con voltaje desconocido y un LED con {L} voltios" },
+      "numero": {
+        "datos": { "V": 5, "L": 2 },
+        "variantes": [{ "V": 9, "L": 2 }, { "V": 5, "L": 3.2 }, { "V": 5, "L": 1.8 }],
+        "formula": "V - L",
+        "unidad": "V",
+        "errores": [
+          { "formula": "V", "titulo": "Casi: el LED también cuenta", "porque": "Ese es el voltaje total de la fuente. El LED ya se queda con una parte.", "pista": "¿cuánto queda después de restar lo del LED?" },
+          { "formula": "V + L", "titulo": "Casi: no se suman", "porque": "La fuente reparte su voltaje entre las piezas. Ninguna puede recibir más de lo que hay.", "pista": "las dos partes juntas deben dar {V} V." },
+          { "formula": "L", "titulo": "Casi: esa es la parte del LED", "porque": "La resistencia recibe el resto, que no siempre es igual.", "pista": "{V} V en total, menos los {L} V del LED." },
+          { "formula": "V / 2", "titulo": "Casi: no se reparte por igual", "porque": "El voltaje no se divide en mitades. El LED fija su parte y la resistencia recibe el resto.", "pista": "resta en lugar de dividir." }
+        ],
+        "otro": { "titulo": "Casi: es una resta", "porque": "Los voltajes del LED y de la resistencia deben sumar el de la fuente.", "pista": "{V} − {L}." }
+      },
+      "bien": "{V} V − {L} V = {resultado} V. En un camino único, los voltajes de las piezas suman el de la fuente."
+    },
+    {
+      "id": "e1-l3-b",
+      "tipo": "calcular",
+      "concepto": "restar el voltaje del LED antes de dividir",
+      "enunciado": "Con {V} V y un LED de {L} V, quieres {M} mA. ¿De cuántos ohmios debe ser la resistencia?",
+      "numero": {
+        "datos": { "V": 5, "L": 2, "M": 10 },
+        "variantes": [{ "V": 5, "L": 2, "M": 15 }, { "V": 9, "L": 2, "M": 20 }, { "V": 5, "L": 1.8, "M": 16 }],
+        "formula": "(V - L) / (M / 1000)",
+        "unidad": "Ω",
+        "errores": [
+          { "formula": "V / (M / 1000)", "titulo": "Casi: olvidaste el LED", "porque": "Usaste los {V} V completos, pero en la resistencia solo queda lo que no se lleva el LED.", "pista": "resta primero los {L} V del LED." },
+          { "formula": "(V - L) / M", "titulo": "Casi: faltan los amperios", "porque": "La resta está bien, pero dividiste entre miliamperios.", "pista": "¿cuántos amperios son {M} mA?" },
+          { "formula": "L / (M / 1000)", "titulo": "Casi: usaste el voltaje del LED", "porque": "Para la resistencia necesitas su propio voltaje, no el del LED.", "pista": "¿cuántos voltios quedan en la resistencia?" },
+          { "formula": "(V + L) / (M / 1000)", "titulo": "Casi: no se suman", "porque": "Sumaste los voltajes. La resistencia recibe la diferencia.", "pista": "{V} − {L}, y después divide." },
+          { "formula": "V / M", "titulo": "Casi: faltan dos pasos", "porque": "Usaste el voltaje completo y dividiste entre miliamperios.", "pista": "primero resta el LED; después convierte la corriente a amperios." }
+        ],
+        "otro": { "titulo": "Casi: vamos por partes", "porque": "Ese valor no sale de R = (V − V LED) ÷ I con estos datos.", "pista": "tres pasos: resta {V} − {L}, pasa {M} mA a amperios y divide." }
+      },
+      "bien": "({V} − {L}) V ÷ ({M} ÷ 1000) A = {resultado} Ω. Si no tienes ese valor exacto, usa el siguiente mayor."
+    },
+    {
+      "id": "e1-l3-c",
+      "tipo": "predecir",
+      "concepto": "cómo la resistencia cambia el brillo",
+      "enunciado": "Cambias la resistencia de 220 Ω por una de 10 kΩ. ¿Qué le pasa al LED?",
+      "opciones": [
+        { "texto": "Brilla muy poco", "correcta": true, "comprobacion": "(5 - 2) / 10000 * 1000 = 0.3" },
+        { "texto": "Brilla más", "titulo": "Casi: es al revés", "porque": "Más resistencia deja pasar menos corriente, y el brillo depende de la corriente.", "pista": "calcula 3 V ÷ 10 kΩ y compáralo con 13,6 mA." },
+        { "texto": "Se quema", "titulo": "Casi: ese riesgo está en el otro extremo", "porque": "Un LED se daña por exceso de corriente. Con 10 kΩ pasa muy poca.", "pista": "¿cuántos mA pasan con 3 V y 10 kΩ?" }
+      ],
+      "bien": "3 V ÷ 10 kΩ = 0,3 mA, unas 45 veces menos que con 220 Ω. Se ve tenue, y no corre peligro. Lo comprobarás en el reto."
+    },
+    {
+      "id": "e1-l3-d",
+      "tipo": "falla",
+      "concepto": "la orientación del LED",
+      "enunciado": "El recorrido está completo y la resistencia es correcta, pero el LED no enciende. ¿Cuál es la falla?",
+      "diagrama": { "tipo": "circuito", "fuente": "5 V", "arriba": { "pieza": "resistencia", "etiqueta": "220 Ω" }, "derecha": { "pieza": "led-invertido" }, "alt": "Circuito completo con una fuente de 5 voltios, una resistencia de 220 ohmios y un LED cuyo triángulo apunta en contra de la corriente" },
+      "diagramaBien": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "220 Ω"}, "derecha": {"pieza": "led"}, "encendido": true, "alt": "El mismo circuito con el LED girado: el triángulo apunta en el sentido de la corriente y enciende."},
+      "opciones": [
+        { "texto": "Falta una resistencia", "titulo": "Casi: ya tiene una", "porque": "220 Ω es suficiente para un LED con 5 V.", "pista": "mira hacia dónde apunta el triángulo del LED." },
+        { "texto": "El LED está al revés", "correcta": true },
+        { "texto": "La fuente es muy débil", "titulo": "Casi: 5 V alcanzan", "porque": "Un LED rojo necesita unos 2 V. Con 5 V sobra.", "pista": "la corriente baja por la derecha. ¿El triángulo apunta en esa dirección?" }
+      ],
+      "bien": "El triángulo debe apuntar en el sentido de la corriente. Con el cable desconectado, gira el LED: la pata larga va hacia el positivo."
+    },
+    {
+      "id": "e1-l3-e",
+      "tipo": "falla",
+      "concepto": "por qué un LED necesita resistencia",
+      "enunciado": "Antes de conectar la energía, revisas este montaje. ¿Qué problema tiene?",
+      "diagrama": { "tipo": "circuito", "fuente": "5 V", "derecha": { "pieza": "led", "etiqueta": "LED" }, "alt": "Circuito con una fuente de 5 voltios conectada directamente a un LED, sin resistencia" },
+      "diagramaBien": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "220 Ω"}, "derecha": {"pieza": "led", "etiqueta": "LED"}, "encendido": true, "alt": "El mismo circuito con una resistencia de 220 ohmios antes del LED: enciende con una corriente segura."},
+      "opciones": [
+        { "texto": "El LED no va a encender", "titulo": "Casi: sí encendería, y ese es el problema", "porque": "Encendería con demasiada corriente y podría dañarse enseguida.", "pista": "¿qué pieza limita la corriente en este circuito?" },
+        { "texto": "Falta la resistencia", "correcta": true },
+        { "texto": "Ninguno, está listo", "titulo": "Casi: falta una protección", "porque": "El LED no limita su propia corriente. Algo más debe hacerlo.", "pista": "compáralo con el diagrama de la explicación. ¿Qué falta?" }
+      ],
+      "bien": "Sin resistencia, casi nada limita la corriente. Puede dañar el LED y, si lo conectas a un pin, también el Arduino. Bien visto: lo encontraste antes de conectar."
+    },
+    {
+      "id": "e1-l3-f",
+      "tipo": "ordenar",
+      "concepto": "la secuencia de un parpadeo",
+      "enunciado": "Ordena el código para que el LED empiece **encendido 1 segundo** y después se apague **medio segundo**.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "}",
+      "bloques": [
+        "  digitalWrite(13, HIGH);",
+        "  delay(1000);",
+        "  digitalWrite(13, LOW);",
+        "  delay(500);"
+      ],
+      "reglas": [
+        { "antes": 0, "despues": 2, "titulo": "Casi: empieza apagado", "porque": "El primer cambio que haces es apagar el LED con LOW.", "pista": "¿qué palabra enciende el pin: HIGH o LOW?" },
+        { "antes": 0, "despues": 1, "titulo": "Casi: esperas antes de encender", "porque": "La pausa de 1 segundo ocurre antes de encender el LED.", "pista": "cada pausa mantiene el estado que fijaste justo antes." },
+        { "antes": 1, "despues": 2, "titulo": "Casi: se apaga demasiado pronto", "porque": "Enciendes y apagas sin el segundo de espera entre ambos. No alcanzarías a verlo.", "pista": "¿qué pausa debe ir entre HIGH y LOW?" },
+        { "antes": 2, "despues": 3, "titulo": "Casi: la pausa corta está fuera de lugar", "porque": "El medio segundo debe contar con el LED apagado.", "pista": "primero apaga y luego espera 500 milisegundos." }
+      ],
+      "bien": "Encender, esperar 1000 ms, apagar, esperar 500 ms. Al llegar al final, loop() vuelve a empezar y el LED parpadea."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "e1-l2",
+  "etapa": 1,
+  "orden": 2,
+  "titulo": "Ley de Ohm",
+  "portada": "Ley de Ohm: calcula la corriente",
+  "minutos": { "leccion": 6, "ejercicios": 8 },
+  "logro": "calcular la corriente con I = V ÷ R",
+  "fuentes": [
+    { "titulo": "SparkFun: ley de Ohm", "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law", "idioma": "en inglés" },
+    { "titulo": "PhET: simulador de la ley de Ohm", "url": "https://phet.colorado.edu/es/simulations/ohms-law", "idioma": "en español, interactivo" }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Una relación exacta",
+      "texto": ["El voltaje empuja, la resistencia frena y la corriente es lo que logra pasar. Cambia la resistencia y mira qué ocurre."],
+      "interactivo": { "tipo": "ohm", "voltaje": 5, "resistencias": [1000, 2000] },
+      "formula": { "principal": "I = V ÷ R", "nota": "Corriente = voltaje ÷ resistencia" }
+    },
+    {
+      "titulo": "Primero las unidades",
+      "texto": [
+        "La fórmula espera voltios y ohmios, y responde en amperios. Si tienes kΩ, conviértelos antes.",
+        "**Ejemplo:** 5 V y 1 kΩ.\n1. Convierte: 1 kΩ = 1000 Ω.\n2. Divide: 5 ÷ 1000 = 0,005 A.\n3. Expresa en miliamperios: 0,005 × 1000 = 5 mA.",
+        "**Atajo:** voltios ÷ kiloohmios da miliamperios directamente. 5 V ÷ 1 kΩ = 5 mA."
+      ],
+      "diagrama": { "tipo": "circuito", "fuente": "5 V", "arriba": { "pieza": "resistencia", "etiqueta": "1 kΩ" }, "flecha": { "en": "derecha", "etiqueta": "5 mA", "grosor": 7 }, "alt": "Circuito con una fuente de 5 voltios y una resistencia de 1 kiloohmio, por la que pasan 5 miliamperios" }
+    },
+    {
+      "titulo": "La misma ley, tres preguntas",
+      "texto": [
+        "Si conoces dos valores, puedes hallar el tercero:",
+        "**¿Cuánta corriente pasa?** I = V ÷ R\n**¿Qué resistencia necesito?** R = V ÷ I\n**¿Qué voltaje hay en la resistencia?** V = I × R",
+        "La ley de Ohm describe muy bien a las resistencias. Otras piezas, como el LED, se comportan distinto. Lo verás en la próxima lección."
+      ],
+      "formula": { "principal": "R = V ÷ I", "nota": "Con I en amperios, R sale en ohmios" }
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e1-l2-a",
+      "tipo": "calcular",
+      "concepto": "pasar de kΩ a Ω antes de dividir",
+      "enunciado": "¿Cuánta corriente pasa por la resistencia?",
+      "diagrama": { "tipo": "circuito", "fuente": "5 V", "arriba": { "pieza": "resistencia", "etiqueta": "10 kΩ" }, "flecha": { "en": "derecha", "etiqueta": "I = ?", "grosor": 6 }, "alt": "Circuito con una fuente de 5 voltios y una resistencia de 10 kiloohmios. La corriente es la incógnita." },
+      "opciones": [
+        { "texto": "2 mA", "comprobacion": "10 / 5 = 2", "titulo": "Casi: la división va al revés", "porque": "Obtuviste 2 porque hiciste 10 ÷ 5. En la ley de Ohm, el voltaje va primero.", "pista": "vuelve a I = V ÷ R. ¿Qué número va antes del signo ÷?" },
+        { "texto": "0,5 A", "comprobacion": "5 / 10 = 0.5", "titulo": "Casi: falta el kilo", "porque": "5 ÷ 10 sí da 0,5. Pero la resistencia es de 10 kΩ, no de 10 Ω.", "pista": "kilo significa mil. ¿Cuántos ohmios son 10 kΩ?" },
+        { "texto": "0,5 mA", "correcta": true, "comprobacion": "5 / 10000 * 1000 = 0.5" },
+        { "texto": "0,0005 mA", "comprobacion": "5 / 10000 = 0.0005", "titulo": "Casi: revisa la unidad", "porque": "El número 0,0005 está bien calculado, pero son amperios, no miliamperios.", "pista": "1 A son 1000 mA. ¿Cuántos mA son 0,0005 A?" }
+      ],
+      "bien": "5 V ÷ 10 000 Ω = 0,0005 A, que son 0,5 mA. Diez veces más resistencia que 1 kΩ deja pasar diez veces menos corriente."
+    },
+    {
+      "id": "e1-l2-b",
+      "tipo": "calcular",
+      "concepto": "calcular la corriente",
+      "enunciado": "Una batería de {V} V alimenta una resistencia de {K} kΩ. ¿Cuántos miliamperios pasan?",
+      "diagrama": { "tipo": "circuito", "fuente": "{V} V", "arriba": { "pieza": "resistencia", "etiqueta": "{K} kΩ" }, "flecha": { "en": "derecha", "etiqueta": "I = ?", "grosor": 6 }, "alt": "Circuito con una fuente de {V} voltios y una resistencia de {K} kiloohmios. La corriente es la incógnita." },
+      "numero": {
+        "datos": { "V": 9, "K": 3 },
+        "variantes": [{ "V": 5, "K": 2 }, { "V": 9, "K": 4.5 }, { "V": 3, "K": 1.5 }],
+        "formula": "V / (K * 1000) * 1000",
+        "unidad": "mA",
+        "errores": [
+          { "formula": "V / (K * 1000)", "titulo": "Casi: eso son amperios", "porque": "La división está bien, pero el resultado de voltios entre ohmios sale en amperios.", "pista": "multiplica por 1000 para pasar a miliamperios." },
+          { "formula": "K / V", "titulo": "Casi: la división va al revés", "porque": "Dividiste la resistencia entre el voltaje.", "pista": "el voltaje empuja, así que va arriba: I = V ÷ R." },
+          { "formula": "K * 1000 / V", "titulo": "Casi: la división va al revés", "porque": "Convertiste bien los kΩ, pero dividiste la resistencia entre el voltaje.", "pista": "I = V ÷ R. ¿Cuál va primero?" },
+          { "formula": "V * K", "titulo": "Casi: multiplicaste", "porque": "Multiplicar por la resistencia haría que más freno diera más corriente, y es al revés.", "pista": "para hallar la corriente se divide: I = V ÷ R." },
+          { "formula": "V / K * 1000", "titulo": "Casi: convertiste una vez de más", "porque": "Voltios entre kiloohmios ya da miliamperios. No hace falta multiplicar otra vez por 1000.", "pista": "usa un solo camino: o conviertes a ohmios, o usas el atajo." }
+        ],
+        "otro": { "titulo": "Casi: vamos por partes", "porque": "Ese valor no sale de I = V ÷ R con estos datos.", "pista": "convierte {K} kΩ a ohmios, divide {V} entre ese número y pasa el resultado a mA." }
+      },
+      "bien": "{V} V ÷ {K} kΩ = {resultado} mA. Con el atajo no hizo falta convertir."
+    },
+    {
+      "id": "e1-l2-c",
+      "tipo": "calcular",
+      "concepto": "despejar la resistencia",
+      "enunciado": "Quieres que por una resistencia pasen {M} mA con {V} V. ¿De cuántos ohmios debe ser?",
+      "numero": {
+        "datos": { "V": 5, "M": 10 },
+        "variantes": [{ "V": 9, "M": 20 }, { "V": 3, "M": 5 }, { "V": 5, "M": 4 }],
+        "formula": "V / (M / 1000)",
+        "unidad": "Ω",
+        "errores": [
+          { "formula": "V / M", "titulo": "Casi: faltan los amperios", "porque": "Dividiste entre {M}, como si fueran amperios. Son miliamperios, mil veces menos.", "pista": "¿cuántos amperios son {M} mA?" },
+          { "formula": "M / V", "titulo": "Casi: la división va al revés", "porque": "Dividiste la corriente entre el voltaje.", "pista": "R = V ÷ I. El voltaje va primero." },
+          { "formula": "M / 1000 / V", "titulo": "Casi: la división va al revés", "porque": "Convertiste bien a amperios, pero dividiste la corriente entre el voltaje.", "pista": "R = V ÷ I. El voltaje va primero." },
+          { "formula": "V * M / 1000", "titulo": "Casi: multiplicaste", "porque": "Voltaje por corriente da potencia, en vatios. Aquí buscas resistencia.", "pista": "para hallar la resistencia se divide: R = V ÷ I." },
+          { "formula": "V * M", "titulo": "Casi: multiplicaste", "porque": "Para hallar la resistencia hay que dividir el voltaje entre la corriente.", "pista": "R = V ÷ I, con I en amperios." }
+        ],
+        "otro": { "titulo": "Casi: vamos por partes", "porque": "Ese valor no sale de R = V ÷ I con estos datos.", "pista": "primero pasa {M} mA a amperios; después divide {V} entre ese número." }
+      },
+      "bien": "{M} mA son {M} ÷ 1000 A. Entonces R = {V} V ÷ ({M} ÷ 1000) A = {resultado} Ω."
+    },
+    {
+      "id": "e1-l2-d",
+      "tipo": "predecir",
+      "concepto": "cómo el voltaje cambia la corriente",
+      "enunciado": "Por una resistencia pasan 4 mA. Duplicas el voltaje y no cambias la resistencia. ¿Cuánta corriente pasa ahora?",
+      "opciones": [
+        { "texto": "2 mA", "comprobacion": "4 / 2 = 2", "titulo": "Casi: eso pasaría con el doble de resistencia", "porque": "La corriente baja a la mitad cuando duplicas el freno. Aquí duplicaste el empuje.", "pista": "en I = V ÷ R, ¿qué le pasa al resultado si V se hace el doble?" },
+        { "texto": "4 mA", "titulo": "Casi: algo sí cambió", "porque": "La resistencia es la misma, pero el empuje es el doble.", "pista": "prueba con números: 4 V ÷ 1 kΩ y luego 8 V ÷ 1 kΩ." },
+        { "texto": "8 mA", "correcta": true, "comprobacion": "4 * 2 = 8" }
+      ],
+      "bien": "El doble de voltaje con la misma resistencia da el doble de corriente: 8 mA. Voltaje y corriente crecen juntos."
+    },
+    {
+      "id": "e1-l2-e",
+      "tipo": "falla",
+      "concepto": "detectar un error de unidades",
+      "enunciado": "Alguien calculó la corriente con 5 V y 2 kΩ, y se equivocó en una línea. ¿En cuál?",
+      "codigo": "A   I = V ÷ R\nB   I = 5 ÷ 2\nC   5 ÷ 2 = 2,5",
+      "opciones": [
+        { "texto": "En la línea A", "titulo": "Casi: la fórmula es correcta", "porque": "Para hallar la corriente, el voltaje se divide entre la resistencia. La línea A está bien.", "pista": "mira si los números que puso tienen las unidades que pide la fórmula." },
+        { "texto": "En la línea B", "correcta": true },
+        { "texto": "En la línea C", "titulo": "Casi: la división está bien hecha", "porque": "5 ÷ 2 sí es 2,5. El error viene de antes.", "pista": "¿la resistencia era de 2 Ω?" }
+      ],
+      "bien": "Puso 2 en lugar de 2000. Así obtendría 2,5 A, cuando en realidad son 5 ÷ 2000 = 0,0025 A, es decir, 2,5 mA: mil veces menos."
+    },
+    {
+      "id": "e1-l2-f",
+      "tipo": "ordenar",
+      "concepto": "el orden de las variables en un programa",
+      "enunciado": "Una **variable** es un nombre que guarda un valor. Este fragmento de Arduino calcula la corriente y la muestra en miliamperios. Ordénalo.",
+      "lenguaje": "codigo",
+      "bloques": [
+        "float voltaje = 5.0;",
+        "float resistencia = 1000.0;",
+        "float corriente = voltaje / resistencia;",
+        "Serial.println(corriente * 1000);"
+      ],
+      "reglas": [
+        { "antes": 0, "despues": 2, "titulo": "Casi: voltaje todavía no existe", "porque": "La división usa la variable voltaje, pero esa línea aún no se ha ejecutado.", "pista": "el programa se lee de arriba abajo. ¿Qué debe estar creado antes de dividir?" },
+        { "antes": 1, "despues": 2, "titulo": "Casi: resistencia todavía no existe", "porque": "La división usa la variable resistencia, pero esa línea aún no se ha ejecutado.", "pista": "crea primero los datos y después haz la cuenta." },
+        { "antes": 2, "despues": 3, "titulo": "Casi: aún no hay resultado que mostrar", "porque": "Intentas mostrar la corriente antes de calcularla.", "pista": "¿en qué línea nace la variable corriente?" }
+      ],
+      "bien": "Primero los datos, luego la cuenta y al final el resultado: 5 mA. Voltaje y resistencia pueden ir en cualquier orden entre sí, porque ninguna depende de la otra."
+    }
+  ]
+}

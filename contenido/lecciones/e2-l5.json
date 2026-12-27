@@ -1,0 +1,127 @@
+{
+  "id": "e2-l5",
+  "etapa": 2,
+  "orden": 5,
+  "titulo": "Lógica: que el programa decida",
+  "portada": "Lógica: que el programa decida",
+  "minutos": {
+    "leccion": 6,
+    "ejercicios": 9
+  },
+  "logro": "escribir condiciones para que un programa tome decisiones",
+  "fuentes": [
+    {"titulo": "Arduino: if", "url": "https://docs.arduino.cc/language-reference/en/structure/control-structure/if/", "idioma": "en inglés"},
+    {"titulo": "Arduino: operador && (y)", "url": "https://docs.arduino.cc/language-reference/en/structure/boolean-operators/logicalAnd/", "idioma": "en inglés"},
+    {"titulo": "Arduino: analogRead()", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/", "idioma": "en inglés"}
+  ],
+  "explicacion": [
+    {
+      "titulo": "Preguntas de sí o no",
+      "texto": ["Un programa decide con preguntas que solo tienen dos respuestas: `true` (verdadero) o `false` (falso). Una variable `bool` guarda esa respuesta.", "Las preguntas se hacen comparando:\n`<` menor que\n`>` mayor que\n`==` igual a\n`!=` distinto de", "**Cuidado:** un solo `=` guarda un valor. Para preguntar si dos valores son iguales se usan dos: `==`."],
+      "codigo": "int lectura = 250;\nbool oscuro = lectura < 300;\n// oscuro vale true"
+    },
+    {"titulo": "Combinar preguntas", "texto": ["Con `&&` se deben cumplir las dos. Con `||` basta una. Y `!` invierte la respuesta.", "Toca los datos para cambiarlos."], "interactivo": {"tipo": "logica"}},
+    {
+      "titulo": "Si pasa esto, haz aquello",
+      "texto": ["`if` ejecuta un bloque solo si la condición es verdadera. `else` cubre el caso contrario.", "Con la LDR arriba, poca luz da una lectura baja. Este programa enciende un LED cuando oscurece. El 300 es un **umbral**: el límite que tú eliges."],
+      "codigo": "void loop() {\n  int lectura = analogRead(A0);\n  if (lectura < 300) {\n    digitalWrite(13, HIGH);\n  } else {\n    digitalWrite(13, LOW);\n  }\n}"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e2-l5-a",
+      "tipo": "predecir",
+      "concepto": "el límite exacto de una comparación",
+      "enunciado": "La lectura es exactamente 300. ¿Cómo queda el LED?",
+      "codigo": "int lectura = 300;\nif (lectura < 300) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}",
+      "opciones": [
+        {"texto": "Encendido", "titulo": "Casi: 300 no es menor que 300", "porque": "`<` significa estrictamente menor. El mismo número no cuenta.", "pista": "¿es verdadera la frase «300 es menor que 300»?"},
+        {"texto": "Apagado", "correcta": true},
+        {"texto": "El programa falla", "titulo": "Casi: sí hay respuesta", "porque": "Toda comparación da verdadero o falso, y `else` cubre el segundo caso.", "pista": "si la condición es falsa, ¿qué bloque se ejecuta?"}
+      ],
+      "bien": "300 < 300 es falso, así que se ejecuta `else` y el LED queda apagado. Para incluir el 300 se escribe `<=`, menor o igual."
+    },
+    {
+      "id": "e2-l5-b",
+      "tipo": "predecir",
+      "concepto": "exigir dos condiciones a la vez",
+      "enunciado": "Está oscuro, pero no hay nadie. ¿Se enciende el LED?",
+      "codigo": "bool oscuro = true;\nbool hayAlguien = false;\nif (oscuro && hayAlguien) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}",
+      "opciones": [
+        {"texto": "Sí, porque está oscuro", "titulo": "Casi: falta la otra condición", "porque": "`&&` exige que se cumplan las dos, y solo se cumple una.", "pista": "¿qué valor tiene `hayAlguien`?"},
+        {"texto": "No", "correcta": true},
+        {"texto": "Sí, con menos brillo", "titulo": "Casi: no hay término medio", "porque": "La condición es verdadera o falsa. No existe «a medias».", "pista": "`true && false`, ¿es verdadero o falso?"}
+      ],
+      "bien": "`true && false` es falso. Con `||` sí se encendería, porque bastaría con que estuviera oscuro."
+    },
+    {
+      "id": "e2-l5-c",
+      "tipo": "calcular",
+      "concepto": "convertir un voltaje en umbral",
+      "enunciado": "Quieres actuar cuando la salida del sensor baje de {S} V. ¿Qué número usas como umbral, aproximadamente?",
+      "numero": {
+        "datos": {"S": 2},
+        "variantes": [
+          {"S": 1},
+          {"S": 3},
+          {"S": 4}
+        ],
+        "formula": "S / 5 * 1023",
+        "unidad": "",
+        "errores": [
+          {"formula": "(5 - S) / 5 * 1023", "titulo": "Casi: mediste desde arriba", "porque": "Ese es el número para {W} V. La escala empieza en 0 V.", "pista": "¿qué fracción de 5 V es {S} V?"},
+          {"formula": "S * 1023", "titulo": "Casi: falta dividir", "porque": "El 1023 corresponde a 5 V, no a 1 V.", "pista": "divide entre 5."},
+          {"formula": "S / 5", "titulo": "Casi: falta la escala", "porque": "Esa es la fracción de 5 V.", "pista": "multiplícala por 1023."},
+          {"formula": "S * 5 / 1023", "titulo": "Casi: esa es la cuenta contraria", "porque": "Así se pasa de lectura a voltios. Aquí vas de voltios a lectura.", "pista": "divide entre 5 y multiplica por 1023."}
+        ],
+        "pasos": {"W": "5 - S"},
+        "otro": {"titulo": "Casi: usa la proporción", "porque": "5 V corresponden a 1023.", "pista": "{S} ÷ 5 × 1023."}
+      },
+      "bien": "{S} ÷ 5 × 1023 = {resultado}. Las lecturas son números enteros, así que usas ese valor sin decimales."
+    },
+    {
+      "id": "e2-l5-d",
+      "tipo": "falla",
+      "concepto": "la diferencia entre = y ==",
+      "enunciado": "El LED debía encenderse solo si la lectura es 300, pero está **siempre** encendido. ¿Por qué?",
+      "codigo": "if (lectura = 300) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}",
+      "opciones": [
+        {"texto": "Usa = en lugar de ==", "correcta": true},
+        {"texto": "Falta el else", "titulo": "Casi: sí está", "porque": "El programa ya dice qué hacer en el otro caso, pero nunca llega ahí.", "pista": "mira qué hay entre los paréntesis."},
+        {"texto": "300 es demasiado alto", "titulo": "Casi: está dentro de la escala", "porque": "Las lecturas van de 0 a 1023.", "pista": "¿la condición pregunta algo, o guarda algo?"}
+      ],
+      "bien": "Con un solo `=`, el programa guarda 300 en la variable y toma ese valor como verdadero, porque no es cero. Con `==` compara. Es un error muy común."
+    },
+    {
+      "id": "e2-l5-e",
+      "tipo": "falla",
+      "concepto": "el sentido de una condición",
+      "enunciado": "Tu lámpara debe encenderse de noche, pero lo hace de día. La LDR está arriba: con poca luz, la lectura baja. ¿Qué corriges?",
+      "codigo": "if (lectura > 300) {\n  digitalWrite(13, HIGH);\n} else {\n  digitalWrite(13, LOW);\n}",
+      "opciones": [
+        {"texto": "El número del pin", "titulo": "Casi: el pin responde", "porque": "El LED se enciende y se apaga, así que el pin está bien.", "pista": "¿cuándo es verdadera la condición: de día o de noche?"},
+        {"texto": "Cambiar > por <", "correcta": true},
+        {"texto": "Subir el umbral a 1023", "titulo": "Casi: nunca se encendería", "porque": "La lectura no puede superar 1023, así que la condición siempre sería falsa.", "pista": "de noche la lectura es baja. ¿Qué signo expresa eso?"}
+      ],
+      "bien": "De noche la lectura baja, y `lectura < 300` es verdadero justo entonces. También podrías arreglarlo en el circuito, intercambiando la LDR y la resistencia."
+    },
+    {
+      "id": "e2-l5-f",
+      "tipo": "ordenar",
+      "concepto": "la estructura de una decisión",
+      "enunciado": "Ordena el código para que el LED encienda con **poca luz** y se apague en el caso contrario.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "  }\n}",
+      "bloques": ["  int lectura = analogRead(A0);", "  if (lectura < 300) {", "    digitalWrite(13, HIGH);", "  } else {", "    digitalWrite(13, LOW);"],
+      "reglas": [
+        {"antes": 0, "despues": 1, "titulo": "Casi: decides sin datos", "porque": "La condición usa la lectura, y todavía no la has tomado.", "pista": "¿qué línea lee el sensor?"},
+        {"antes": 1, "despues": 3, "titulo": "Casi: else necesita un if", "porque": "`else` significa «si no». Antes debe haber una pregunta.", "pista": "primero if, después else."},
+        {"antes": 1, "despues": 2, "titulo": "Casi: enciendes sin preguntar", "porque": "HIGH quedó antes de la condición, así que ocurriría siempre.", "pista": "¿qué debe ser cierto para encender?"},
+        {"antes": 2, "despues": 3, "titulo": "Casi: encender quedó en el otro caso", "porque": "HIGH debe estar dentro del `if`, que es cuando hay poca luz.", "pista": "¿qué bloque se ejecuta cuando la lectura es baja?"},
+        {"antes": 3, "despues": 4, "titulo": "Casi: apagar quedó en el caso equivocado", "porque": "LOW debe estar dentro de `else`.", "pista": "¿cuándo se apaga: con poca luz, o con mucha?"}
+      ],
+      "bien": "Leer, preguntar, actuar. Si es verdadero, enciende; si no, apaga. `loop()` lo repite miles de veces por segundo."
+    }
+  ]
+}

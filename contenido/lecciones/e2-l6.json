@@ -1,0 +1,139 @@
+{
+  "id": "e2-l6",
+  "etapa": 2,
+  "orden": 6,
+  "titulo": "Detective de circuitos",
+  "portada": "Detective de circuitos",
+  "minutos": {
+    "leccion": 6,
+    "ejercicios": 10
+  },
+  "logro": "encontrar fallas midiendo y razonando, sin probar al azar",
+  "fuentes": [
+    {"titulo": "SparkFun: circuitos en serie y en paralelo", "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits", "idioma": "en inglés"},
+    {"titulo": "SparkFun: divisores de voltaje", "url": "https://learn.sparkfun.com/tutorials/voltage-dividers", "idioma": "en inglés"},
+    {"titulo": "PhET: simulador de circuitos", "url": "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc", "idioma": "en español"}
+  ],
+  "explicacion": [
+    {
+      "titulo": "Circuitos mixtos",
+      "texto": ["Muchos circuitos combinan serie y paralelo. Se resuelven por partes: reduce primero el bloque en paralelo a una sola resistencia y luego súmala a la que está en serie.", "**Ejemplo:** 1 kΩ, seguida de dos ramas de 2 kΩ.\n1. Ramas: 2 × 2 ÷ (2 + 2) = 1 kΩ.\n2. Total: 1 + 1 = 2 kΩ.\n3. Corriente: 5 V ÷ 2 kΩ = 2,5 mA.", "Al llegar a las ramas, los 2,5 mA se dividen: 1,25 mA por cada una."],
+      "diagrama": {"tipo": "ramas", "fuente": "5 V", "arriba": {"etiqueta": "1 kΩ"}, "ramas": [{"pieza": "resistencia", "etiqueta": "2 kΩ", "ritmo": 2.4}, {"pieza": "resistencia", "etiqueta": "2 kΩ", "ritmo": 2.4}], "alt": "Fuente de 5 voltios, una resistencia de 1 kiloohmio en serie y después dos ramas en paralelo de 2 kiloohmios"}
+    },
+    {
+      "titulo": "Lo que dicen los voltajes",
+      "texto": ["Medir voltaje no obliga a desarmar nada. Compara lo que mides con lo que calculaste:", "**Una pieza en serie tiene todo el voltaje y las demás 0 V:** esa pieza está abierta.\n**Una rama no funciona y la otra sí:** la falla está en esa rama.\n**No funciona nada:** revisa la fuente y los cables comunes.", "Mide el voltaje con el circuito encendido. La resistencia, solo con la energía **desconectada**."]
+    },
+    {
+      "titulo": "Divide y vencerás",
+      "texto": ["Si hay muchas conexiones, no las revises una por una. Mide en el **centro**: sabrás en qué mitad está la falla. Repite con esa mitad.", "Los programadores hacen lo mismo para encontrar errores en el código. Se llama **búsqueda binaria**.", "También puedes hacer que el programa revise el circuito. `else if` agrega otra pregunta cuando la anterior es falsa."],
+      "codigo": "int lectura = analogRead(A0);\nif (lectura < 5) {\n  Serial.println(\"Sensor suelto\");\n} else {\n  Serial.println(lectura);\n}"
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e2-l6-a",
+      "tipo": "calcular",
+      "concepto": "reducir un circuito mixto",
+      "enunciado": "Una resistencia de {A} kΩ va seguida de dos ramas de {B} kΩ y {C} kΩ. ¿Cuál es la resistencia total?",
+      "diagrama": {"tipo": "ramas", "fuente": "5 V", "arriba": {"etiqueta": "{A} kΩ"}, "ramas": [{"pieza": "resistencia", "etiqueta": "{B} kΩ", "ritmo": 2.4}, {"pieza": "resistencia", "etiqueta": "{C} kΩ", "ritmo": 2.4}], "alt": "Una resistencia de {A} kiloohmios en serie, seguida de dos ramas en paralelo de {B} y {C} kiloohmios"},
+      "numero": {
+        "datos": {"A": 1, "B": 2, "C": 2},
+        "variantes": [
+          {"A": 2, "B": 3, "C": 6},
+          {"A": 3, "B": 4, "C": 4},
+          {"A": 1, "B": 6, "C": 3}
+        ],
+        "formula": "A + B * C / (B + C)",
+        "pasos": {"P": "B * C / (B + C)"},
+        "unidad": "kΩ",
+        "errores": [
+          {"formula": "A + B + C", "titulo": "Casi: no están todas en serie", "porque": "Sumaste las tres. {B} y {C} kΩ son dos caminos distintos.", "pista": "reduce primero las dos ramas."},
+          {"formula": "B * C / (B + C)", "titulo": "Casi: falta la primera", "porque": "Redujiste bien las ramas. Queda la resistencia que está antes de ellas.", "pista": "suma los {A} kΩ."},
+          {"formula": "A + (B + C) / 2", "titulo": "Casi: las ramas no se promedian", "porque": "En paralelo se multiplica y se divide entre la suma.", "pista": "{B} × {C} ÷ ({B} + {C})."}
+        ],
+        "otro": {"titulo": "Casi: primero las ramas", "porque": "Reduce el bloque en paralelo a una sola resistencia y luego suma.", "pista": "{B} × {C} ÷ ({B} + {C}), más {A}."}
+      },
+      "bien": "Las ramas equivalen a {P} kΩ. Con los {A} kΩ en serie, el total es {resultado} kΩ."
+    },
+    {
+      "id": "e2-l6-b",
+      "tipo": "calcular",
+      "concepto": "la corriente de un circuito mixto",
+      "enunciado": "¿Cuántos miliamperios entrega la fuente en este circuito?",
+      "diagrama": {"tipo": "ramas", "fuente": "{V} V", "arriba": {"etiqueta": "{A} kΩ"}, "ramas": [{"pieza": "resistencia", "etiqueta": "{B} kΩ", "ritmo": 2.4}, {"pieza": "resistencia", "etiqueta": "{C} kΩ", "ritmo": 2.4}], "alt": "Fuente de {V} voltios con una resistencia de {A} kiloohmios en serie y dos ramas en paralelo de {B} y {C} kiloohmios. La corriente total es la incógnita."},
+      "numero": {
+        "datos": {"V": 6, "A": 1, "B": 4, "C": 4},
+        "variantes": [
+          {"V": 12, "A": 2, "B": 3, "C": 6},
+          {"V": 9, "A": 2, "B": 4, "C": 4},
+          {"V": 5, "A": 1, "B": 3, "C": 6}
+        ],
+        "formula": "V / (A + B * C / (B + C))",
+        "pasos": {"P": "B * C / (B + C)", "T": "A + B * C / (B + C)"},
+        "unidad": "mA",
+        "errores": [
+          {"formula": "V / (A + B + C)", "titulo": "Casi: no están todas en serie", "porque": "Sumaste las tres resistencias, pero dos forman ramas.", "pista": "reduce primero las ramas."},
+          {"formula": "V / A", "titulo": "Casi: faltan las ramas", "porque": "La corriente también debe atravesar una de las ramas.", "pista": "¿a cuánto equivalen {B} y {C} kΩ en paralelo?"},
+          {"formula": "V / (B * C / (B + C))", "titulo": "Casi: falta la primera", "porque": "Usaste solo las ramas. Antes hay {A} kΩ en serie.", "pista": "súmalos al total."},
+          {"formula": "A + B * C / (B + C)", "titulo": "Casi: esa es la resistencia", "porque": "Hallaste el total en kΩ. Queda un paso.", "pista": "divide {V} V entre ese total."}
+        ],
+        "otro": {"titulo": "Casi: vamos por partes", "porque": "Son tres pasos: ramas, total y ley de Ohm.", "pista": "las ramas equivalen a {P} kΩ. Suma {A} y divide {V} V."}
+      },
+      "bien": "Ramas: {P} kΩ. Total: {T} kΩ. Corriente: {V} ÷ {T} = {resultado} mA."
+    },
+    {
+      "id": "e2-l6-c",
+      "tipo": "falla",
+      "concepto": "reconocer una falla en el cable común",
+      "enunciado": "Por ninguna de las dos ramas pasa corriente, y la fuente funciona. Hay un solo cable suelto. ¿Dónde está?",
+      "diagrama": {"tipo": "ramas", "fuente": "5 V", "ramas": [{"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "0 mA", "ritmo": 4.5}, {"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "0 mA", "ritmo": 4.5}], "letras": true, "alt": "Fuente de 5 voltios con dos ramas de 1 kiloohmio y 0 miliamperios en ambas. A es el cable común de regreso, B la rama izquierda y C la derecha."},
+      "diagramaBien": {"tipo": "ramas", "fuente": "5 V", "ramas": [{"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "5 mA", "ritmo": 4.5}, {"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "5 mA", "ritmo": 4.5}], "alt": "El mismo circuito con el cable común reparado: por cada rama pasan 5 miliamperios"},
+      "opciones": [
+        {"texto": "En A, el cable común", "correcta": true},
+        {"texto": "En B, la rama izquierda", "titulo": "Casi: la derecha seguiría funcionando", "porque": "Las ramas son independientes. Una falla en B no detiene a C.", "pista": "¿qué parte comparten las dos?"},
+        {"texto": "En C, la rama derecha", "titulo": "Casi: la izquierda seguiría funcionando", "porque": "Las ramas son independientes. Una falla en C no detiene a B.", "pista": "¿qué parte comparten las dos?"}
+      ],
+      "bien": "Si con un solo fallo se detienen las dos ramas, está en lo que comparten. Compáralo con la lección de paralelo: allí funcionaba una, y por eso la falla estaba en la otra."
+    },
+    {
+      "id": "e2-l6-d",
+      "tipo": "falla",
+      "concepto": "hallar una pieza abierta midiendo voltaje",
+      "enunciado": "R1 y R2 son de 1 kΩ y están en serie. Mides 5 V en R1 y 0 V en R2. ¿Qué ocurre?",
+      "diagrama": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "R1: 5 V"}, "abajo": {"pieza": "resistencia", "etiqueta": "R2: 0 V"}, "alt": "Circuito en serie con una fuente de 5 voltios. En la resistencia R1 se miden 5 voltios y en R2, 0 voltios."},
+      "diagramaBien": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "R1: 2,5 V"}, "abajo": {"pieza": "resistencia", "etiqueta": "R2: 2,5 V"}, "alt": "El mismo circuito con R1 bien conectada: cada resistencia se queda con 2,5 voltios"},
+      "opciones": [
+        {"texto": "R2 está abierta", "titulo": "Casi: sería al revés", "porque": "La pieza abierta es la que se queda con todo el voltaje.", "pista": "sin corriente, ¿cuánto voltaje hay en una resistencia sana?"},
+        {"texto": "R1 está abierta", "correcta": true},
+        {"texto": "La fuente está agotada", "titulo": "Casi: los 5 V están ahí", "porque": "Los mides completos en R1.", "pista": "deberían repartirse 2,5 V y 2,5 V. ¿Por qué no circula corriente?"}
+      ],
+      "bien": "Con R1 abierta no circula corriente. R2 se queda con 0 A × 1 kΩ = 0 V, y los 5 V aparecen en los extremos de la interrupción."
+    },
+    {
+      "id": "e2-l6-e",
+      "tipo": "predecir",
+      "concepto": "cuánto ahorra la búsqueda binaria",
+      "enunciado": "Hay 8 conexiones en fila y una está suelta. Si mides siempre en la mitad, ¿cuántas mediciones bastan para hallarla?",
+      "opciones": [
+        {"texto": "8", "titulo": "Casi: eso es una por una", "porque": "Cada medición en el centro descarta la mitad de las conexiones.", "pista": "después de la primera quedan 4. Sigue dividiendo."},
+        {"texto": "4", "titulo": "Casi: todavía puedes ahorrar", "porque": "Con 4 posibles, una sola medición deja 2.", "pista": "8, 4, 2… ¿cuántas veces divides hasta llegar a 1?"},
+        {"texto": "3", "correcta": true}
+      ],
+      "bien": "8 → 4 → 2 → 1: tres mediciones. Con 1000 conexiones bastarían 10. Por eso también se usa para buscar errores en programas."
+    },
+    {
+      "id": "e2-l6-f",
+      "tipo": "predecir",
+      "concepto": "un programa que diagnostica el sensor",
+      "enunciado": "La LDR está arriba y la resistencia fija, abajo. La lectura es 1023. ¿Qué muestra el programa?",
+      "codigo": "if (lectura < 5) {\n  Serial.println(\"LDR suelta\");\n} else if (lectura > 1018) {\n  Serial.println(\"Fija suelta\");\n} else {\n  Serial.println(\"Todo bien\");\n}",
+      "opciones": [
+        {"texto": "LDR suelta", "titulo": "Casi: esa es la lectura baja", "porque": "La primera pregunta es falsa: 1023 no es menor que 5.", "pista": "pasa a la siguiente pregunta."},
+        {"texto": "Fija suelta", "correcta": true},
+        {"texto": "Todo bien", "titulo": "Casi: hay una pregunta antes", "porque": "El último `else` solo se ejecuta si las dos preguntas anteriores son falsas.", "pista": "¿es 1023 mayor que 1018?"}
+      ],
+      "bien": "1023 significa 5 V en la salida: falta el camino a GND, así que la resistencia fija está suelta. Uniste divisor, lectura y lógica en un solo diagnóstico."
+    }
+  ]
+}

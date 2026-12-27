@@ -1,0 +1,150 @@
+{
+  "id": "e2-l4",
+  "etapa": 2,
+  "orden": 4,
+  "titulo": "Divisores que cambian: perilla y luz",
+  "portada": "Divisores que cambian: perilla y luz",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 10
+  },
+  "logro": "convertir un giro o la luz en un voltaje que el Arduino lee",
+  "fuentes": [
+    {"titulo": "Arduino: potenciómetro", "url": "https://docs.arduino.cc/learn/electronics/potentiometer-basics/", "idioma": "en inglés"},
+    {"titulo": "SparkFun: fotorresistencia", "url": "https://learn.sparkfun.com/tutorials/photocell-hookup-guide", "idioma": "en inglés"},
+    {"titulo": "Arduino: analogRead()", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/", "idioma": "en inglés"}
+  ],
+  "explicacion": [
+    {"titulo": "El potenciómetro", "texto": ["Es un divisor con perilla. Dentro hay una resistencia fija y un contacto móvil, el **cursor**, que la divide en dos partes.", "Las patas de los extremos van a 5 V y a GND. La central entrega la salida.", "**Cuidado:** no conectes 5 V a la pata central y GND a un extremo. Al girar, entre ambos puede quedar casi 0 Ω."], "interactivo": {"tipo": "potenciometro", "voltaje": 5}},
+    {
+      "titulo": "El sensor de luz",
+      "texto": ["Una fotorresistencia, o **LDR**, cambia su resistencia con la luz: con más luz, frena menos.", "El Arduino no mide ohmios, mide voltios. Por eso la LDR se pone en un divisor, con una resistencia fija. Aquí va arriba.", "Estos valores son un ejemplo: cada LDR es distinta. En el reto medirás la tuya."],
+      "interactivo": {"tipo": "luz", "voltaje": 5, "fija": 10000, "niveles": [{"nombre": "Poca", "ohmios": 90000}, {"nombre": "Normal", "ohmios": 10000}, {"nombre": "Mucha", "ohmios": 2500}]}
+    },
+    {
+      "titulo": "De voltios a un número",
+      "texto": ["Los pines `A0` a `A5` del Arduino Uno miden voltaje. `analogRead(A0)` lo convierte en un número entero: 0 V da 0 y 5 V da 1023.", "**Ejemplo:** una lectura de 512.\n1. Fracción: 512 ÷ 1023 = 0,5.\n2. Voltaje: 0,5 × 5 = 2,5 V.", "Nunca lleves más de 5 V a esos pines."],
+      "codigo": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int lectura = analogRead(A0);\n  Serial.println(lectura);\n  delay(500);\n}",
+      "formula": {"principal": "V = lectura × 5 ÷ 1023", "nota": "En un Arduino Uno alimentado con 5 V"}
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e2-l4-a",
+      "tipo": "calcular",
+      "concepto": "la salida de un potenciómetro",
+      "enunciado": "Un potenciómetro de {T} kΩ recibe {V} V. Entre el cursor y GND quedan {B} kΩ. ¿Qué voltaje sale?",
+      "numero": {
+        "datos": {"V": 5, "T": 10, "B": 3},
+        "variantes": [
+          {"V": 5, "T": 10, "B": 8},
+          {"V": 5, "T": 10, "B": 2},
+          {"V": 9, "T": 10, "B": 4}
+        ],
+        "formula": "V * B / T",
+        "unidad": "V",
+        "errores": [
+          {"formula": "V * (T - B) / T", "titulo": "Casi: esa es la parte de arriba", "porque": "Usaste la resistencia entre 5 V y el cursor. La salida se mide hacia GND.", "pista": "usa los {B} kΩ de abajo."},
+          {"formula": "V * B / (T + B)", "titulo": "Casi: ya están incluidos", "porque": "Los {B} kΩ son parte de los {T} kΩ, no se añaden.", "pista": "el total es {T} kΩ."},
+          {"formula": "B / T", "titulo": "Casi: falta el voltaje", "porque": "Esa es la fracción del recorrido.", "pista": "multiplícala por {V} V."},
+          {"formula": "V / B", "titulo": "Casi: no es una corriente", "porque": "Dividiste voltios entre kiloohmios, y eso da miliamperios.", "pista": "¿qué fracción de {T} kΩ es {B} kΩ?"}
+        ],
+        "otro": {"titulo": "Casi: es un divisor", "porque": "El total es {T} kΩ y abajo quedan {B} kΩ.", "pista": "{V} × {B} ÷ {T}."}
+      },
+      "bien": "{V} V × {B} ÷ {T} = {resultado} V. Al girar la perilla cambia esa fracción, y con ella la salida."
+    },
+    {
+      "id": "e2-l4-b",
+      "tipo": "predecir",
+      "concepto": "cómo responde un sensor de luz",
+      "enunciado": "Tapas la LDR con la mano. ¿Qué le pasa al voltaje de salida?",
+      "diagrama": {"tipo": "divisor", "fuente": "5 V", "arriba": {"pieza": "ldr", "etiqueta": "LDR"}, "abajo": {"pieza": "resistencia", "etiqueta": "10 kΩ"}, "salida": "salida", "alt": "Divisor de 5 voltios con una fotorresistencia arriba y una resistencia de 10 kiloohmios abajo"},
+      "opciones": [
+        {"texto": "Baja", "correcta": true},
+        {"texto": "Sube", "titulo": "Casi: sigue la resistencia", "porque": "Con menos luz, la LDR frena **más** y se queda con más voltaje.", "pista": "si arriba queda más voltaje, ¿cuánto queda abajo?"},
+        {"texto": "No cambia", "titulo": "Casi: el reparto sí cambia", "porque": "Una de las dos resistencias acaba de cambiar.", "pista": "¿qué hace la LDR en la oscuridad: frena más o menos?"}
+      ],
+      "bien": "A oscuras, la resistencia de la LDR sube, se queda con más voltaje y la salida baja. Si la pusieras abajo, ocurriría lo contrario."
+    },
+    {
+      "id": "e2-l4-c",
+      "tipo": "calcular",
+      "concepto": "pasar de lectura a voltios",
+      "enunciado": "`analogRead(A0)` devuelve {L}. ¿Cuántos voltios hay en el pin? El Arduino Uno usa 5 V.",
+      "numero": {
+        "datos": {"L": 341},
+        "variantes": [
+          {"L": 682},
+          {"L": 512},
+          {"L": 818}
+        ],
+        "formula": "L * 5 / 1023",
+        "unidad": "V",
+        "errores": [
+          {"formula": "L / 1000 * 5", "titulo": "Casi: la escala no llega a 1000", "porque": "Usaste 1000 como máximo. El Arduino Uno llega a 1023.", "pista": "divide entre 1023."},
+          {"formula": "L / 1023", "titulo": "Casi: falta el voltaje", "porque": "Esa es la fracción de la escala.", "pista": "multiplícala por 5 V."},
+          {"formula": "L / 5", "titulo": "Casi: falta la escala", "porque": "La lectura es un número entre 0 y 1023, no un voltaje.", "pista": "¿qué fracción de 1023 es {L}?"},
+          {"formula": "1023 / L", "titulo": "Casi: la división está al revés", "porque": "Dividiste el máximo entre la lectura.", "pista": "la lectura va arriba."}
+        ],
+        "otro": {"titulo": "Casi: usa la proporción", "porque": "0 es 0 V y 1023 es 5 V.", "pista": "{L} × 5 ÷ 1023."}
+      },
+      "bien": "{L} × 5 ÷ 1023 = {resultado} V. Cada paso de la escala son unos 0,005 V."
+    },
+    {
+      "id": "e2-l4-d",
+      "tipo": "calcular",
+      "concepto": "hallar la resistencia de la LDR",
+      "enunciado": "Con {V} V, tu LDR arriba y {F} kΩ abajo, mides {S} V en la salida. ¿Cuántos kΩ tiene la LDR?",
+      "diagrama": {"tipo": "divisor", "fuente": "{V} V", "arriba": {"pieza": "ldr", "etiqueta": "? kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "{F} kΩ"}, "salida": "{S} V", "alt": "Divisor de {V} voltios con una fotorresistencia de valor desconocido arriba y {F} kiloohmios abajo. La salida es de {S} voltios."},
+      "numero": {
+        "datos": {"V": 5, "F": 10, "S": 2},
+        "variantes": [
+          {"V": 5, "F": 10, "S": 1},
+          {"V": 5, "F": 10, "S": 4},
+          {"V": 5, "F": 1, "S": 2}
+        ],
+        "formula": "F * (V - S) / S",
+        "pasos": {"I": "S / F", "W": "V - S"},
+        "unidad": "kΩ",
+        "errores": [
+          {"formula": "F * S / (V - S)", "titulo": "Casi: la proporción está al revés", "porque": "La LDR se queda con {W} V y la fija con {S} V.", "pista": "¿cuál de las dos frena más?"},
+          {"formula": "V - S", "titulo": "Casi: esos son voltios", "porque": "Es el voltaje de la LDR. Falta convertirlo en ohmios.", "pista": "divide entre la corriente: {S} V ÷ {F} kΩ."},
+          {"formula": "F * V / S", "titulo": "Casi: ese es el total", "porque": "Calculaste las dos resistencias juntas.", "pista": "resta los {F} kΩ de abajo."},
+          {"formula": "F", "titulo": "Casi: serían iguales con la mitad", "porque": "Si la LDR valiera {F} kΩ, la salida sería la mitad de {V} V.", "pista": "compara {S} V con esa mitad."}
+        ],
+        "otro": {"titulo": "Casi: usa la corriente que comparten", "porque": "Por la LDR pasa la misma corriente que por la resistencia fija.", "pista": "{S} V ÷ {F} kΩ da la corriente; {V} − {S} es el voltaje de la LDR."}
+      },
+      "bien": "Pasan {S} V ÷ {F} kΩ = {I} mA. La LDR se queda con {W} V, y {W} V ÷ {I} mA = {resultado} kΩ. Esta es la cuenta del reto."
+    },
+    {
+      "id": "e2-l4-e",
+      "tipo": "falla",
+      "concepto": "qué indica una lectura fija en cero",
+      "enunciado": "La salida marca **0 V** con luz y sin luz. ¿Cuál es la falla?",
+      "diagrama": {"tipo": "divisor", "fuente": "5 V", "arriba": {"pieza": "ldr", "etiqueta": "LDR"}, "abajo": {"pieza": "resistencia", "etiqueta": "10 kΩ"}, "salida": "0 V", "alt": "Divisor de 5 voltios con una fotorresistencia arriba y 10 kiloohmios abajo. La salida siempre marca 0 voltios."},
+      "diagramaBien": {"tipo": "divisor", "fuente": "5 V", "arriba": {"pieza": "ldr", "etiqueta": "10 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "10 kΩ"}, "salida": "2,5 V", "alt": "El mismo divisor con la fotorresistencia bien conectada: con luz normal, la salida es de 2,5 voltios"},
+      "opciones": [
+        {"texto": "La LDR está suelta", "correcta": true},
+        {"texto": "La de 10 kΩ está suelta", "titulo": "Casi: eso daría 5 V", "porque": "Sin la de abajo, la salida queda unida a los 5 V a través de la LDR.", "pista": "¿qué pieza une la salida con 5 V?"},
+        {"texto": "Hay poca luz", "titulo": "Casi: cambiaría al iluminarla", "porque": "Con poca luz la salida es baja, pero sube cuando acercas una lámpara.", "pista": "la salida solo está unida a GND. ¿Qué falta arriba?"}
+      ],
+      "bien": "Si la LDR se suelta, nada une la salida con 5 V, y la resistencia de abajo la deja en 0 V. Un sensor que nunca cambia suele ser un problema de conexión."
+    },
+    {
+      "id": "e2-l4-f",
+      "tipo": "ordenar",
+      "concepto": "leer un sensor y mostrarlo",
+      "enunciado": "Ordena el código para leer el sensor, convertirlo a voltios, mostrarlo y **al final** esperar medio segundo.",
+      "lenguaje": "codigo",
+      "prefijo": "void loop() {",
+      "sufijo": "}",
+      "bloques": ["  int lectura = analogRead(A0);", "  float voltaje = lectura * 5.0 / 1023;", "  Serial.println(voltaje);", "  delay(500);"],
+      "reglas": [
+        {"antes": 0, "despues": 1, "titulo": "Casi: lectura aún no existe", "porque": "La conversión usa un número que todavía no has leído.", "pista": "¿qué línea obtiene el dato del sensor?"},
+        {"antes": 1, "despues": 2, "titulo": "Casi: voltaje aún no existe", "porque": "Quieres mostrar un valor que todavía no has calculado.", "pista": "calcula antes de mostrar."},
+        {"antes": 2, "despues": 3, "titulo": "Casi: la espera va al final", "porque": "La pausa debe quedar después de mostrar el valor.", "pista": "leer, convertir, mostrar, esperar."}
+      ],
+      "bien": "Leer, convertir, mostrar y esperar. Es el esqueleto de casi cualquier sensor, y también servirá para medir una señal de tu cuerpo en la etapa 6."
+    }
+  ]
+}

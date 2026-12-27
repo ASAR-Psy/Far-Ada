@@ -1,0 +1,57 @@
+{
+  "id": "e1-r1",
+  "etapa": 1,
+  "titulo": "Enciende un LED y compara tres resistencias",
+  "minutos": 40,
+  "leccionPrevia": "e1-l3",
+  "placa": "Con tu Arduino Uno",
+  "objetivo": "Comprobar con el multímetro que la corriente que calculas es la que pasa de verdad.",
+  "riesgo": {
+    "nivel": "Riesgo bajo",
+    "motivo": "Trabajas con 5 V por USB.",
+    "acciones": [
+      "Desconecta el cable USB antes de mover cualquier pieza.",
+      "Nunca conectes el LED sin su resistencia.",
+      "No unas directamente 5V con GND: es un cortocircuito.",
+      "Si algo se calienta o huele raro, desconecta el USB."
+    ]
+  },
+  "materiales": [
+    { "kit": "arduino-uno", "cantidad": 1 },
+    { "kit": "cable-usb", "cantidad": 1 },
+    { "kit": "protoboard", "cantidad": 1 },
+    { "kit": "jumpers", "cantidad": 2 },
+    { "kit": "led", "cantidad": 1, "nota": "rojo, si puedes" },
+    { "kit": "resistencia-220", "cantidad": 1 },
+    { "kit": "resistencia-1k", "cantidad": 1 },
+    { "kit": "resistencia-10k", "cantidad": 1 },
+    { "kit": "multimetro", "cantidad": 1 }
+  ],
+  "alternativa": "¿No tienes alguno de esos valores? Usa otros tres entre 220 Ω y 10 kΩ, y escríbelos en la tabla. No bajes de 220 Ω.",
+  "pasos": [
+    { "titulo": "Mide las resistencias sueltas", "texto": "Con las piezas fuera del circuito, pon el multímetro en ohmios (Ω): cable negro en COM y rojo en la entrada marcada con V y Ω. Mide cada resistencia y sepáralas. Es normal que varíen un poco." },
+    { "titulo": "Desconecta el USB", "texto": "El Arduino debe estar sin energía mientras armas." },
+    { "titulo": "Arma el circuito con 220 Ω", "texto": "Une el pin **5V** a un extremo de la resistencia. El otro extremo va a la pata **larga** del LED. La pata **corta** va a **GND**. En la protoboard, cada grupo de cinco agujeros en fila está unido por dentro.", "diagrama": { "tipo": "circuito", "fuente": "5V", "arriba": { "pieza": "resistencia", "etiqueta": "220 Ω" }, "derecha": { "pieza": "led", "etiqueta": "LED" }, "tierra": true, "alt": "Esquema: del pin 5V a la resistencia de 220 ohmios, de ahí a la pata larga del LED, y de la pata corta a GND" } },
+    { "titulo": "Revisa antes de conectar", "texto": "Sigue el camino con el dedo: 5V, resistencia, pata larga, pata corta, GND. Comprueba que ningún cable una 5V y GND directamente." },
+    { "titulo": "Conecta y mide el voltaje", "texto": "Conecta el USB. Pon el multímetro en voltaje continuo (V con una línea recta) y toca con las puntas los **dos extremos de la resistencia**. Anota el valor en la tabla. No uses la función de amperios: con el voltaje basta para calcular la corriente." },
+    { "titulo": "Repite con 1 kΩ y 10 kΩ", "texto": "Desconecta el USB, cambia solo la resistencia, revisa y vuelve a conectar. Fíjate también en el brillo." },
+    { "titulo": "Guarda tus piezas", "texto": "Desconecta el USB antes de desarmar y apaga el multímetro." }
+  ],
+  "medicion": {
+    "tipo": "led",
+    "instruccion": "Escribe el voltaje que mediste en cada resistencia. La app calcula la corriente con I = V ÷ R y la compara con lo esperado para un LED de 2 V.",
+    "fuente": 5,
+    "led": 2,
+    "resistencias": [220, 1000, 10000]
+  },
+  "ayuda": [
+    { "sintoma": "El LED no enciende", "causa": "Desconecta y gira el LED. Si sigue igual, comprueba que la resistencia y el LED compartan una misma fila de la protoboard." },
+    { "sintoma": "Con 10 kΩ parece apagado", "causa": "Pasan unos 0,3 mA. Míralo en un lugar oscuro." },
+    { "sintoma": "El voltaje sale negativo", "causa": "Tienes las puntas al revés. El número es válido: escríbelo sin el signo." },
+    { "sintoma": "No da exactamente lo calculado", "causa": "Es normal: tu USB no da 5 V exactos, la resistencia tiene tolerancia y el LED usa un poco menos de voltaje cuando pasa poca corriente." }
+  ],
+  "fuentes": [
+    { "titulo": "SparkFun: cómo usar un multímetro", "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter", "idioma": "en inglés" },
+    { "titulo": "SparkFun: cómo usar una protoboard", "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard", "idioma": "en inglés" }
+  ]
+}

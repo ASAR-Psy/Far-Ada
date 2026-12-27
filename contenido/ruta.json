@@ -1,0 +1,40 @@
+{
+  "etapas": [
+    {
+      "numero": 1,
+      "titulo": "Voltaje, corriente y resistencia",
+      "resumen": "Las tres ideas que explican cualquier circuito.",
+      "software": "Algoritmos, variables y tu primer programa"
+    },
+    {
+      "numero": 2,
+      "titulo": "Serie, paralelo y divisores",
+      "resumen": "Cómo se reparten el voltaje y la corriente.",
+      "software": "Lógica: verdadero, falso y decisiones"
+    },
+    {
+      "numero": 3,
+      "titulo": "Programación en Arduino",
+      "resumen": "Leer botones y sensores, y controlar salidas.",
+      "software": "Funciones, repeticiones y cómo funciona un computador"
+    },
+    {
+      "numero": 4,
+      "titulo": "Capacitores, diodos y transistores",
+      "resumen": "Guardar energía, dirigirla y controlarla.",
+      "software": "La terminal: moverte y trabajar con archivos"
+    },
+    {
+      "numero": 5,
+      "titulo": "Señales analógicas y filtros",
+      "resumen": "Medir el mundo real y limpiar el ruido.",
+      "software": "Git: guardar versiones de tu trabajo"
+    },
+    {
+      "numero": 6,
+      "titulo": "Bioseñales con AD8232",
+      "resumen": "Registrar tu señal cardiaca con seguridad, solo con batería.",
+      "software": "Procesar señales y primeros pasos con IA"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+/* Fuentes incluidas en la app para que funcionen sin conexión (licencia OFL). */
+@font-face{font-family:'Nunito Variable';font-weight:200 1000;font-display:swap;src:url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2-variations')}
+@font-face{font-family:'Baloo 2 Variable';font-weight:400 800;font-display:swap;src:url('@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2') format('woff2-variations')}
+
+/* Colores base: valores originales de Far-Ada. La pantalla Colores los reemplaza. */
+:root{
+  --principal:#4F46E5;--sobre-principal:#FFFFFF;--principal-2:#4338CA;--enlace:#4F46E5;--contorno:transparent;
+  --acento:#EA580C;--sobre-acento:#000000;--bateria:#4F46E5;--celda:#2B277E;
+  --fondo:#EEF2FF;--tarjeta:#FFFFFF;--texto:#1E1B4B;--texto-2:#475569;
+  --suave:#E0E7FF;--borde:#6D72EE;--pista:#A5B4FC;--linea:#C7D2FE;--realce:#F5F7FF;--sombra:#312E81;
+  /* Fijos: no se personalizan */
+  --ok:#115E59;--ok-suave:#CCFBF1;--casi:#9A3412;--casi-suave:#FFEDD5;--peligro:#991B1B;--peligro-suave:#FEE2E2;
+  --rebote:cubic-bezier(.34,1.56,.64,1);--llegar:cubic-bezier(.16,1,.3,1);
+}
+.fa{
+  --s12:color-mix(in srgb,var(--sombra) 12%,transparent);--s25:color-mix(in srgb,var(--sombra) 25%,transparent);
+  --s35:color-mix(in srgb,var(--sombra) 35%,transparent);--s60:color-mix(in srgb,var(--sombra) 60%,transparent);
+  --p10:color-mix(in srgb,var(--principal) 10%,transparent);
+  --arcilla:0 12px 28px -12px var(--s35),inset 0 -4px 8px var(--p10),inset 0 3px 5px #fff;
+  --boton:0 0 0 2px var(--contorno),0 10px 20px -8px var(--s60),inset 0 -5px 9px color-mix(in srgb,var(--sombra) 32%,transparent),inset 0 4px 6px rgba(255,255,255,.30);
+  --hundido:0 0 0 2px var(--contorno),0 2px 4px -1px var(--s35),inset 0 5px 10px color-mix(in srgb,var(--sombra) 45%,transparent),inset 0 -2px 4px rgba(255,255,255,.16);
+}
+.fa{font-family:'Nunito Variable',system-ui,sans-serif;font-size:1rem;line-height:1.5;color:var(--texto);background:var(--fondo);box-sizing:border-box;-webkit-font-smoothing:antialiased}
+.fa *{box-sizing:border-box}
+.fa h1,.fa h2,.fa h3,.fa p{margin:0}
+.fa h1,.fa h2,.fa h3,.fa-tit{font-family:'Baloo 2 Variable','Nunito Variable',sans-serif;font-weight:700;line-height:1.15;text-wrap:balance}
+.fa button,.fa textarea,.fa input,.fa select{font:inherit;color:inherit}
+/* Menos de 16 px hace que el iPhone acerque la pantalla al tocar un campo. */
+.fa input,.fa select,.fa textarea{font-size:max(16px,1em)}
+.fa button,.fa a{cursor:pointer;touch-action:manipulation}
+.fa :focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+.fa a{color:var(--enlace)}
+.fa-2{color:var(--texto-2)}
+.fa-num{font-variant-numeric:tabular-nums}
+
+.fa-card{background:var(--tarjeta);border-radius:24px;box-shadow:var(--arcilla);padding:20px}
+.fa-panel{background:var(--suave);border-radius:18px;box-shadow:inset 0 3px 8px var(--s12)}
+
+.fa-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 22px;border:0;border-radius:20px;background:var(--principal);color:var(--sobre-principal)!important;font-weight:800!important;font-size:1.125rem!important;text-decoration:none;box-shadow:var(--boton);transition:transform .12s ease-out,box-shadow .12s ease-out,background-color .2s}
+.fa-btn:hover{background:var(--principal-2)}
+.fa-btn:active{transform:translateY(2px);box-shadow:var(--hundido)}
+.fa-btn2{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 18px;border:0;border-radius:18px;background:var(--tarjeta);color:var(--enlace)!important;font-weight:800!important;text-decoration:none;box-shadow:0 8px 16px -8px var(--s35),inset 0 -4px 7px var(--p10),inset 0 3px 4px #fff,0 0 0 1.5px var(--linea);transition:transform .12s ease-out,box-shadow .12s ease-out,background-color .2s}
+.fa-btn2:hover{background:var(--realce)}
+.fa-btn2:active{transform:translateY(2px);box-shadow:inset 0 4px 9px var(--s25),0 0 0 1.5px var(--linea)}
+.fa-ico{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:16px;background:var(--tarjeta);color:var(--texto);box-shadow:0 6px 12px -6px var(--s35),inset 0 -3px 5px var(--p10),inset 0 2px 3px #fff;transition:transform .12s ease-out,box-shadow .12s ease-out}
+.fa-ico:active{transform:translateY(2px);box-shadow:inset 0 4px 8px var(--s25)}
+.fa svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fa svg.i.s{width:20px;height:20px}
+
+.fa-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:var(--suave);font-size:0.875rem;font-weight:700}
+
+/* Racha: batería de cinco celdas */
+.fa-bat{display:flex;align-items:center;gap:4px}
+.fa-bat-c{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:7px;border-radius:20px;background:var(--bateria);box-shadow:0 10px 18px -10px var(--s60),inset 0 3px 5px rgba(255,255,255,.22)}
+.fa-bat-b{width:8px;height:26px;border-radius:3px 8px 8px 3px;background:var(--bateria)}
+.fa-cel{display:grid;place-items:center;height:48px;border-radius:13px;background:var(--celda);box-shadow:inset 0 4px 7px rgba(0,0,0,.28);font-family:'Baloo 2 Variable',sans-serif;font-weight:700;font-size:1.125rem;color:var(--sobre-acento)}
+.fa-cel.on{background:var(--acento);box-shadow:inset 0 -5px 8px rgba(0,0,0,.20),inset 0 4px 6px rgba(255,255,255,.42)}
+.fa-cel.nueva{animation:fa-carga .6s var(--llegar) 1s backwards,fa-pop .52s var(--rebote) 1.45s}
+@keyframes fa-rebote{from{transform:scale(.3)}to{transform:scale(1)}}
+
+/* Pista de circuito: pasos y etapas */
+.fa-pista{display:grid;position:relative;margin:0;padding:0;list-style:none}
+.fa-nodo{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--pista);position:relative;z-index:1}
+.fa-nodo.on{border-color:var(--enlace)}
+.fa-nodo.ok{border-color:var(--principal);background:var(--principal)}
+
+.fa-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 12px 24px;background:var(--tarjeta);border-radius:26px 26px 0 0;box-shadow:0 -10px 24px -14px var(--s35)}
+.fa-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:7px 2px;border-radius:16px;color:var(--texto-2);font-size:min(.875rem,4.4vw);font-weight:700;text-decoration:none}
+.fa-nav a:hover{background:var(--realce)}
+.fa-nav a[aria-current]{background:var(--suave);color:var(--enlace);box-shadow:inset 0 3px 6px var(--s12)}
+
+.fa-lat a{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border-radius:16px;color:var(--texto-2);font-weight:700;text-decoration:none}
+.fa-lat a:hover{background:var(--realce)}
+.fa-lat a[aria-current]{background:var(--suave);color:var(--enlace);box-shadow:inset 0 3px 6px var(--s12)}
+
+/* Lección */
+.fa-barra{flex:1;height:14px;border-radius:99px;background:var(--linea);box-shadow:inset 0 2px 4px var(--s25);overflow:hidden}
+.fa-barra>span{display:block;transition:width .5s var(--llegar);height:100%;border-radius:99px;background:var(--enlace);box-shadow:inset 0 3px 4px rgba(255,255,255,.35)}
+.fa-op{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:10px 12px;border:2px solid var(--borde);border-radius:18px;background:var(--tarjeta);font-size:1.25rem!important;font-weight:800!important;font-variant-numeric:tabular-nums;box-shadow:0 8px 14px -8px var(--s35),inset 0 -4px 7px var(--p10);transition:transform .12s ease-out,box-shadow .12s ease-out,background-color .2s}
+.fa-op:active{transform:translateY(2px);box-shadow:inset 0 4px 9px var(--s25)}
+.fa-op.sel{background:var(--suave);border-color:var(--enlace);box-shadow:inset 0 0 0 1px var(--enlace),inset 0 4px 8px var(--s12)}
+.fa-op.ok{background:var(--ok-suave);border-color:#0F766E;color:var(--ok)!important;box-shadow:inset 0 0 0 1px #0F766E;animation:fa-acierto .52s var(--rebote)}
+.fa-op.casi{background:var(--casi-suave);border-color:#C2410C;color:var(--casi)!important;box-shadow:inset 0 0 0 1px #C2410C}
+@keyframes fa-acierto{from{transform:scale(.88)}to{transform:scale(1)}}
+.fa-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr));gap:6px;padding:6px;border-radius:20px;background:var(--suave);box-shadow:inset 0 3px 7px var(--s12)}
+.fa-seg button{min-height:46px;border:0;border-radius:15px;background:transparent;font-weight:800;color:var(--texto)}
+.fa-seg button[aria-pressed="true"]{background:var(--tarjeta);color:var(--enlace);box-shadow:0 6px 10px -6px var(--s35),inset 0 -3px 5px var(--p10)}
+.fa-campo{display:block;width:100%;min-height:88px;padding:12px 14px;border:2px solid var(--borde);border-radius:18px;background:#fff;resize:none;line-height:1.45!important}
+
+/* Colores */
+.fa-tema{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:92px;padding:6px 6px 8px;border:2px solid transparent;border-radius:20px;background:transparent;font-weight:700!important;transition:transform .12s ease-out,background-color .2s}
+.fa-tema:hover{background:var(--realce)}
+.fa-tema:active{transform:translateY(2px)}
+.fa-tema[aria-pressed="true"]{border-color:var(--enlace);background:var(--suave)}
+.fa-color{appearance:none;-webkit-appearance:none;width:60px;height:46px;flex:none;padding:0;border:2px solid var(--borde);border-radius:16px;background:none;overflow:hidden;cursor:pointer;box-shadow:0 6px 12px -7px var(--s35)}
+.fa-color::-webkit-color-swatch-wrapper{padding:0}
+.fa-color::-webkit-color-swatch{border:0;border-radius:0;box-shadow:inset 0 -5px 8px rgba(0,0,0,.14),inset 0 4px 5px rgba(255,255,255,.35)}
+.fa-color::-moz-color-swatch{border:0}
+
+@media (prefers-reduced-motion:reduce){
+  .fa *,.fa *::before,.fa *::after{animation:none!important;transition-duration:.01ms!important}
+}
+
+/* ---------- Estructura de la app ---------- */
+html{background:var(--fondo);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100dvh}
+.fa h1:focus,.fa [tabindex="-1"]:focus{outline:none}
+.fa ul,.fa ol{margin:0}
+.fa :is(h1,h2,h3,p,li,span,b,dt,dd,label,button,a){overflow-wrap:break-word}
+.fa :is(h1,h2,h3){min-width:0}
+.fa code,.codigo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em}
+.fa code{padding:1px 6px;border-radius:7px;background:var(--suave)}
+.codigo{margin:0;padding:14px 16px;border-radius:18px;background:var(--suave);box-shadow:inset 0 3px 8px var(--s12);overflow-x:auto;line-height:1.6;white-space:pre}
+.col{display:flex;flex-direction:column;gap:14px}
+.fila{display:flex;align-items:center;gap:10px}
+.entre{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nota{font-weight:700;color:var(--texto-2)}
+.fa h1{font-size:1.75rem}.fa h2{font-size:1.375rem}.fa h3{font-size:1.125rem}
+.lectura{max-width:65ch}
+.fa a.enlace{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:12px;top:-80px;z-index:50}.saltar:focus{top:12px}
+
+.marco{display:flex;flex-direction:column;min-height:100dvh}
+.lateral{display:none}
+.contenido{flex:1;min-width:0;width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding:calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 28px calc(20px + env(safe-area-inset-left))}
+.fa-nav{position:sticky;bottom:0;z-index:5;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.fa :is(a,button,input,select,textarea,summary){scroll-margin-block:100px}
+.solo-ancho{display:none}
+.cabeza{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.cabeza h1{flex:1}
+.rejilla{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+
+@media (min-width:900px){
+  .marco{flex-direction:row;gap:24px;padding:24px;max-width:1360px;margin:0 auto}
+  .lateral{display:flex;flex-direction:column;gap:24px;width:248px;flex:none;position:sticky;top:24px;height:calc(100dvh - 48px);overflow-y:auto}
+  .marco .fa-nav,.solo-movil{display:none!important}
+  .contenido{max-width:none;margin:0;padding:0;gap:24px}
+  .solo-ancho{display:flex}
+  .rejilla.dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+  .contenido .fa-card{padding:24px}
+  .fa h1{font-size:2.25rem}
+}
+@media (min-width:900px) and (max-height:640px){.lateral{position:static;height:auto}}
+
+/* ---------- Movimiento ----------
+   Entradas: solo opacidad y desplazamiento, 40 ms entre elementos. Nada bloquea un toque. */
+.entra>*{animation:fa-entra .42s var(--llegar) backwards}
+.entra>:nth-child(2){animation-delay:.04s}.entra>:nth-child(3){animation-delay:.08s}.entra>:nth-child(4){animation-delay:.12s}.entra>:nth-child(5){animation-delay:.16s}.entra>:nth-child(n+6){animation-delay:.2s}
+@keyframes fa-entra{from{opacity:0;transform:translate(var(--desde-x,0),var(--desde-y,14px))}}
+@keyframes fa-pop{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes fa-carga{from{clip-path:inset(100% 0 0 0 round 13px)}to{clip-path:inset(0 0 0 0 round 13px)}}
+
+/* Diagramas */
+.fa svg[role=img]{display:block;max-width:440px;margin:0 auto}
+.fa svg text{font-family:'Nunito Variable',sans-serif}
+.flujo{fill:none;stroke-linecap:round;stroke-dasharray:.1 19.9;animation:fa-fluir var(--paso) linear var(--vueltas),fa-apagar .4s 4.4s forwards}
+.flujo[style*=infinite]{animation:fa-fluir var(--paso) linear infinite}
+@keyframes fa-fluir{to{stroke-dashoffset:-20}}
+@keyframes fa-apagar{to{opacity:0}}
+
+/* Ajuste de la persona: "suave" deja solo transiciones; "no" lo apaga todo. */
+html[data-mov=suave] :is(.chispas,.flujo,.fase,.destello){display:none!important}
+html[data-mov=no] :is(.chispas,.flujo,.fase,.destello){display:none!important}
+html[data-mov=no] .fa *,html[data-mov=no] .fa *::before,html[data-mov=no] .fa *::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+@media (prefers-reduced-motion:reduce){.fa :is(.chispas,.flujo,.fase,.destello){display:none!important}}

@@ -1,0 +1,138 @@
+{
+  "id": "e2-l2",
+  "etapa": 2,
+  "orden": 2,
+  "titulo": "Circuitos en paralelo",
+  "portada": "Circuitos en paralelo",
+  "minutos": {
+    "leccion": 6,
+    "ejercicios": 9
+  },
+  "logro": "calcular corrientes y resistencia en un circuito en paralelo",
+  "fuentes": [
+    {"titulo": "SparkFun: circuitos en serie y en paralelo", "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits", "idioma": "en inglés"},
+    {"titulo": "PhET: simulador de circuitos", "url": "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc", "idioma": "en español"}
+  ],
+  "explicacion": [
+    {
+      "titulo": "Varios caminos",
+      "texto": ["Dos piezas están **en paralelo** cuando sus extremos se unen a los mismos dos puntos. Cada una forma una **rama**.", "Todas las ramas reciben el **mismo voltaje**, y la corriente se divide entre ellas. Por la rama que menos frena pasa más.", "Si una rama se abre, las demás siguen funcionando."],
+      "diagrama": {"tipo": "ramas", "fuente": "5 V", "ramas": [{"pieza": "resistencia", "etiqueta": "1 kΩ", "ritmo": 4.5}, {"pieza": "resistencia", "etiqueta": "2 kΩ", "ritmo": 2.25}], "alt": "Fuente de 5 voltios con dos ramas en paralelo: una resistencia de 1 kiloohmio y otra de 2 kiloohmios"}
+    },
+    {"titulo": "Las corrientes se suman", "texto": ["Cada rama cumple la ley de Ohm por su cuenta. La fuente entrega la suma de todas.", "Conecta la segunda rama y fíjate en la primera."], "interactivo": {"tipo": "paralelo", "voltaje": 5, "ramas": [1000, 2000]}},
+    {
+      "titulo": "Más caminos, menos resistencia",
+      "texto": ["Agregar una rama abre otro paso, así que la resistencia total **baja**. Siempre queda por debajo de la rama menor.", "**Ejemplo:** 300 Ω y 600 Ω.\n1. Multiplica: 300 × 600 = 180 000.\n2. Suma: 300 + 600 = 900.\n3. Divide: 180 000 ÷ 900 = 200 Ω.", "**Cuidado:** un cable directo entre + y − es una rama casi sin resistencia. Eso es un **cortocircuito**: pasa muchísima corriente y puede calentar cables o dañar la fuente."],
+      "formula": {"principal": "R total = (R1 × R2) ÷ (R1 + R2)", "nota": "Solo para dos resistencias a la vez"}
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e2-l2-a",
+      "tipo": "predecir",
+      "concepto": "que las ramas en paralelo son independientes",
+      "enunciado": "Por la primera rama pasan 5 mA. Conectas la segunda. ¿Qué pasa con la corriente de la **primera**?",
+      "diagrama": {"tipo": "ramas", "fuente": "5 V", "ramas": [{"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "5 mA", "ritmo": 4.5}, {"pieza": "resistencia", "etiqueta": "2 kΩ", "ritmo": 2.25}], "alt": "Fuente de 5 voltios con dos ramas en paralelo: por la de 1 kiloohmio pasan 5 miliamperios; la de 2 kiloohmios se acaba de conectar"},
+      "opciones": [
+        {"texto": "Sigue en 5 mA", "correcta": true},
+        {"texto": "Baja, porque ahora comparten", "titulo": "Casi: la fuente entrega más", "porque": "La nueva rama no le quita corriente a la primera: la fuente entrega la que hace falta.", "pista": "¿cambió el voltaje de la primera rama? ¿Y su resistencia?"},
+        {"texto": "Sube a 7,5 mA", "titulo": "Casi: ese es el total", "porque": "7,5 mA es lo que entrega la fuente a las dos ramas juntas.", "pista": "calcula 5 V ÷ 1 kΩ para la primera rama."}
+      ],
+      "bien": "La primera rama sigue con 5 V y 1 kΩ: pasan 5 mA. Esto se cumple mientras la fuente pueda entregar toda la corriente que le piden."
+    },
+    {
+      "id": "e2-l2-b",
+      "tipo": "predecir",
+      "concepto": "por qué rama pasa más corriente",
+      "enunciado": "¿Por cuál de las dos ramas pasa más corriente?",
+      "diagrama": {"tipo": "ramas", "fuente": "5 V", "ramas": [{"pieza": "resistencia", "etiqueta": "1 kΩ", "ritmo": 4.5}, {"pieza": "resistencia", "etiqueta": "10 kΩ", "ritmo": 1}], "alt": "Fuente de 5 voltios con dos ramas en paralelo: una de 1 kiloohmio y otra de 10 kiloohmios"},
+      "opciones": [
+        {"texto": "La de 1 kΩ", "correcta": true},
+        {"texto": "La de 10 kΩ", "titulo": "Casi: es al revés", "porque": "Más resistencia deja pasar menos corriente con el mismo voltaje.", "pista": "calcula 5 ÷ 1 y 5 ÷ 10."},
+        {"texto": "Igual por las dos", "titulo": "Casi: lo igual es el voltaje", "porque": "Las dos reciben 5 V, pero no frenan lo mismo.", "pista": "¿cuál de las dos frena menos?"}
+      ],
+      "bien": "Por la de 1 kΩ pasan 5 mA; por la de 10 kΩ, 0,5 mA. No toda la corriente va por el camino fácil: se reparte según cuánto frena cada uno."
+    },
+    {
+      "id": "e2-l2-c",
+      "tipo": "calcular",
+      "concepto": "la corriente total en paralelo",
+      "enunciado": "Dos resistencias de {A} kΩ y {B} kΩ están en paralelo con {V} V. ¿Cuántos miliamperios entrega la fuente en total?",
+      "diagrama": {"tipo": "ramas", "fuente": "{V} V", "ramas": [{"pieza": "resistencia", "etiqueta": "{A} kΩ", "ritmo": 4}, {"pieza": "resistencia", "etiqueta": "{B} kΩ", "ritmo": 2}], "alt": "Fuente de {V} voltios con dos ramas en paralelo, de {A} y {B} kiloohmios. La corriente total es la incógnita."},
+      "numero": {
+        "datos": {"V": 5, "A": 1, "B": 2},
+        "variantes": [
+          {"V": 9, "A": 1, "B": 3},
+          {"V": 6, "A": 2, "B": 3},
+          {"V": 5, "A": 1, "B": 10}
+        ],
+        "formula": "V / A + V / B",
+        "pasos": {"X": "V / A", "Y": "V / B"},
+        "unidad": "mA",
+        "errores": [
+          {"formula": "V / (A + B)", "titulo": "Casi: esa cuenta es de serie", "porque": "Sumaste las resistencias, como si hubiera un solo camino.", "pista": "calcula la corriente de cada rama por separado."},
+          {"formula": "V / A", "titulo": "Casi: falta una rama", "porque": "Esa es la corriente de la rama de {A} kΩ.", "pista": "calcula también la de {B} kΩ y súmalas."},
+          {"formula": "V / B", "titulo": "Casi: falta una rama", "porque": "Esa es la corriente de la rama de {B} kΩ.", "pista": "calcula también la de {A} kΩ y súmalas."},
+          {"formula": "V / A - V / B", "titulo": "Casi: no se restan", "porque": "Las dos corrientes salen de la misma fuente.", "pista": "súmalas."}
+        ],
+        "otro": {"titulo": "Casi: una rama a la vez", "porque": "Cada rama recibe los {V} V completos.", "pista": "calcula {V} ÷ {A} y {V} ÷ {B}, y suma los resultados."}
+      },
+      "bien": "{V} ÷ {A} = {X} mA y {V} ÷ {B} = {Y} mA. En total, {resultado} mA."
+    },
+    {
+      "id": "e2-l2-d",
+      "tipo": "calcular",
+      "concepto": "la resistencia total en paralelo",
+      "enunciado": "Conectas en paralelo una resistencia de {A} Ω y otra de {B} Ω. ¿Cuántos ohmios resultan?",
+      "numero": {
+        "datos": {"A": 1000, "B": 1000},
+        "variantes": [
+          {"A": 300, "B": 600},
+          {"A": 6000, "B": 3000},
+          {"A": 2000, "B": 2000}
+        ],
+        "formula": "A * B / (A + B)",
+        "pasos": {"M": "A * B", "T": "A + B"},
+        "unidad": "Ω",
+        "errores": [
+          {"formula": "A + B", "titulo": "Casi: eso es en serie", "porque": "Sumar vale para un solo camino. Con dos caminos, la corriente pasa con más facilidad.", "pista": "el resultado debe ser menor que la resistencia más pequeña."},
+          {"formula": "(A + B) / 2", "titulo": "Casi: no es un promedio", "porque": "El total en paralelo es menor que cualquiera de las dos, no un punto intermedio.", "pista": "multiplica las dos y divide entre su suma."},
+          {"formula": "(A + B) / (A * B)", "titulo": "Casi: la división está invertida", "porque": "Dividiste la suma entre el producto.", "pista": "el producto va arriba."},
+          {"formula": "A * B", "titulo": "Casi: falta dividir", "porque": "Multiplicaste bien. Queda un paso.", "pista": "divide entre {A} + {B}."}
+        ],
+        "otro": {"titulo": "Casi: producto entre suma", "porque": "El total debe quedar por debajo de la resistencia más pequeña.", "pista": "multiplica {A} × {B} y divide entre {A} + {B}."}
+      },
+      "bien": "{M} ÷ {T} = {resultado} Ω, menos que cualquiera de las dos. Dos resistencias iguales en paralelo dan la mitad de una."
+    },
+    {
+      "id": "e2-l2-e",
+      "tipo": "falla",
+      "concepto": "localizar una falla en una rama",
+      "enunciado": "Mides 5 mA en la rama izquierda y 0 mA en la derecha. ¿Dónde buscas el cable suelto?",
+      "diagrama": {"tipo": "ramas", "fuente": "5 V", "ramas": [{"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "5 mA", "ritmo": 4.5}, {"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "0 mA", "ritmo": 4.5}], "letras": true, "alt": "Fuente de 5 voltios con dos ramas iguales de 1 kiloohmio. Por la izquierda, B, pasan 5 miliamperios; por la derecha, C, pasan 0. A es el cable común."},
+      "diagramaBien": {"tipo": "ramas", "fuente": "5 V", "ramas": [{"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "5 mA", "ritmo": 4.5}, {"pieza": "resistencia", "etiqueta": "1 kΩ", "dato": "5 mA", "ritmo": 4.5}], "alt": "El mismo circuito con la rama derecha reparada: por cada rama pasan 5 miliamperios"},
+      "opciones": [
+        {"texto": "En A, el cable común", "titulo": "Casi: eso apagaría las dos", "porque": "Toda la corriente vuelve por A. Si se soltara, la rama izquierda tampoco funcionaría.", "pista": "¿qué parte usa solo la rama que falla?"},
+        {"texto": "En B, la rama izquierda", "titulo": "Casi: esa rama funciona", "porque": "Pasan 5 mA, justo lo que esperas de 5 V y 1 kΩ.", "pista": "busca en la rama que marca 0 mA."},
+        {"texto": "En C, la rama derecha", "correcta": true}
+      ],
+      "bien": "Si una rama funciona, la fuente y el cable común están bien. La falla está en lo que solo usa la otra rama. Así descartas medio circuito sin tocarlo."
+    },
+    {
+      "id": "e2-l2-f",
+      "tipo": "ordenar",
+      "concepto": "crear una variable antes de usarla",
+      "enunciado": "Este programa suma las corrientes de dos ramas, en mA. `float` guarda un número con decimales y `Serial.println()` lo muestra en el computador. Ordénalo.",
+      "lenguaje": "codigo",
+      "prefijo": "void setup() {\n  Serial.begin(9600);",
+      "sufijo": "}\n\nvoid loop() {}",
+      "bloques": ["  float ramaUno = 5.0 / 1.0;", "  float ramaDos = 5.0 / 2.0;", "  float total = ramaUno + ramaDos;", "  Serial.println(total);"],
+      "reglas": [
+        {"antes": 0, "despues": 2, "titulo": "Casi: ramaUno aún no existe", "porque": "El programa se lee de arriba abajo. No puede sumar una variable que todavía no has creado.", "pista": "¿qué líneas crean los datos de la suma?"},
+        {"antes": 1, "despues": 2, "titulo": "Casi: ramaDos aún no existe", "porque": "La suma necesita las dos corrientes ya calculadas.", "pista": "crea las dos ramas antes del total."},
+        {"antes": 2, "despues": 3, "titulo": "Casi: total aún no existe", "porque": "Intentas mostrar un resultado que todavía no se ha calculado.", "pista": "mostrar va al final."}
+      ],
+      "bien": "Primero los datos, después la suma y al final el resultado: 7,50. Las dos ramas pueden ir en cualquier orden entre sí, porque ninguna depende de la otra."
+    }
+  ]
+}

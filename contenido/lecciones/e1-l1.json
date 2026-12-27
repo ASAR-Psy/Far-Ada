@@ -1,0 +1,140 @@
+{
+  "id": "e1-l1",
+  "etapa": 1,
+  "orden": 1,
+  "titulo": "Voltaje, corriente y resistencia",
+  "portada": "Voltaje, corriente y resistencia: tres ideas, un circuito",
+  "minutos": { "leccion": 6, "ejercicios": 7 },
+  "logro": "distinguir voltaje, corriente y resistencia, y convertir sus unidades",
+  "fuentes": [
+    { "titulo": "SparkFun: voltaje, corriente y resistencia", "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law", "idioma": "en inglés" },
+    { "titulo": "SparkFun: qué es un circuito", "url": "https://learn.sparkfun.com/tutorials/what-is-a-circuit", "idioma": "en inglés" },
+    { "titulo": "PhET: laboratorio de circuitos", "url": "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc", "idioma": "en español, interactivo" }
+  ],
+  "explicacion": [
+    {
+      "titulo": "Tres ideas, un circuito",
+      "texto": [
+        "Imagina un tanque con una manguera. La altura del agua empuja, la manguera estrecha frena y el agua que sale es el resultado.",
+        "**Voltaje:** el empuje entre dos puntos. Se mide en voltios (V).\n**Resistencia:** cuánto se opone un material al paso. Se mide en ohmios (Ω).\n**Corriente:** cuánta carga eléctrica pasa cada segundo. Se mide en amperios (A).",
+        "La comparación ayuda a empezar, pero no es perfecta: si cortas un cable, la electricidad no se derrama. Simplemente deja de circular."
+      ],
+      "diagrama": { "tipo": "agua", "alt": "Un tanque de agua con una manguera estrecha: la altura es el voltaje, el estrechamiento es la resistencia y el chorro es la corriente" }
+    },
+    {
+      "titulo": "Sin camino cerrado no hay corriente",
+      "texto": [
+        "La corriente necesita un recorrido completo: sale del polo positivo (+), pasa por las piezas y vuelve al negativo (−). Eso es un **circuito cerrado**.",
+        "Abre y cierra el interruptor."
+      ],
+      "interactivo": { "tipo": "interruptor" }
+    },
+    {
+      "titulo": "Miles y milésimas",
+      "texto": [
+        "En electrónica casi todo es muy grande o muy pequeño, así que usamos prefijos:",
+        "**kilo (k)** significa mil: 1 kΩ = 1000 Ω.\n**mili (m)** significa milésima: 1000 mA = 1 A.",
+        "Para ubicarte: el USB de tu Arduino entrega unos 5 V, y un LED común trabaja con unos 10 a 20 mA."
+      ],
+      "formula": { "principal": "1 A = 1000 mA", "nota": "1 kΩ = 1000 Ω" }
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e1-l1-a",
+      "tipo": "predecir",
+      "concepto": "qué pasa cuando un circuito se abre",
+      "enunciado": "El LED está encendido y abres el interruptor. ¿Qué pasa?",
+      "diagrama": { "tipo": "circuito", "fuente": "5 V", "arriba": { "pieza": "interruptor-abierto" }, "derecha": { "pieza": "led" }, "abajo": { "pieza": "resistencia", "etiqueta": "220 Ω" }, "alt": "Circuito con una fuente de 5 voltios, un interruptor abierto, un LED y una resistencia de 220 ohmios" },
+      "opciones": [
+        { "texto": "Se apaga", "correcta": true },
+        { "texto": "Brilla menos", "titulo": "Casi: no hay término medio", "porque": "Para brillar menos tendría que pasar menos corriente, pero algo de corriente. Con el camino cortado no pasa nada.", "pista": "sigue el recorrido con el dedo desde el + hasta el −. ¿Puedes completarlo?" },
+        { "texto": "Sigue igual", "titulo": "Casi: la corriente no queda guardada", "porque": "El LED brilla solo mientras la corriente circula. No almacena energía para seguir encendido.", "pista": "¿qué necesita la corriente para circular: un punto de contacto o un recorrido completo?" }
+      ],
+      "bien": "Al abrir el interruptor se corta el único camino. La corriente cae a 0 en todo el circuito a la vez, no solo después del interruptor."
+    },
+    {
+      "id": "e1-l1-b",
+      "tipo": "predecir",
+      "concepto": "cómo la resistencia cambia la corriente",
+      "enunciado": "Con el mismo voltaje, cambias una resistencia de 220 Ω por una de 1 kΩ. ¿Qué pasa con la corriente?",
+      "opciones": [
+        { "texto": "Aumenta", "titulo": "Casi: es al revés", "porque": "La resistencia frena. Si la haces más grande, el mismo empuje logra mover menos carga.", "pista": "piensa en la manguera: ¿sale más o menos agua si la estrechas?" },
+        { "texto": "Disminuye", "correcta": true },
+        { "texto": "No cambia", "titulo": "Casi: el voltaje no es lo único que cuenta", "porque": "El voltaje sigue igual, pero la corriente depende de dos cosas: el empuje y el freno. Cambiaste el freno.", "pista": "1 kΩ son 1000 Ω. ¿Es más o menos freno que 220 Ω?" }
+      ],
+      "bien": "1 kΩ son 1000 Ω, casi cinco veces más que 220 Ω. Con el mismo empuje y más freno, pasa menos corriente."
+    },
+    {
+      "id": "e1-l1-c",
+      "tipo": "calcular",
+      "concepto": "pasar de amperios a miliamperios",
+      "enunciado": "Por un LED pasan {A} A. ¿Cuántos miliamperios son?",
+      "numero": {
+        "datos": { "A": 0.02 },
+        "variantes": [{ "A": 0.015 }, { "A": 0.5 }, { "A": 0.008 }],
+        "formula": "A * 1000",
+        "unidad": "mA",
+        "errores": [
+          { "formula": "A / 1000", "titulo": "Casi: fuiste en la otra dirección", "porque": "Dividiste entre 1000. Pero un miliamperio es más pequeño que un amperio, así que hacen falta más para la misma cantidad.", "pista": "si 1 A son 1000 mA, ¿multiplicas o divides?" },
+          { "formula": "A * 100", "titulo": "Casi: te faltó un cero", "porque": "Multiplicaste por 100. «Mili» es una milésima, no una centésima.", "pista": "¿cuántos lugares se mueve la coma al multiplicar por 1000?" },
+          { "formula": "A * 10", "titulo": "Casi: te faltaron dos ceros", "porque": "Multiplicaste por 10. «Mili» es una milésima.", "pista": "¿cuántos lugares se mueve la coma al multiplicar por 1000?" },
+          { "formula": "A", "titulo": "Casi: falta convertir", "porque": "Ese es el valor en amperios. La pregunta lo pide en miliamperios.", "pista": "1 A son 1000 mA." }
+        ],
+        "otro": { "titulo": "Casi: revisa la conversión", "porque": "Solo hace falta un paso para pasar de amperios a miliamperios.", "pista": "1 A son 1000 mA. Mueve la coma tres lugares; ¿hacia qué lado?" }
+      },
+      "bien": "{A} A × 1000 = {resultado} mA. La coma se mueve tres lugares a la derecha."
+    },
+    {
+      "id": "e1-l1-d",
+      "tipo": "calcular",
+      "concepto": "pasar de kΩ a Ω",
+      "enunciado": "En una resistencia lees {K} kΩ. ¿Cuántos ohmios son?",
+      "numero": {
+        "datos": { "K": 4.7 },
+        "variantes": [{ "K": 2.2 }, { "K": 10 }, { "K": 0.33 }],
+        "formula": "K * 1000",
+        "unidad": "Ω",
+        "errores": [
+          { "formula": "K * 100", "titulo": "Casi: te faltó un cero", "porque": "Multiplicaste por 100, pero «kilo» significa mil.", "pista": "un kilogramo tiene 1000 gramos. Con los ohmios es igual." },
+          { "formula": "K / 1000", "titulo": "Casi: fuiste en la otra dirección", "porque": "Dividiste entre 1000. Un ohmio es más pequeño que un kiloohmio, así que el número debe crecer.", "pista": "¿el resultado debería ser mayor o menor que {K}?" },
+          { "formula": "K", "titulo": "Casi: falta el kilo", "porque": "Dejaste el mismo número, pero {K} Ω y {K} kΩ son cantidades muy distintas.", "pista": "cambia la k por «× 1000»." }
+        ],
+        "otro": { "titulo": "Casi: revisa el kilo", "porque": "Solo hace falta cambiar la k por su valor.", "pista": "k significa mil: {K} × 1000." }
+      },
+      "bien": "{K} kΩ × 1000 = {resultado} Ω."
+    },
+    {
+      "id": "e1-l1-e",
+      "tipo": "falla",
+      "concepto": "encontrar un camino abierto",
+      "enunciado": "La fuente funciona, el LED está bien y mira hacia el lado correcto. Aun así, no enciende. ¿Dónde está la falla?",
+      "diagrama": { "tipo": "circuito", "fuente": "5 V", "arriba": { "pieza": "resistencia", "etiqueta": "220 Ω" }, "derecha": { "pieza": "led" }, "abajo": { "pieza": "corte" }, "letras": true, "alt": "Circuito con tres zonas marcadas. A: la resistencia de 220 ohmios. B: el LED. C: el cable de regreso, que tiene un hueco." },
+      "diagramaBien": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "220 Ω"}, "derecha": {"pieza": "led"}, "encendido": true, "alt": "El mismo circuito con el cable de regreso reparado: el camino se cierra y el LED enciende."},
+      "opciones": [
+        { "texto": "En A, la resistencia", "titulo": "Casi: la resistencia está bien puesta", "porque": "220 Ω es un valor común para un LED con 5 V. Limita la corriente, pero no la corta.", "pista": "busca un lugar donde el recorrido quede interrumpido." },
+        { "texto": "En B, el LED", "titulo": "Casi: el LED no es el problema", "porque": "El enunciado dice que funciona y está bien orientado.", "pista": "la corriente también necesita volver a la fuente." },
+        { "texto": "En C, el cable de regreso", "correcta": true }
+      ],
+      "bien": "El cable de regreso está cortado. Da igual en qué parte se abra el circuito: si el camino no se completa, no circula corriente en ningún punto."
+    },
+    {
+      "id": "e1-l1-f",
+      "tipo": "ordenar",
+      "concepto": "el orden seguro para armar un circuito",
+      "enunciado": "Una lista de pasos en el orden correcto se llama **algoritmo**. Los programas funcionan igual. Ordena este para armar un circuito con seguridad.",
+      "bloques": [
+        "Desconectar el cable USB",
+        "Colocar las piezas en la protoboard",
+        "Revisar que el LED tenga su resistencia",
+        "Conectar el USB y observar"
+      ],
+      "reglas": [
+        { "antes": 0, "despues": 1, "titulo": "Casi: primero, sin energía", "porque": "Estás colocando piezas con el circuito conectado. Un roce entre dos patas puede causar un cortocircuito.", "pista": "¿qué debe pasar antes de tocar cualquier pieza?" },
+        { "antes": 1, "despues": 2, "titulo": "Casi: aún no hay nada que revisar", "porque": "Revisas el montaje antes de haberlo armado.", "pista": "la revisión compara lo que armaste con el diagrama." },
+        { "antes": 2, "despues": 3, "titulo": "Casi: falta una revisión a tiempo", "porque": "Conectas la energía antes de revisar. Si falta la resistencia, el LED puede dañarse en ese instante.", "pista": "¿cuál es el último momento seguro para encontrar un error?" }
+      ],
+      "bien": "Sin energía, armar, revisar y conectar. Un computador también sigue los pasos uno por uno y en orden: si el orden está mal, el resultado también."
+    }
+  ]
+}

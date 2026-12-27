@@ -1,0 +1,134 @@
+{
+  "id": "e2-l3",
+  "etapa": 2,
+  "orden": 3,
+  "titulo": "El divisor de voltaje",
+  "portada": "El divisor de voltaje",
+  "minutos": {
+    "leccion": 7,
+    "ejercicios": 10
+  },
+  "logro": "diseñar un divisor para obtener el voltaje que necesitas",
+  "fuentes": [
+    {"titulo": "SparkFun: divisores de voltaje", "url": "https://learn.sparkfun.com/tutorials/voltage-dividers", "idioma": "en inglés"},
+    {"titulo": "PhET: simulador de circuitos", "url": "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc", "idioma": "en español"}
+  ],
+  "explicacion": [
+    {
+      "titulo": "Dos resistencias y una salida",
+      "texto": ["Ya sabes que en serie el voltaje se reparte. Si sacas un cable del **punto medio**, obtienes un voltaje menor que el de la fuente. Eso es un divisor.", "La salida se mide entre el punto medio y **GND**, el negativo. GND es el cero desde el que se miden los demás voltajes.", "Con dos resistencias iguales, la salida es la mitad."],
+      "diagrama": {"tipo": "divisor", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "salida": "2,5 V", "alt": "Divisor de voltaje: dos resistencias de 1 kiloohmio en serie con 5 voltios. En el punto medio salen 2,5 voltios respecto a GND."}
+    },
+    {"titulo": "La de abajo decide", "texto": ["La salida es el voltaje de la resistencia de **abajo**, la que va a GND. Si crece en comparación con la de arriba, la salida sube."], "interactivo": {"tipo": "divisor", "voltaje": 5, "fija": 1000, "opciones": [1000, 4000]}},
+    {
+      "titulo": "Para señales, no para alimentar",
+      "texto": ["**Ejemplo:** 5 V, con 1 kΩ arriba y 2 kΩ abajo.\n1. Suma: 1 + 2 = 3 kΩ.\n2. Fracción de abajo: 2 ÷ 3.\n3. Salida: 5 × 2 ÷ 3 = 3,33 V.", "Con eso, una señal de 5 V de tu Arduino baja a un nivel apto para la ESP32 o la Pico, que trabajan a 3,3 V. Mide siempre la salida **antes** de conectarla.", "No lo uses para alimentar motores, LED ni placas. Lo que conectes a la salida también toma corriente y cambia el reparto."],
+      "formula": {"principal": "V salida = V × R abajo ÷ (R arriba + R abajo)", "nota": "Usa la misma unidad en las dos resistencias"}
+    }
+  ],
+  "ejercicios": [
+    {
+      "id": "e2-l3-a",
+      "tipo": "calcular",
+      "concepto": "la salida de un divisor",
+      "enunciado": "Calcula el voltaje de salida de este divisor.",
+      "diagrama": {"tipo": "divisor", "fuente": "{V} V", "arriba": {"pieza": "resistencia", "etiqueta": "{A} kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "{B} kΩ"}, "salida": "? V", "alt": "Divisor de {V} voltios con {A} kiloohmios arriba y {B} kiloohmios abajo. La salida es la incógnita."},
+      "numero": {
+        "datos": {"V": 5, "A": 1, "B": 4},
+        "variantes": [
+          {"V": 5, "A": 2, "B": 3},
+          {"V": 12, "A": 1, "B": 2},
+          {"V": 9, "A": 1, "B": 2}
+        ],
+        "formula": "V * B / (A + B)",
+        "pasos": {"T": "A + B"},
+        "unidad": "V",
+        "errores": [
+          {"formula": "V * A / (A + B)", "titulo": "Casi: esa es la parte de arriba", "porque": "Calculaste el voltaje de la resistencia de {A} kΩ. La salida se mide sobre la de abajo.", "pista": "usa {B} kΩ en la multiplicación."},
+          {"formula": "V / 2", "titulo": "Casi: no son iguales", "porque": "La salida es la mitad solo si las dos resistencias valen lo mismo.", "pista": "¿qué fracción del total es {B} kΩ?"},
+          {"formula": "V * B / A", "titulo": "Casi: falta sumar", "porque": "Dividiste solo entre la de arriba. La corriente atraviesa las dos.", "pista": "divide entre {A} + {B}."},
+          {"formula": "B / (A + B)", "titulo": "Casi: falta el voltaje", "porque": "Esa es la fracción que se queda abajo.", "pista": "multiplícala por {V} V."}
+        ],
+        "otro": {"titulo": "Casi: usa la fracción de abajo", "porque": "La salida es la parte del voltaje que corresponde a la resistencia de abajo.", "pista": "{V} × {B} ÷ ({A} + {B})."}
+      },
+      "bien": "{V} × {B} ÷ {T} = {resultado} V. La de abajo es {B} de los {T} kΩ, y se queda con esa misma fracción del voltaje."
+    },
+    {
+      "id": "e2-l3-b",
+      "tipo": "predecir",
+      "concepto": "adaptar 5 V a un pin de 3,3 V",
+      "enunciado": "Tu Arduino envía una señal de 5 V a una ESP32, que trabaja a 3,3 V. ¿Qué conexión usas?",
+      "opciones": [
+        {"texto": "Directa, sin divisor", "titulo": "Casi: 5 V pueden dañarla", "porque": "Los pines de la ESP32 están hechos para 3,3 V.", "pista": "necesitas quedarte con unas dos terceras partes de 5 V."},
+        {"texto": "1 kΩ arriba y 2 kΩ abajo", "correcta": true},
+        {"texto": "2 kΩ arriba y 1 kΩ abajo", "titulo": "Casi: es seguro, pero queda corto", "porque": "Salen 1,67 V. No daña el pin, aunque puede no reconocerlo como señal alta.", "pista": "¿cuál debe ser mayor para que la salida suba?"}
+      ],
+      "bien": "5 × 2 ÷ 3 = 3,33 V, muy cerca de 3,3 V. Las placas también deben compartir GND, para medir desde el mismo cero."
+    },
+    {
+      "id": "e2-l3-c",
+      "tipo": "calcular",
+      "concepto": "elegir la resistencia de arriba",
+      "enunciado": "Tienes {V} V y quieres {S} V de salida. Abajo pones {B} kΩ. ¿De cuántos kΩ debe ser la de arriba?",
+      "diagrama": {"tipo": "divisor", "fuente": "{V} V", "arriba": {"pieza": "resistencia", "etiqueta": "? kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "{B} kΩ"}, "salida": "{S} V", "alt": "Divisor de {V} voltios con {B} kiloohmios abajo y una salida de {S} voltios. La resistencia de arriba es la incógnita."},
+      "numero": {
+        "datos": {"V": 5, "S": 2, "B": 4},
+        "variantes": [
+          {"V": 9, "S": 3, "B": 1},
+          {"V": 12, "S": 4, "B": 5},
+          {"V": 5, "S": 1, "B": 2}
+        ],
+        "formula": "B * (V - S) / S",
+        "pasos": {"I": "S / B", "W": "V - S"},
+        "unidad": "kΩ",
+        "errores": [
+          {"formula": "V - S", "titulo": "Casi: esos son voltios", "porque": "Hallaste el voltaje de la resistencia de arriba. Es el paso correcto, pero falta convertirlo en ohmios.", "pista": "¿qué corriente pasa por las dos? Calcula {S} V ÷ {B} kΩ."},
+          {"formula": "B * V / S", "titulo": "Casi: ese es el total", "porque": "Calculaste las dos resistencias juntas.", "pista": "resta los {B} kΩ de abajo."},
+          {"formula": "B * S / (V - S)", "titulo": "Casi: la proporción está al revés", "porque": "Arriba quedan {W} V y abajo {S} V. La que se queda con más voltaje es la mayor.", "pista": "¿la de arriba debe ser mayor o menor que {B} kΩ?"},
+          {"formula": "B", "titulo": "Casi: iguales darían la mitad", "porque": "Dos resistencias iguales reparten el voltaje en partes iguales.", "pista": "¿{S} V es la mitad de {V} V?"}
+        ],
+        "otro": {"titulo": "Casi: usa la corriente que comparten", "porque": "Por las dos resistencias pasa la misma corriente.", "pista": "tres pasos: {S} V ÷ {B} kΩ; {V} − {S}; y divide el segundo entre el primero."}
+      },
+      "bien": "Pasan {S} V ÷ {B} kΩ = {I} mA. Arriba quedan {W} V, y {W} V ÷ {I} mA = {resultado} kΩ."
+    },
+    {
+      "id": "e2-l3-d",
+      "tipo": "falla",
+      "concepto": "qué indica una salida igual a la fuente",
+      "enunciado": "La salida debía ser de 2,5 V, pero mides **5 V**. ¿Cuál es la falla?",
+      "diagrama": {"tipo": "divisor", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "salida": "5 V", "alt": "Divisor de 5 voltios con dos resistencias de 1 kiloohmio. La salida mide 5 voltios en lugar de 2,5."},
+      "diagramaBien": {"tipo": "divisor", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "salida": "2,5 V", "alt": "El mismo divisor con la resistencia de abajo bien conectada: la salida es de 2,5 voltios"},
+      "opciones": [
+        {"texto": "La de arriba está suelta", "titulo": "Casi: eso daría 0 V", "porque": "Sin la de arriba, la salida queda unida solo a GND.", "pista": "la salida está pegada a los 5 V. ¿Qué conexión le falta?"},
+        {"texto": "La de abajo está suelta", "correcta": true},
+        {"texto": "Están intercambiadas", "titulo": "Casi: son iguales", "porque": "Cambiar una por otra del mismo valor no altera nada.", "pista": "¿qué pasa si no hay camino hacia GND?"}
+      ],
+      "bien": "Sin camino a GND no circula corriente, así que la de arriba no se queda con ningún voltaje y la salida marca 5 V. Conviene descubrirlo con el multímetro, no con la ESP32 conectada."
+    },
+    {
+      "id": "e2-l3-e",
+      "tipo": "predecir",
+      "concepto": "por qué un divisor no alimenta un motor",
+      "enunciado": "Haces un divisor de 2,5 V con dos resistencias de 1 kΩ y conectas un motor pequeño a la salida. ¿Qué pasa?",
+      "opciones": [
+        {"texto": "Gira normalmente", "titulo": "Casi: falta corriente", "porque": "El divisor da 2,5 V mientras casi nada tome corriente de su salida. Un motor pide mucha.", "pista": "por la resistencia de arriba pasan como máximo 5 V ÷ 1 kΩ."},
+        {"texto": "El voltaje cae y no gira", "correcta": true},
+        {"texto": "Se quema por exceso de corriente", "titulo": "Casi: ocurre lo contrario", "porque": "La resistencia de 1 kΩ limita la corriente a unos 5 mA.", "pista": "¿alcanzan 5 mA para mover un motor?"}
+      ],
+      "bien": "Como máximo pasan 5 mA, y un motor pequeño suele pedir decenas o cientos. Además, queda en paralelo con la de abajo y hunde el voltaje. En otra etapa usarás un módulo controlador."
+    },
+    {
+      "id": "e2-l3-f",
+      "tipo": "ordenar",
+      "concepto": "probar un divisor sin arriesgar la placa",
+      "enunciado": "Vas a llevar una señal de 5 V a un pin de 3,3 V. Ordena los pasos para no arriesgar la placa.",
+      "bloques": ["Calcular las dos resistencias", "Armar el divisor sin energía", "Conectar la energía y medir la salida", "Desconectar la energía y unir la salida al pin"],
+      "reglas": [
+        {"antes": 0, "despues": 1, "titulo": "Casi: aún no sabes qué armar", "porque": "Necesitas los valores antes de poner las resistencias.", "pista": "¿de dónde salen los valores?"},
+        {"antes": 1, "despues": 2, "titulo": "Casi: todavía no hay qué medir", "porque": "El divisor debe estar armado para medir su salida.", "pista": "arma primero, sin energía."},
+        {"antes": 2, "despues": 3, "titulo": "Casi: conectas el pin sin comprobar", "porque": "Si hay un error, el pin recibiría 5 V.", "pista": "¿qué instrumento te confirma que es seguro?"}
+      ],
+      "bien": "Calcular, armar, medir y solo entonces conectar. Medir toma un minuto y puede salvar una placa."
+    }
+  ]
+}

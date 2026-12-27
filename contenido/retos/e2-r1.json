@@ -1,0 +1,57 @@
+{
+  "id": "e2-r1",
+  "etapa": 2,
+  "titulo": "Construye un medidor de luz",
+  "minutos": 40,
+  "leccionPrevia": "e2-l4",
+  "placa": "Con tu Arduino Uno",
+  "objetivo": "Convertir la luz en voltaje con un divisor y descubrir cuánta resistencia tiene tu sensor.",
+  "riesgo": {
+    "nivel": "Riesgo bajo",
+    "motivo": "Trabajas con 5 V por USB.",
+    "acciones": ["Desconecta el cable USB antes de mover cualquier pieza.", "No unas directamente 5V con GND: es un cortocircuito.", "Deja siempre la resistencia fija en el circuito. No uses una de menos de 1 kΩ.", "No lijes ni rompas la fotorresistencia: muchas contienen cadmio, que es tóxico. Al final de su vida va con los residuos electrónicos."]
+  },
+  "materiales": [
+    {"kit": "arduino-uno", "cantidad": 1, "nota": "solo como fuente de 5 V"},
+    {"kit": "cable-usb", "cantidad": 1},
+    {"kit": "protoboard", "cantidad": 1},
+    {"kit": "jumpers", "cantidad": 2},
+    {"kit": "ldr", "cantidad": 1},
+    {"kit": "resistencia-10k", "cantidad": 1},
+    {"kit": "multimetro", "cantidad": 1}
+  ],
+  "alternativa": "¿No tienes una de 10 kΩ? Usa otra entre 1 kΩ y 47 kΩ, y escribe su valor en la tabla.",
+  "pasos": [
+    {"titulo": "Mide la resistencia fija", "texto": "Con la pieza suelta, pon el multímetro en ohmios (Ω): cable negro en COM y rojo en la entrada marcada con V y Ω. Anota el valor: lo usarás en la tabla."},
+    {"titulo": "Prueba el sensor suelto", "texto": "Sigue en ohmios y toca las dos patas de la LDR con las puntas. Tápala y destápala: el número debe subir y bajar. No tiene polaridad, así que puedes conectarla en cualquier sentido."},
+    {"titulo": "Desconecta el USB", "texto": "El Arduino debe estar sin energía mientras armas."},
+    {
+      "titulo": "Arma el divisor",
+      "texto": "Une el pin **5V** a una pata de la LDR. La otra pata va a la misma fila que un extremo de la resistencia de 10 kΩ. El otro extremo va a **GND**. Esa fila compartida es la salida.",
+      "diagrama": {"tipo": "divisor", "fuente": "5V", "arriba": {"pieza": "ldr", "etiqueta": "LDR"}, "abajo": {"pieza": "resistencia", "etiqueta": "10 kΩ"}, "salida": "salida", "alt": "Esquema: del pin 5V a la fotorresistencia, de ahí a la resistencia de 10 kiloohmios, y de esta a GND. La salida es el punto donde se unen."}
+    },
+    {"titulo": "Revisa antes de conectar", "texto": "Sigue el camino con el dedo: 5V, LDR, punto medio, 10 kΩ, GND. Comprueba que ningún cable una 5V y GND directamente."},
+    {"titulo": "Conecta y mide la salida", "texto": "Conecta el USB. Pon el multímetro en voltaje continuo (V con una línea recta). La punta roja va al punto medio y la negra a GND."},
+    {"titulo": "Compara tres luces", "texto": "Mide con el sensor tapado, con la luz de la habitación y con una linterna cerca. Espera unos segundos en cada una y anota los valores."},
+    {"titulo": "Guarda tus piezas", "texto": "Desconecta el USB antes de desarmar y apaga el multímetro."}
+  ],
+  "medicion": {
+    "tipo": "luz",
+    "instruccion": "Escribe el voltaje de salida en cada condición. La app calcula la resistencia de tu LDR y el número que leería el Arduino con `analogRead()`.",
+    "fuente": 5,
+    "fija": 10000,
+    "condiciones": ["Sensor tapado", "Luz de la habitación", "Linterna cerca"]
+  },
+  "ayuda": [
+    {"sintoma": "Siempre marca 0 V", "causa": "La LDR no está conectada a 5V o al punto medio. Desconecta y comprueba que comparta fila con la resistencia."},
+    {"sintoma": "Siempre marca cerca de 5 V", "causa": "La resistencia fija no llega a GND. Desconecta y revisa ese cable."},
+    {"sintoma": "Al taparla, el voltaje sube", "causa": "La LDR y la resistencia están intercambiadas. El circuito funciona, pero al revés. Desconecta y cámbialas de lugar."},
+    {"sintoma": "Tapada no llega a 0 V", "causa": "Es normal: la luz se cuela entre los dedos o por detrás. Prueba con una tapa opaca."},
+    {"sintoma": "El valor no se queda quieto", "causa": "La luz de tu mano o de una pantalla también cuenta. Aléjate un poco y espera a que se estabilice."}
+  ],
+  "fuentes": [
+    {"titulo": "SparkFun: fotorresistencia", "url": "https://learn.sparkfun.com/tutorials/photocell-hookup-guide", "idioma": "en inglés"},
+    {"titulo": "SparkFun: divisores de voltaje", "url": "https://learn.sparkfun.com/tutorials/voltage-dividers", "idioma": "en inglés"},
+    {"titulo": "SparkFun: cómo usar un multímetro", "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter", "idioma": "en inglés"}
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "e2-l1",
+  "etapa": 2,
+  "orden": 1,
+  "titulo": "Circuitos en serie",
+  "portada": "Circuitos en serie",
+  "minutos": {
+    "leccion": 6,
+    "ejercicios": 9
+  },
+  "logro": "calcular la corriente y los voltajes de un circuito en serie",
+  "fuentes": [
+    {"titulo": "SparkFun: circuitos en serie y en paralelo", "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits", "idioma": "en inglés"},
+    {"titulo": "PhET: simulador de circuitos", "url": "https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc", "idioma": "en español"}
+  ],
+  "explicacion": [
+    {
+      "titulo": "Un solo camino",
+      "texto": ["Dos piezas están **en serie** cuando la corriente que sale de una solo puede entrar en la otra. No hay desvíos.", "Por eso la corriente es **la misma** en todo el recorrido. Las piezas no la gastan: lo que se reparte entre ellas es el voltaje.", "Tiene una consecuencia práctica: si una pieza se suelta, se detiene todo."],
+      "diagrama": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "alt": "Circuito con una fuente de 5 voltios y dos resistencias de 1 kiloohmio, una después de la otra, en un único camino"}
+    },
+    {"titulo": "Las resistencias se suman", "texto": ["Cada resistencia frena un poco más a la misma corriente. Juntas actúan como una sola, más grande.", "**Ejemplo:** 5 V con 1 kΩ y 1,5 kΩ.\n1. Suma: 1 + 1,5 = 2,5 kΩ.\n2. Divide: 5 V ÷ 2,5 kΩ = 2 mA.", "Recuerda el atajo: voltios ÷ kiloohmios da miliamperios."], "formula": {"principal": "R total = R1 + R2", "nota": "Con más piezas en serie, sigue sumando"}},
+    {"titulo": "El voltaje se reparte", "texto": ["Cada resistencia se queda con una parte del voltaje: su propia resistencia por la corriente que comparten. La mayor se queda con más.", "Cambia la segunda resistencia y mira cómo cambia el reparto."], "interactivo": {"tipo": "serie", "voltaje": 5, "fija": 1000, "opciones": [1000, 4000]}}
+  ],
+  "ejercicios": [
+    {
+      "id": "e2-l1-a",
+      "tipo": "predecir",
+      "concepto": "que la corriente es igual en toda la serie",
+      "enunciado": "La corriente pasa por la primera resistencia y luego llega a la segunda. ¿Cuánta llega?",
+      "diagrama": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "alt": "Circuito con una fuente de 5 voltios y dos resistencias de 1 kiloohmio en serie"},
+      "opciones": [
+        {"texto": "La mitad", "titulo": "Casi: la corriente no se reparte aquí", "porque": "En serie no hay desvíos: todo lo que entra en una resistencia sale por el otro lado.", "pista": "¿por dónde más podría irse la corriente que falta?"},
+        {"texto": "La misma", "correcta": true},
+        {"texto": "Ninguna", "titulo": "Casi: la resistencia no la detiene", "porque": "Una resistencia limita la corriente de todo el circuito, pero no la consume.", "pista": "si no llegara nada, ¿estaría cerrado el circuito?"}
+      ],
+      "bien": "La misma. Con un solo camino, la corriente es igual en todos los puntos. Aquí son 5 V ÷ 2 kΩ = 2,5 mA en cualquier parte."
+    },
+    {
+      "id": "e2-l1-b",
+      "tipo": "calcular",
+      "concepto": "sumar resistencias en serie",
+      "enunciado": "Pones en serie una resistencia de {A} Ω y otra de {B} Ω. ¿Cuántos ohmios suman?",
+      "numero": {
+        "datos": {"A": 1000, "B": 2200},
+        "variantes": [
+          {"A": 330, "B": 470},
+          {"A": 4700, "B": 10000},
+          {"A": 220, "B": 680}
+        ],
+        "formula": "A + B",
+        "unidad": "Ω",
+        "errores": [
+          {"formula": "(A + B) / 2", "titulo": "Casi: no es un promedio", "porque": "Calculaste el punto medio, pero la segunda resistencia se añade a la primera: no la compensa.", "pista": "la corriente atraviesa las dos completas."},
+          {"formula": "A * B / (A + B)", "titulo": "Casi: esa cuenta es de otro circuito", "porque": "Ese valor es menor que cualquiera de las dos. En serie, el total siempre es mayor.", "pista": "¿frenan más dos resistencias seguidas, o una sola?"},
+          {"formula": "B - A", "titulo": "Casi: no se restan", "porque": "Las dos frenan la corriente en el mismo sentido.", "pista": "una más la otra."},
+          {"formula": "B", "titulo": "Casi: falta la primera", "porque": "Contaste solo una de las dos, y la corriente atraviesa ambas.", "pista": "añade los {A} Ω."},
+          {"formula": "A", "titulo": "Casi: falta la segunda", "porque": "Contaste solo una de las dos, y la corriente atraviesa ambas.", "pista": "añade los {B} Ω."}
+        ],
+        "otro": {"titulo": "Casi: es una suma", "porque": "En serie, la resistencia total es la suma de todas.", "pista": "{A} + {B}."}
+      },
+      "bien": "{A} Ω + {B} Ω = {resultado} Ω. En serie, el total siempre es mayor que la más grande."
+    },
+    {
+      "id": "e2-l1-c",
+      "tipo": "calcular",
+      "concepto": "la corriente de un circuito en serie",
+      "enunciado": "Una fuente de {V} V alimenta dos resistencias en serie de {A} kΩ y {B} kΩ. ¿Cuántos miliamperios pasan?",
+      "diagrama": {"tipo": "circuito", "fuente": "{V} V", "arriba": {"pieza": "resistencia", "etiqueta": "{A} kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "{B} kΩ"}, "alt": "Circuito con una fuente de {V} voltios y dos resistencias en serie, de {A} y {B} kiloohmios. La corriente es la incógnita."},
+      "numero": {
+        "datos": {"V": 5, "A": 1, "B": 1.5},
+        "variantes": [
+          {"V": 9, "A": 1, "B": 2},
+          {"V": 6, "A": 1, "B": 0.5},
+          {"V": 5, "A": 3, "B": 7}
+        ],
+        "formula": "V / (A + B)",
+        "pasos": {"T": "A + B"},
+        "unidad": "mA",
+        "errores": [
+          {"formula": "V / A + V / B", "titulo": "Casi: sumaste corrientes", "porque": "Calculaste una corriente para cada resistencia. En serie hay una sola, la misma para las dos.", "pista": "suma primero las resistencias."},
+          {"formula": "V / A", "titulo": "Casi: falta una resistencia", "porque": "Usaste solo la primera. La corriente también debe atravesar la segunda.", "pista": "¿cuánto suman {A} y {B} kΩ?"},
+          {"formula": "V / B", "titulo": "Casi: falta una resistencia", "porque": "Usaste solo la segunda. La corriente también debe atravesar la primera.", "pista": "¿cuánto suman {A} y {B} kΩ?"},
+          {"formula": "V / (A + B) / 1000", "titulo": "Casi: eso son amperios", "porque": "La cuenta está bien, pero el resultado quedó en amperios.", "pista": "voltios ÷ kiloohmios ya da miliamperios."},
+          {"formula": "V * (A + B)", "titulo": "Casi: multiplicaste", "porque": "Para la corriente se divide el voltaje entre la resistencia.", "pista": "I = V ÷ R total."}
+        ],
+        "otro": {"titulo": "Casi: vamos por partes", "porque": "Son dos pasos: la resistencia total y después la ley de Ohm.", "pista": "suma {A} + {B} y divide {V} V entre ese total."}
+      },
+      "bien": "{A} + {B} = {T} kΩ. Después, {V} V ÷ {T} kΩ = {resultado} mA, igual en las dos resistencias."
+    },
+    {
+      "id": "e2-l1-d",
+      "tipo": "calcular",
+      "concepto": "el voltaje de cada resistencia en serie",
+      "enunciado": "Por este circuito pasan {I} mA. ¿Cuántos voltios se queda la resistencia de {B} kΩ?",
+      "diagrama": {"tipo": "circuito", "fuente": "{V} V", "arriba": {"pieza": "resistencia", "etiqueta": "{A} kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "{B} kΩ: ? V"}, "alt": "Circuito con una fuente de {V} voltios y dos resistencias en serie: una de {A} kiloohmios y otra de {B} kiloohmios, cuyo voltaje es la incógnita"},
+      "numero": {
+        "datos": {"V": 5, "A": 1, "B": 4, "I": 1},
+        "variantes": [
+          {"V": 9, "A": 1, "B": 2, "I": 3},
+          {"V": 5, "A": 1.5, "B": 1, "I": 2},
+          {"V": 12, "A": 2, "B": 4, "I": 2}
+        ],
+        "formula": "I * B",
+        "unidad": "V",
+        "errores": [
+          {"formula": "V", "titulo": "Casi: ese es el voltaje total", "porque": "Los {V} V de la fuente se reparten entre las dos resistencias.", "pista": "usa la corriente y la resistencia de esta pieza."},
+          {"formula": "V / 2", "titulo": "Casi: no siempre es la mitad", "porque": "El reparto solo es igual cuando las resistencias son iguales.", "pista": "¿cuál de las dos es mayor?"},
+          {"formula": "I * A", "titulo": "Casi: esa es la otra resistencia", "porque": "Calculaste el voltaje de la de {A} kΩ.", "pista": "repite la cuenta con {B} kΩ."},
+          {"formula": "I * (A + B)", "titulo": "Casi: ese es el voltaje total", "porque": "Multiplicaste por las dos resistencias juntas.", "pista": "usa solo la de {B} kΩ."},
+          {"formula": "I * B * 1000", "titulo": "Casi: sobran tres ceros", "porque": "Pasaste a ohmios, pero dejaste la corriente en miliamperios.", "pista": "miliamperios × kiloohmios da voltios directamente."}
+        ],
+        "otro": {"titulo": "Casi: usa V = I × R", "porque": "Cada pieza cumple la ley de Ohm con su propia resistencia.", "pista": "{I} mA × {B} kΩ da voltios directamente."}
+      },
+      "bien": "{I} mA × {B} kΩ = {resultado} V. La otra se queda con el resto, y las dos partes suman {V} V."
+    },
+    {
+      "id": "e2-l1-e",
+      "tipo": "falla",
+      "concepto": "usar la corriente para hallar una pieza equivocada",
+      "enunciado": "Querías 1 kΩ y 4 kΩ en serie, para que pasara 1 mA. Al medir, pasan **2,5 mA**. ¿Qué ocurrió?",
+      "diagrama": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "¿4 kΩ?"}, "alt": "Circuito con una fuente de 5 voltios, una resistencia de 1 kiloohmio y otra en serie que debería ser de 4 kiloohmios"},
+      "diagramaBien": {"tipo": "circuito", "fuente": "5 V", "arriba": {"pieza": "resistencia", "etiqueta": "1 kΩ"}, "abajo": {"pieza": "resistencia", "etiqueta": "4 kΩ"}, "alt": "El mismo circuito con la resistencia correcta de 4 kiloohmios: pasa 1 miliamperio"},
+      "opciones": [
+        {"texto": "Hay un cable suelto", "titulo": "Casi: un cable suelto la detendría", "porque": "Con el camino abierto pasarían 0 mA, y aquí pasa más de lo previsto.", "pista": "más corriente significa menos resistencia. ¿Cuánta hay en total?"},
+        {"texto": "La segunda es de 1 kΩ", "correcta": true},
+        {"texto": "La fuente está agotada", "titulo": "Casi: eso daría menos corriente", "porque": "Con menos voltaje pasa menos corriente, no más.", "pista": "calcula 5 V ÷ 2,5 mA."}
+      ],
+      "bien": "5 V ÷ 2,5 mA = 2 kΩ en total. Si una es de 1 kΩ, la otra también. Medir una resistencia suelta antes de montarla evita esta confusión."
+    },
+    {
+      "id": "e2-l1-f",
+      "tipo": "ordenar",
+      "concepto": "el método para resolver una serie",
+      "enunciado": "Ordena el **algoritmo** para hallar el voltaje de cada resistencia en serie.",
+      "bloques": ["Sumar las resistencias", "Dividir el voltaje de la fuente entre esa suma", "Multiplicar esa corriente por cada resistencia", "Comprobar que los voltajes suman el de la fuente"],
+      "reglas": [
+        {"antes": 0, "despues": 1, "titulo": "Casi: ¿entre qué suma divides?", "porque": "Para dividir necesitas conocer antes la resistencia total.", "pista": "¿qué dato falta para calcular la corriente?"},
+        {"antes": 1, "despues": 2, "titulo": "Casi: aún no conoces la corriente", "porque": "El voltaje de cada pieza se calcula con la corriente, y esa sale de la división.", "pista": "primero la corriente, después los voltajes."},
+        {"antes": 2, "despues": 3, "titulo": "Casi: todavía no hay qué comprobar", "porque": "La comprobación usa los voltajes que calculas en otro paso.", "pista": "deja la verificación para el final."}
+      ],
+      "bien": "Total, corriente, voltajes y comprobación. Cada paso usa el resultado del anterior, igual que en un programa."
+    }
+  ]
+}
